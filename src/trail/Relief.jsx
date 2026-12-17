@@ -44,7 +44,7 @@ export default function Relief({scroll,ready}){
  const [heights,save]=useState(null)
  useEffect(()=>{fetch('/relief.bin').then(r=>r.arrayBuffer()).then(b=>save(new Uint16Array(b))).catch(()=>{})},[])
  if(!heights)return null
- return <Canvas dpr={[1,1.5]} camera={{position:[0,7.8,-14.8],fov:37}} onCreated={ready} gl={{alpha:true,antialias:true}}>
+ return <Canvas dpr={[1,1.5]} camera={{position:[0,7.8,-14.8],fov:40}} onCreated={ready} gl={{alpha:true,antialias:true}}>
  <hemisphereLight intensity={1.6} color="#f5ffff" groundColor="#93aa9b"/><directionalLight position={[7,6,-2]} intensity={2.25}/>
  <Terrain heights={heights} scroll={scroll}/><OrbitControls enablePan={false} enableZoom={false} minPolarAngle={.35} maxPolarAngle={1.35}/>
  </Canvas>

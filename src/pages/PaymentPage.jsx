@@ -85,7 +85,7 @@ export default function PaymentPage() {
             <polyline points="22 4 12 14.01 9 11.01"/>
           </svg>
         </div>
-        <h1 className="text-2xl font-bold mb-2" style={{ color: 'var(--color-text)' }}>Оплата прошла!</h1>
+        <h1 className="text-2xl font-bold mb-2" style={{ color: 'var(--color-text)' }}>Тестовая оплата завершена</h1>
         <p className="text-sm mb-1" style={{ color: 'var(--color-text-secondary)' }}>
           {isMarketplace ? 'Услуга успешно забронирована' : 'Поездка добавлена в «Мои поездки»'}
         </p>
@@ -178,7 +178,7 @@ export default function PaymentPage() {
             </div>
             <div>
               <p className="text-sm font-bold" style={{ color: 'var(--color-text)' }}>Kaspi Pay</p>
-              <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>Быстрая оплата через Kaspi</p>
+              <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>Демонстрация · без списания денег</p>
             </div>
             <div className="ml-auto w-5 h-5 rounded-full flex items-center justify-center"
               style={{ background: 'var(--color-legacy-e30613)' }}>
@@ -195,7 +195,7 @@ export default function PaymentPage() {
             <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
           </svg>
           <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-            После оплаты продавцы получат заявку и подтвердят бронирование в течение 24 часов.
+            Учебный сценарий. Подтверждение брони и оплата у поставщика выполняются отдельно.
           </p>
         </div>
 

@@ -14,7 +14,7 @@ export default function Map3D({track,layers,pins,reports,pick,focus,onReport,fal
  onClick={async e=>{const feature=e.features?.[0];if(!feature)return pick?.({lon:e.lngLat.lng,lat:e.lngLat.lat,altitude:map.current.queryTerrainElevation(e.lngLat)})
  if(feature.properties.cluster){const zoom=await map.current.getSource('reports').getClusterExpansionZoom(feature.properties.cluster_id);map.current.easeTo({center:feature.geometry.coordinates,zoom})}
  else onReport?.(dots.find(p=>p.id===feature.properties.id))}} interactiveLayerIds={layers.hazards?['dots']:[]}
- onLoad={()=>map.current.setTerrain({source:'relief',exaggeration:1.15})}>
+ terrain={{source:'relief',exaggeration:1.15}}>
  <NavigationControl position="top-right" visualizePitch/>
  <Source id="relief" {...dem}><Layer id="shade" type="hillshade" paint={{'hillshade-exaggeration':.38}}/></Source>
  <Source type="geojson" data="/paths.geojson"><Layer id="paths" type="line" paint={{'line-color':'#806146','line-dasharray':[2,2],'line-width':1.4}}/></Source>

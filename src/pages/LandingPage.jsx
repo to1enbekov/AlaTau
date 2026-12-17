@@ -32,7 +32,7 @@ function Mountain({scroll}){
  return <div className="mountain" aria-label={t('almaty')}>
  <img src="/ridge.webp" fetchPriority="high" alt={t('almaty')} width="1280" height="880" style={{opacity:loaded&&draw?0:1}}/>
  {draw&&<Boundary><Suspense><Relief scroll={scroll} ready={()=>ready(true)}/></Suspense></Boundary>}
- <button className="spin" onClick={()=>{ready(false);show(!draw)}} aria-label={t('rotate')}><Rotate3D size={19}/> {draw&&loaded?'2D':'3D'}</button>
+ <button className="spin" onClick={()=>{ready(false);show(!draw)}} aria-label={(draw&&loaded?'2D':'3D')+' · '+t('rotate')}><Rotate3D size={19}/> {draw&&loaded?'2D':'3D'}</button>
  </div>
 }
 export default function LandingPage(){

@@ -6,6 +6,6 @@ export default function Sheet({title,close,children}){
  const el=useRef(),start=useRef(0),{t}=useTranslation()
  useEffect(()=>{const dialog=el.current;dialog.showModal();return ()=>dialog.close()},[])
  return createPortal(<dialog className="sheet glass" ref={el} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===el.current&&e.clientY<el.current.getBoundingClientRect().top)close()}} aria-label={title}>
- <header className="row spread" onPointerDown={e=>{start.current=e.clientY;e.currentTarget.setPointerCapture(e.pointerId)}} onPointerUp={e=>{if(e.clientY-start.current>80)close()}}><h2>{title}</h2><button className="icon" onClick={close} aria-label={t('close')}><X/></button></header>
+ <header className="row spread" onPointerDown={e=>{if(e.target.closest('button'))return;start.current=e.clientY;e.currentTarget.setPointerCapture(e.pointerId)}} onPointerUp={e=>{if(!e.target.closest("button")&&e.clientY-start.current>80)close()}}><h2>{title}</h2><button className="icon" onClick={close} aria-label={t('close')}><X/></button></header>
  <div className="stack">{children}</div></dialog>,document.body)
 }
