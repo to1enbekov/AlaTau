@@ -4,6 +4,8 @@ import {assessment,reputation,ttl} from './hazards'
 import i18n from '../i18n'
 export function localAction(type,data,photo){
  const s=get(),row={...data,user_id:uid(),created_at:data.created_at||now()}
+ if(type==='group_messages')set({messages:[...s.messages,row]})
+ if(type==='checkins')set({checks:[...s.checks,row]})
  if(type==='report'){
  const status=/https?:|казино|casino/i.test(row.description)?'review':'new'
  const report={...row,status,photo:photo?URL.createObjectURL(photo):null,trust:50,expires_at:new Date(Date.parse(row.created_at)+ttl[row.kind]*3600000).toISOString()}
@@ -29,6 +31,7 @@ export async function deliver(type,data,photo){
  return unwrap(db.rpc('report',{payload}))
  }
  if(type==='vote')return unwrap(db.rpc('vote',data))
+ if(['checkins','group_messages'].includes(type))return unwrap(db.from(type).insert(data))
  throw Error(type)
 }
 export async function submit(type,data,photo){
