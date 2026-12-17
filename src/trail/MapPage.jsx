@@ -3,6 +3,7 @@ import {Layers,LocateFixed,ChevronDown,MapPin,MountainSnow,TriangleAlert} from '
 import {useTranslation} from 'react-i18next'
 import {useTrail,selectTrack,locate,attempt} from './state'
 import {byId,tracks,onTrack} from './tracks'
+import Reports from './Reports'
 import Topo from './Topo'
 import Sheet from './Sheet'
 import './map.css'
@@ -13,7 +14,7 @@ export default function MapPage(){
  const [layers,change]=useState({terrain:!s.demo&&!!window.WebGL2RenderingContext,routes:true,hazards:true,heat:false,coverage:true,weather:false})
  const pins=[{...onTrack(track,0),label:'Медеу'},{...onTrack(track,1),label:track.title},...s.positions.map(p=>({...p,label:s.members.find(m=>m.user_id===p.user_id)?.name||'•'})),...(s.gps?[{...s.gps,label:'GPS'}]:[])]
  const reports=s.reports.filter(p=>['new','confirmed'].includes(p.status)&&new Date(p.expires_at)>new Date())
- const props={track,layers,pins,reports,focus,pick:center,onReport:p=>show(p),fallback:()=>change(old=>({...old,terrain:false}))}
+ const props={track,layers,pins,reports,focus,pick:p=>{center(p);if(sheet==="pick")show("placed")},onReport:p=>show(p),fallback:()=>change(old=>({...old,terrain:false}))}
  const lite=<Topo {...props}/>
  return <main className="mapPage">
  {layers.terrain&&s.network?<Suspense fallback={lite}><Map3D {...props}/></Suspense>:lite}
@@ -23,5 +24,6 @@ export default function MapPage(){
  <div className="row"><button className="btn glass grow" onClick={()=>show('near')}><TriangleAlert size={19}/>{t('near')} · {reports.length}</button><button className="btn primary grow" onClick={()=>show('report')}><MapPin size={19}/>{t('report')}</button></div></div>
  {sheet==='layers'&&<Sheet title={t('layers')} close={()=>show('')}>{Object.entries(layers).map(([k,v])=><label key={k} className="row spread toggle">{t(k)}<input type="checkbox" checked={v} onChange={()=>change({...layers,[k]:!v})}/></label>)}</Sheet>}
  {sheet==='routes'&&<Sheet title={t('routes')} close={()=>show('')}>{tracks.map(r=><button className="btn" key={r.id} onClick={()=>{selectTrack(r.id);show('');center(null)}}>{r.title} · {(r.meters/1000).toFixed(1)} км</button>)}</Sheet>}
+ <Reports {...{show,sheet,focus,reports}}/>
  </main>
 }
