@@ -7,6 +7,8 @@ import {FavoritesProvider} from './context/FavoritesContext.jsx'
 import TabBar from './components/layout/TabBar'
 import Controls from './Controls'
 import {supabase} from './lib/supabase'
+import Sync from './trail/Sync'
+const MapPage=lazy(()=>import('./trail/MapPage'))
 const paths={'/catalog':'Routes','/marketplace':'Marketplace','/trips':'Trips','/challenges':'Challenges','/profile':'Profile','/trip-builder/:routeId':'TripBuilder','/payment/:tripId':'Payment','/trip/:tripId':'TripDetails','/booking-history':'BookingHistory','/booking/:bookingId':'BookingDetail','/notifications':'Notifications','/seller':'SellerDashboard','/settings':'Settings'}
 const pages=import.meta.glob('./pages/*Page.jsx')
 const legacy=Object.entries(paths).map(([path,name])=>[path,lazy(pages['./pages/'+name+'Page.jsx'])])
@@ -18,10 +20,10 @@ function Profile(){
 }
 function Content(){
  const {pathname}=useLocation(), {t}=useTranslation(),reduced=useReducedMotion()
- return <div className="shell"><LazyMotion features={domAnimation}><Motion.div key={pathname} className="viewport" initial={reduced?false:{opacity:0.6,y:5}} animate={{opacity:1,y:0}} transition={{type:'spring',stiffness:400,damping:32}}>
+ return <div className="shell"><Sync/><LazyMotion features={domAnimation}><Motion.div key={pathname} className="viewport" initial={reduced?false:{opacity:0.6,y:5}} animate={{opacity:1,y:0}} transition={{type:'spring',stiffness:400,damping:32}}>
  <Suspense fallback={<div className="skeleton">AlaTau</div>}>
  <Routes>
- <Route path="/app" element={<Navigate replace to="/app/routes"/>}/>
+ <Route path="/app" element={<MapPage/>}/>
  <Route path="/app/routes" element={<main className="page stack"><h1>{t('routes')}</h1><Link className="btn" to="/catalog">{t('routes')}</Link><Link className="btn" to="/marketplace">{t('services')}</Link><Link className="btn" to="/trips">{t('events')}</Link></main>}/>
  <Route path="/app/profile" element={<Profile/>}/>
  <Route path="/app/group" element={<Navigate replace to="/trips"/>}/>
