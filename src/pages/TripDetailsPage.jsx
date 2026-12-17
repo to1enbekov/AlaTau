@@ -76,22 +76,21 @@ export default function TripDetailsPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
 
-  const [trip, setTrip] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const preset = DEMO_TRIPS[tripId]
+  const [result, setResult] = useState(null)
+  const trip = preset ?? (result?.id === tripId ? result.value : null)
+  const loading = !preset && result?.id !== tripId
   const [showReview, setShowReview] = useState(false)
   const [reviewSent, setReviewSent] = useState(false)
 
   useEffect(() => {
-    if (DEMO_TRIPS[tripId]) {
-      setTrip(DEMO_TRIPS[tripId])
-      setLoading(false)
-      return
-    }
-    getTripForPayment(tripId)
-      .then(data => setTrip(data))
-      .catch(console.error)
-      .finally(() => setLoading(false))
-  }, [tripId])
+    if (preset) return
+    let active = true
+    getTripForPayment(tripId).catch(() => null).then(value => {
+      if (active) setResult({ id: tripId, value })
+    })
+    return () => { active = false }
+  }, [preset, tripId])
 
   if (loading) {
     return (

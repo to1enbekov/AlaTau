@@ -101,7 +101,7 @@ export default function SellerDashboardPage() {
   const [filter,    setFilter]    = useState('all')
 
   useEffect(() => {
-    if (!user) { setLoading(false); return }
+    if (!user) return
     getSellerProfile(user.id)
       .then(profile => {
         if (!profile) { setNotSeller(true); setLoading(false); return }
@@ -138,7 +138,7 @@ export default function SellerDashboardPage() {
 
   const filteredOrders = filter === 'all' ? orders : orders.filter(o => o.status === filter)
 
-  if (loading) {
+  if (user && loading) {
     return (
       <div className="flex items-center justify-center h-full">
         <div className="w-10 h-10 rounded-full border-2 animate-spin"

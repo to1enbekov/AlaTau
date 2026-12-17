@@ -32,27 +32,21 @@ export default function PaymentPage() {
   const isDemo = !!DEMO_TRIPS[tripId] || !!marketplaceTrip
   const isMarketplace = !!marketplaceTrip
 
-  const [trip,    setTrip]    = useState(null)
-  const [loading, setLoading] = useState(true)
+  const preset = marketplaceTrip || DEMO_TRIPS[tripId]
+  const [result, setResult] = useState(null)
+  const trip = preset ?? (result?.id === tripId ? result.value : null)
+  const loading = !preset && result?.id !== tripId
   const [paying,  setPaying]  = useState(false)
   const [paid,    setPaid]    = useState(false)
 
   useEffect(() => {
-    if (marketplaceTrip) {
-      setTrip(marketplaceTrip)
-      setLoading(false)
-      return
-    }
-    if (DEMO_TRIPS[tripId]) {
-      setTrip(DEMO_TRIPS[tripId])
-      setLoading(false)
-      return
-    }
-    getTripForPayment(tripId)
-      .then(data => setTrip(data))
-      .catch(console.error)
-      .finally(() => setLoading(false))
-  }, [tripId])
+    if (preset) return
+    let active = true
+    getTripForPayment(tripId).catch(() => null).then(value => {
+      if (active) setResult({ id: tripId, value })
+    })
+    return () => { active = false }
+  }, [preset, tripId])
 
   async function handlePay() {
     if (!trip) return

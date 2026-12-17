@@ -49,17 +49,13 @@ function NotificationItem({ notification, onRead }) {
 export default function NotificationsPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
-  const [notifications, setNotifications] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [notifications, setNotifications] = useState(user ? [] : DEMO_NOTIFICATIONS)
+  const [loading, setLoading] = useState(!!user)
 
   const isDemo = !user
 
   useEffect(() => {
-    if (!user) {
-      setNotifications(DEMO_NOTIFICATIONS)
-      setLoading(false)
-      return
-    }
+    if (!user) return
     getNotifications(user.id)
       .then(data => setNotifications(data))
       .catch(console.error)

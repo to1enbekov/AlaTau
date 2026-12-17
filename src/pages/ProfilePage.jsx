@@ -38,7 +38,7 @@ export default function ProfilePage() {
   const [unreadCount,  setUnreadCount]  = useState(0)
 
   useEffect(() => {
-    if (!user) { setLoading(false); return }
+    if (!user) return
     Promise.all([getUserAchievements(user.id), getUserStats(user.id), getUnreadCount(user.id)])
       .then(([ach, st, unread]) => { setAchievements(ach); setStats(st); setUnreadCount(unread) })
       .catch(console.error)
@@ -188,7 +188,7 @@ export default function ProfilePage() {
       {showAch && (
         <div className="px-5 mt-5 pb-6">
           <p className="text-sm font-semibold mb-3 px-1" style={{ color: 'var(--color-text)' }}>Достижения</p>
-          {loading ? (
+          {user && loading ? (
             <div className="text-center py-8">
               <div className="w-8 h-8 rounded-full border-2 mx-auto animate-spin"
                 style={{ borderColor: 'var(--color-text-secondary)', borderTopColor: 'transparent' }} />

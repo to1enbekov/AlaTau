@@ -30,11 +30,15 @@ export default function RoutesPage() {
   }, [])
 
   useEffect(() => {
-    setLoading(true)
-    getRoutes({ search, difficulty, region })
-      .then(data => setRoutes(data))
-      .catch(console.error)
-      .finally(() => setLoading(false))
+    let active = true
+    const timer = setTimeout(() => {
+      setLoading(true)
+      getRoutes({ search, difficulty, region })
+        .then(data => { if (active) setRoutes(data) })
+        .catch(console.error)
+        .finally(() => { if (active) setLoading(false) })
+    }, 180)
+    return () => { active = false; clearTimeout(timer) }
   }, [search, difficulty, region])
 
   const favCount = favorites.size
