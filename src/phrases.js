@@ -1,4 +1,15 @@
 export const phrases={
+"ask":["Задайте вопрос","Сұрақ қойыңыз","Ask a question"],
+"rules":["Локальные правила","Жергілікті ережелер","Local rules"],
+"digest":["Сводка дня","Күндік шолу","Daily digest"],
+"analysis":["Проверка перед выходом","Жолға шығарда тексеру","Pre-hike review"],
+"disclaimer":["Проверяйте советы по официальным источникам. При угрозе жизни звоните 112.","Кеңесті ресми дерекпен тексеріңіз. Қауіп төнсе 112-ге қоңырау шалыңыз.","Verify advice with official sources. Call 112 in an emergency."],
+"checklist":["Проверить перед выходом","Шығар алдында тексеру","Check before leaving"],
+"noTime":["Время возврата требует ручной проверки","Қайту уақытын тексеріңіз","Check return time manually"],
+"reportCount":["Сообщений на треке","Жолдағы хабарлар","Reports on trail"],
+"nowcast":["Прогноз и сообщения на тропе","Болжам мен жолдағы хабарлар","Forecast and trail reports"],
+"reviewHint":["Рекомендация модератору","Модераторға ұсыныс","Moderator suggestion"],
+
 "risk":["Индекс риска","Тәуекел индексі","Risk index"],
 "today":["Сегодня","Бүгін","Today"],
 "difficult":["Сложность","Күрделілік","Difficulty"],

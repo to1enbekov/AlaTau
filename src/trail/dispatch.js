@@ -30,7 +30,10 @@ export async function deliver(type,data,photo){
  const {error}=await db.storage.from('hazards').upload(payload.photo,photo,{contentType:'image/jpeg'})
  if(error&&String(error.statusCode)!=='409')throw error
  }
- return unwrap(db.rpc('report',{payload}))
+ const rid=await unwrap(db.rpc('report',{payload}))
+ if(rid===data.id&&photo&&localStorage.getItem('photoAI')==='yes')db.functions.invoke('guide',{body:{mode:'moderate',report:rid,locale:i18n.language}}).catch(()=>{})
+ else if(rid===data.id&&!photo&&payload.description)db.functions.invoke('guide',{body:{mode:'moderate',report:rid,locale:i18n.language}}).catch(()=>{})
+ return rid
  }
  if(type==='vote')return unwrap(db.rpc('vote',data))
  if(type==='cancel')return unwrap(db.from('sos_events').update({cancelled_at:data.cancelled_at}).eq('id',data.id))

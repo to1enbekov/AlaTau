@@ -10,6 +10,7 @@ import './map.css'
 import {usePlan} from './usePlan'
 function Weather(){const {forecasts}=usePlan(),{t}=useTranslation()
 return <div className="alert">{forecasts.length?forecasts.map(f=>f.alt+' m · '+f.temp+'°').join(' / '):t('missing')}</div>}
+const Guide=lazy(()=>import('./Guide'))
 const Map3D=lazy(()=>import('./Map3D'))
 export default function MapPage(){
  const s=useTrail(),{t}=useTranslation(),track=byId(s.trackId)
@@ -23,10 +24,11 @@ export default function MapPage(){
  {layers.terrain&&s.network?<Suspense fallback={lite}><Map3D {...props}/></Suspense>:lite}
  <div className="mapTop stack"><div className="row spread"><button className="mapTitle glass row" onClick={()=>show('routes')}><MountainSnow/><span>{track.title}</span><ChevronDown size={18}/></button><button aria-label={t('layers')} className="icon glass" onClick={()=>show('layers')}><Layers/></button></div>
  {layers.weather&&<Weather/>}{s.alerts.filter(a=>new Date(a.expires_at)>new Date()).map(a=><div key={a.id} className="alert">{a.message}</div>)}</div>
- <div className="mapFoot stack"><button aria-label={t('GPS')} className="icon glass self-end" onClick={()=>attempt(async()=>center(await locate()))}><LocateFixed/></button>
+ <div className="mapFoot stack"><div className="row spread"><button className="btn glass" onClick={()=>show('digest')}>✦ {t('digest')}</button><button aria-label={t('GPS')} className="icon glass self-end" onClick={()=>attempt(async()=>center(await locate()))}><LocateFixed/></button></div>
  <div className="row"><button className="btn glass grow" onClick={()=>show('near')}><TriangleAlert size={19}/>{t('near')} · {reports.length}</button><button className="btn primary grow" onClick={()=>show('report')}><MapPin size={19}/>{t('report')}</button></div></div>
  {sheet==='layers'&&<Sheet title={t('layers')} close={()=>show('')}>{Object.entries(layers).map(([k,v])=><label key={k} className="row spread toggle">{t(k)}<input type="checkbox" checked={v} onChange={()=>change({...layers,[k]:!v})}/></label>)}</Sheet>}
  {sheet==='routes'&&<Sheet title={t('routes')} close={()=>show('')}>{tracks.map(r=><button className="btn" key={r.id} onClick={()=>{selectTrack(r.id);show('');center(null)}}>{r.title} · {(r.meters/1000).toFixed(1)} км</button>)}</Sheet>}
+  {sheet==='digest'&&<Sheet title={t('guide')} close={()=>show('')}><Suspense><Guide mode="digest"/></Suspense></Sheet>}
  <Reports {...{show,sheet,focus,reports}}/>
  </main>
 }

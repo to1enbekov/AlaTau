@@ -26,7 +26,8 @@ function Form({draft,update,close,pick}){
  <div className="row"><button className={'btn grow '+(!point?'tint':'')} onClick={()=>change({point:null})}><LocateFixed size={18}/> GPS</button><button className={'btn grow '+(point?'tint':'')} onClick={pick}><MapPin size={18}/>{point?point.lat.toFixed(4)+', '+point.lon.toFixed(4):t('point')}</button></div>
  <label>{t('severity')}<select className="w-full mt-2" value={severity} onChange={e=>change({severity:+e.target.value})}>{levels.map((k,i)=><option key={k} value={i+1}>{t(k)}</option>)}</select></label>
  <textarea maxLength={600} aria-label={t('description')} placeholder={t('description')} value={description} onChange={e=>change({description:e.target.value})}/>
- <label className="btn"><Camera/>{file?.name||t('photo')}<input type="file" className="sr-only" accept="image/*" onChange={e=>change({file:e.target.files[0]})}/></label>
+ <label className="btn"><Camera/>{file?.name||t('photo')}<input type="file" className="sr-only" accept="image/*" onChange={e=>{localStorage.removeItem('photoAI');change({file:e.target.files[0]})}}/></label>
+ {file&&remote()&&<label className="row"><input type="checkbox" defaultChecked={false} onChange={e=>localStorage.setItem('photoAI',e.target.checked?'yes':'no')}/>Разрешить анализ фото внешней моделью</label>}
  <small>{t('range')} · {t('photo')} → {t('review')}</small>
  <button className="btn primary" disabled={!kind||busy} onClick={()=>attempt(send)}>{busy?'…':t('send')}</button>
  </Sheet>

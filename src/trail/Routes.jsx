@@ -1,3 +1,4 @@
+import Guide from './Guide'
 import {Link} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
 import {MountainSnow,ArrowUpRight,Map,Pin} from 'lucide-react'
@@ -31,7 +32,7 @@ export default function RoutesPage(){
  <section className="panel stack"><h2>{t('forecast')}</h2><small>{s.demo?t('demoOnly'):'Open-Meteo'} · {new Date(result.end).toLocaleString()}</small>
  {forecasts.length?forecasts.map((r,i)=><div key={i}><b>{r.alt} m · {r.temp} °C</b><p className="muted">{t('gusts')} {r.gust} km/h · {r.rain} mm · {t('snow')} {r.snow} cm · 0 °C ↑ {r.zero} m</p></div>):<p>{t('missing')}</p>}
  <h3>{t('hazards')}</h3>{result.samples.length?result.samples.map(p=><p key={p.id}>{t(label(p.kind))} · {t(p.status)} · {new Date(p.created_at).toLocaleString()}</p>):<p>{t('noReports')}</p>}</section>
- <h2>{t('services')}</h2>
+ <section className="panel"><Guide mode="analysis"/></section><h2>{t('services')}</h2>
  {['catalog','marketplace','trips','challenges'].map((path,i)=><Link className="btn spread" key={path} to={'/'+path}>{t(['catalog','services','events','achieve'][i])}<ArrowUpRight/></Link>)}
  </main>
 }
