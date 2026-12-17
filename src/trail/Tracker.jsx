@@ -35,5 +35,5 @@ export default function Tracker(){
  const last=s.messages.at(-1)
  const emergency=s.sos.find(x=>!x.cancelled_at)
  const text=emergency?'SOS · '+t(emergency.kind):issue?issue.name+' · '+t(issue.why)+' · '+issue.meters+' m':last?.rally?last.body:null
- return text?<Link className="notice" to={emergency?'/app/sos':'/app/group'}>{text}</Link>:null
+ return text&&!s.demo?<Link className="notice" to={emergency?'/app/sos':'/app/group'}>{text}</Link>:null
 }

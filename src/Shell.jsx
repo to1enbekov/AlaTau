@@ -5,6 +5,7 @@ import {AuthProvider} from './context/AuthContext.jsx'
 import {FavoritesProvider} from './context/FavoritesContext.jsx'
 import TabBar from './components/layout/TabBar'
 import Sync from './trail/Sync'
+import Demo from './trail/Demo'
 import Tracker from './trail/Tracker'
 const GroupPage=lazy(()=>import('./trail/GroupPage'))
 const MapPage=lazy(()=>import('./trail/MapPage'))
@@ -17,7 +18,7 @@ const Profile=lazy(()=>import('./trail/Profile'))
 const SosPage=lazy(()=>import('./trail/SosPage'))
 function Content(){
  const {pathname}=useLocation(),reduced=useReducedMotion()
- return <div className="shell"><Sync/><Tracker/><LazyMotion features={domAnimation}><Motion.div key={pathname} className="viewport" initial={reduced?false:{opacity:0.6,y:5}} animate={{opacity:1,y:0}} transition={{type:'spring',stiffness:400,damping:32}}>
+ return <div className="shell"><Sync/><Demo/><Tracker/><LazyMotion features={domAnimation}><Motion.div key={pathname} className="viewport" initial={reduced?false:{opacity:0.6,y:5}} animate={{opacity:1,y:0}} transition={{type:'spring',stiffness:400,damping:32}}>
  <Suspense fallback={<div className="skeleton">AlaTau</div>}>
  <Routes>
  <Route path="/app" element={<MapPage/>}/>

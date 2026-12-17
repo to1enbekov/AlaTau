@@ -16,7 +16,7 @@ export default function MapPage(){
  const s=useTrail(),{t}=useTranslation(),track=byId(s.trackId)
  const [sheet,show]=useState(''),[focus,center]=useState(null)
  const [layers,change]=useState({terrain:!s.demo&&!!window.WebGL2RenderingContext,routes:true,hazards:true,heat:false,coverage:true,weather:false})
- const pins=[{...onTrack(track,0),label:'Медеу'},{...onTrack(track,1),label:track.title},...s.positions.map(p=>({...p,label:s.members.find(m=>m.user_id===p.user_id)?.name||'•'})),...(s.gps?[{...s.gps,label:'GPS'}]:[])]
+ const pins=[{...onTrack(track,0),label:'Медеу'},{...onTrack(track,1),label:track.title},...s.positions.map(p=>({...p,label:s.members.find(m=>m.user_id===p.user_id)?.name||'•',index:s.positions.indexOf(p)+1})),...(s.gps?[{...s.gps,label:'GPS'}]:[])]
  const reports=s.reports.filter(p=>['new','confirmed'].includes(p.status)&&new Date(p.expires_at)>new Date())
  const props={track,layers,pins,reports,focus,pick:p=>{center(p);if(sheet==="pick")show("placed")},onReport:p=>show(p),fallback:()=>change(old=>({...old,terrain:false}))}
  const lite=<Topo {...props}/>

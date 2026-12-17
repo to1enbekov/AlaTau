@@ -47,7 +47,7 @@ function Chat({g,leader}){
  write('');if(msg==='pending')notify(t(msg))
  }
  return <section className="panel stack"><h2>{t('chat')}</h2>
- {s.messages.slice(-18).map(m=><div key={m.id} className={m.rally?'alert':''}><small>{s.members.find(x=>x.user_id===m.user_id)?.name} · {new Date(m.created_at).toLocaleTimeString()}</small><p>{m.body}</p></div>)}
+ {s.messages.slice(-18).map(m=><div key={m.id} className={m.rally?'alert':''}><small>{s.members.find(x=>x.user_id===m.user_id)?.name} · {new Date(m.created_at).toLocaleTimeString()}</small><p>{m.event?t(m.event):m.body}</p></div>)}
  <div className="chips">{['ok','rest','help','slow'].map(k=><button className="btn" key={k} onClick={()=>attempt(()=>post(t(k)))}>{t(k)}</button>)}</div>
  <form className="row" onSubmit={e=>{e.preventDefault();attempt(()=>post(text))}}><input className="grow" maxLength={800} aria-label={t('message')} placeholder={t('message')} value={text} onChange={e=>write(e.target.value)}/><button className="icon primary" aria-label={t('send')}><ArrowUp/></button></form>
  {leader&&<button className="btn tint" onClick={()=>attempt(async()=>{const p=await locate();await post(t('rally')+' '+p.lat.toFixed(5)+', '+p.lon.toFixed(5),true)})}><MapPin/>{t('rally')}</button>}</section>
@@ -72,6 +72,7 @@ export default function GroupPage(){
  if(remote())await unwrap(remote().from('live_locations').delete().eq('group_id',g.id).eq('user_id',uid()))
  }
  }
+ if(!g&&s.demo)return <main className="page stack"><h1>{t('completed')}</h1><p>{t('demoOnly')}</p></main>
  if(!g||token||sheet==='new')return <main className="page stack"><h1>{t('group')}</h1><Setup token={token} done={()=>{query({});show('')}}/>{(g||token)&&<button className="btn" onClick={()=>{query({});show('')}}>{t('cancel')}</button>}</main>
  return <main className="page stack">
  <div className="row spread"><h1>{g.title}</h1><Link className="icon" to="/app" aria-label={t('map')}><MapPin/></Link></div>

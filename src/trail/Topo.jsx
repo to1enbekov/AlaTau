@@ -15,6 +15,6 @@ export default function Topo({track,layers,pins=[],reports=[],pick,focus,onRepor
  {layers.heat&&dots.map(p=><circle key={p.id} cx={projection(xy(p))[0]} cy={projection(xy(p))[1]} r="98" fill="var(--color-danger)" opacity=".18"/>)}
  </svg>
  {[...pins,...(layers.hazards?dots:[]),...(focus?[{...focus,label:'+'}]:[])].map((p,i)=>{
- const [x,y]=projection(xy(p));return <button key={i} className={'pin '+(p.kind?'riskPin':'')} style={{left:x/10+'%',top:y/9+'%'}} aria-label={p.label||p.kind} onClick={()=>p.kind?onReport?.(p):pick?.(p)}>{p.label||'!'}</button>})}
+ const [x,y]=projection(xy(p));return <button key={i} className={'pin '+(p.kind?'riskPin':'')} style={{left:Math.min(86,Math.max(14,x/10))+'%',top:'calc('+y/9+'% + '+(p.index?(p.index-2.5)*35:0)+'px)'}} aria-label={p.label||p.kind} onClick={()=>p.kind?onReport?.(p):pick?.(p)}>{p.label||'!'}</button>})}
  <span className="credit">{t('mapLite')} · <a href="https://www.openstreetmap.org/copyright">© OSM</a> · AWS DEM</span></div>
 }

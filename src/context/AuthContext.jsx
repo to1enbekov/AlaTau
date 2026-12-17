@@ -5,7 +5,7 @@ export function AuthProvider({children}){
  const [user,setUser]=useState(null)
  const [loading,setLoading]=useState(!!db)
  useEffect(()=>{
- if(!db)return
+ if(!db||sessionStorage.getItem("demo")==="1")return
  let active=true, generation=0
  async function load(session){
  const id=++generation
