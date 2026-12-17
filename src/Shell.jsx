@@ -1,5 +1,5 @@
 import {lazy,Suspense} from 'react'
-import {Routes,Route,Navigate,Link,useLocation} from 'react-router-dom'
+import {Routes,Route,Navigate,useLocation} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
 import {LazyMotion,domAnimation,m as Motion,useReducedMotion} from 'motion/react'
 import {AuthProvider} from './context/AuthContext.jsx'
@@ -12,6 +12,7 @@ const MapPage=lazy(()=>import('./trail/MapPage'))
 const paths={'/catalog':'Routes','/marketplace':'Marketplace','/trips':'Trips','/challenges':'Challenges','/profile':'Profile','/trip-builder/:routeId':'TripBuilder','/payment/:tripId':'Payment','/trip/:tripId':'TripDetails','/booking-history':'BookingHistory','/booking/:bookingId':'BookingDetail','/notifications':'Notifications','/seller':'SellerDashboard','/settings':'Settings'}
 const pages=import.meta.glob('./pages/*Page.jsx')
 const legacy=Object.entries(paths).map(([path,name])=>[path,lazy(pages['./pages/'+name+'Page.jsx'])])
+const TrailRoutes=lazy(()=>import('./trail/Routes'))
 const Profile=lazy(()=>import('./trail/Profile'))
 const SosPage=lazy(()=>import('./trail/SosPage'))
 function Content(){
@@ -20,7 +21,7 @@ function Content(){
  <Suspense fallback={<div className="skeleton">AlaTau</div>}>
  <Routes>
  <Route path="/app" element={<MapPage/>}/>
- <Route path="/app/routes" element={<main className="page stack"><h1>{t('routes')}</h1><Link className="btn" to="/catalog">{t('routes')}</Link><Link className="btn" to="/marketplace">{t('services')}</Link><Link className="btn" to="/trips">{t('events')}</Link></main>}/>
+ <Route path="/app/routes" element={<TrailRoutes/>}/>
  <Route path="/app/profile" element={<Profile/>}/>
  <Route path="/app/group" element={<GroupPage/>}/>
  <Route path="/app/sos" element={<SosPage/>}/>
