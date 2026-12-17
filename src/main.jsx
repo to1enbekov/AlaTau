@@ -9,7 +9,7 @@ import App from './App'
 import {initTheme} from './theme'
 import {captureInstall} from './install'
 captureInstall()
-registerSW({immediate:true})
+if(!window.Capacitor?.isNativePlatform?.())registerSW({immediate:true})
 function start(){
  const tg=window.Telegram?.WebApp
  if(tg?.initData){tg.ready();tg.expand()}

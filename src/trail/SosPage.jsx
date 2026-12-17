@@ -5,6 +5,7 @@ import {attempt,useTrail,locate,notify,uid,now,remote,set} from './state'
 import {submit} from './dispatch'
 import {activeGroup,current} from './groups'
 import {dms,dd,accuracy,sms} from './coordinates'
+import {vibrateSOS} from './native'
 import {cards} from './aid'
 import {languages} from '../i18n'
 function Hold({fire}){
@@ -14,7 +15,7 @@ function Hold({fire}){
  function start(){
  if(ref.current)return
  hold(true);navigator.vibrate?.(35)
- ref.current=setTimeout(()=>{stop();navigator.vibrate?.([200,80,200]);attempt(fire)},3000)
+ ref.current=setTimeout(()=>{stop();vibrateSOS().catch(()=>{});attempt(fire)},3000)
  }
  return <button className={'hold '+(held?'holding':'')} aria-label={t('hold')} onContextMenu={e=>e.preventDefault()} onPointerDown={e=>{if(e.button===0){e.currentTarget.setPointerCapture(e.pointerId);start()}}} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop} onBlur={stop} onKeyDown={e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)start()}}} onKeyUp={stop}>
  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" pathLength="100"/></svg>SOS</button>

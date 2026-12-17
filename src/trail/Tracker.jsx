@@ -1,3 +1,4 @@
+import {native,watchAndroid,nativeAlert} from './native'
 import {useEffect} from 'react'
 import {Link} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
@@ -11,11 +12,11 @@ export default function Tracker(){
  useEffect(()=>{
  if(!enabled)return
  let stop=false,timer,previous
- async function tick(){
+ async function tick(fix){
  let delay=30000
  try{
  const battery=await navigator.getBattery?.().catch(()=>null)
- const gps=await locate()
+ const gps=fix||await locate()
  const group=current(get())
  if(stop||group?.id!==id||!get().sharing||!activeGroup(group))return
  const row=locationRow(group,gps,battery?Math.round(battery.level*100):null)
@@ -26,14 +27,17 @@ export default function Tracker(){
  delay=Math.max(Number(localStorage.getItem('gpsInterval')||15)*1000,battery?.level<.2?120000:previous&&distance(previous,gps)<20?60000:15000)
  previous=gps
  }catch(e){if(!stop)notify(e.message)}
- if(!stop)timer=setTimeout(tick,delay)
+ if(!stop&&!native)timer=setTimeout(tick,delay)
  }
- tick()
- return()=>{stop=true;clearTimeout(timer)}
+ let unwatch
+ if(native)watchAndroid(tick,e=>{notify(e.message);set({sharing:false})}).then(remove=>{if(stop)remove();else unwatch=remove}).catch(e=>{notify(e.message);set({sharing:false})})
+ else tick()
+ return()=>{stop=true;clearTimeout(timer);unwatch?.()}
  },[id,enabled])
  const issue=warnings(s).find(p=>g.leader===uid()||p.user_id===uid())
  const last=s.messages.at(-1)
  const emergency=s.sos.find(x=>!x.cancelled_at)
  const text=emergency?'SOS · '+t(emergency.kind):issue?issue.name+' · '+t(issue.why)+' · '+issue.meters+' m':last?.rally?last.body:null
+ useEffect(()=>{if(!s.demo&&text)nativeAlert(text).catch(()=>{})},[text,s.demo])
  return text&&!s.demo?<Link className="notice" to={emergency?'/app/sos':'/app/group'}>{text}</Link>:null
 }

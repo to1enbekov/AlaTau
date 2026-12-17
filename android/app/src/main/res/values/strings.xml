@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AlaTau</string>
+    <string name="title_activity_main">AlaTau</string>
+    <string name="package_name">kz.alatau.diploma</string>
+    <string name="custom_url_scheme">kz.alatau.diploma</string>
+</resources>
