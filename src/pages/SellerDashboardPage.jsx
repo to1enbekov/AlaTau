@@ -6,11 +6,11 @@ import { getSellerProfile, getSellerStats, getSellerOrders, getSellerListings, u
 
 const SERVICE_LABELS = { guide: 'Гид', equipment: 'Снаряжение', transfer: 'Трансфер', housing: 'Жильё' }
 const STATUS_CONFIG = {
-  pending:   { label: 'Ожидает',      bg: '#FFF3E0', color: '#FF9500' },
-  confirmed: { label: 'Подтверждён',  bg: '#E8F5E9', color: '#34C759' },
-  rejected:  { label: 'Отклонён',     bg: '#FFEBEE', color: '#FF3B30' },
-  cancelled: { label: 'Отменён',      bg: '#F5F5F5',  color: '#999'   },
-  completed: { label: 'Завершён',     bg: '#F5F5F5',  color: '#666'   },
+  pending:   { label: 'Ожидает',      bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
+  confirmed: { label: 'Подтверждён',  bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
+  rejected:  { label: 'Отклонён',     bg: 'var(--color-legacy-ffebee)', color: 'var(--color-danger)' },
+  cancelled: { label: 'Отменён',      bg: 'var(--color-legacy-f5f5f5)',  color: 'var(--color-legacy-999)'   },
+  completed: { label: 'Завершён',     bg: 'var(--color-legacy-f5f5f5)',  color: 'var(--color-legacy-666)'   },
 }
 
 const statusFilters = [
@@ -56,7 +56,7 @@ function OrderCard({ order, onConfirm, onReject }) {
         <div className="flex gap-2 mt-3">
           <button onClick={() => onConfirm(order.id)}
             className="flex-1 py-2 rounded-xl text-xs font-semibold border-none cursor-pointer"
-            style={{ background: '#34C759', color: '#fff' }}>
+            style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}>
             Подтвердить
           </button>
           <button onClick={() => onReject(order.id)}
@@ -74,7 +74,7 @@ function ListingItem({ listing }) {
   return (
     <div className="flex items-center gap-3 py-3" style={{ borderBottom: '1px solid var(--color-bg-secondary)' }}>
       <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-        style={{ background: listing.isActive ? '#E8F5E9' : '#F5F5F5', color: listing.isActive ? '#34C759' : '#999' }}>
+        style={{ background: listing.isActive ? 'var(--color-legacy-e8f5e9)' : 'var(--color-legacy-f5f5f5)', color: listing.isActive ? 'var(--color-primary)' : 'var(--color-legacy-999)' }}>
         <span className="text-[10px] font-bold">{SERVICE_LABELS[listing.type]?.[0] || '?'}</span>
       </div>
       <div className="flex-1 min-w-0">
@@ -83,7 +83,7 @@ function ListingItem({ listing }) {
           {(listing.price || 0).toLocaleString()} тг/{listing.priceUnit} · {listing.rating > 0 ? `★ ${listing.rating}` : '—'}
         </p>
       </div>
-      <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: listing.isActive ? '#34C759' : '#ccc' }} />
+      <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: listing.isActive ? 'var(--color-primary)' : 'var(--color-legacy-ccc)' }} />
     </div>
   )
 }
@@ -222,8 +222,8 @@ export default function SellerDashboardPage() {
 
         {/* Статистика */}
         <div className="flex gap-3">
-          <StatCard label="Ожидают" value={stats.pending} color="#FF9500" />
-          <StatCard label="Заказов" value={stats.totalOrders} color="#34C759" />
+          <StatCard label="Ожидают" value={stats.pending} color="var(--color-warning)" />
+          <StatCard label="Заказов" value={stats.totalOrders} color="var(--color-primary)" />
           <StatCard label="Доход" value={`${(stats.totalRevenue / 1000).toFixed(0)}K`} />
         </div>
 

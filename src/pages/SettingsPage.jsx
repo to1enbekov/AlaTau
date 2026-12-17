@@ -122,7 +122,7 @@ export default function SettingsPage() {
               className="w-24 h-24 rounded-full object-cover"
               style={{ border: '3px solid var(--color-bg-secondary)' }} />
             <div className="absolute bottom-0 right-0 w-8 h-8 rounded-full flex items-center justify-center"
-              style={{ background: '#34C759', border: '3px solid var(--color-bg)' }}>
+              style={{ background: 'var(--color-primary)', border: '3px solid var(--color-bg)' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
                 <path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5Z" />
               </svg>
@@ -150,14 +150,14 @@ export default function SettingsPage() {
 
         {/* Ошибка */}
         {error && (
-          <div className="rounded-xl px-4 py-3 text-sm font-medium" style={{ background: '#FFE5E5', color: '#FF3B30' }}>
+          <div className="rounded-xl px-4 py-3 text-sm font-medium" style={{ background: 'var(--color-legacy-ffe5e5)', color: 'var(--color-danger)' }}>
             {error}
           </div>
         )}
 
         {/* Toast */}
         {toast && (
-          <div className="rounded-xl px-4 py-3 text-sm font-medium" style={{ background: '#E8F5E9', color: '#34C759' }}>
+          <div className="rounded-xl px-4 py-3 text-sm font-medium" style={{ background: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' }}>
             {toast}
           </div>
         )}
@@ -170,7 +170,7 @@ export default function SettingsPage() {
           onClick={handleSave}
           disabled={saving}
           className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
-          style={{ background: saving ? 'var(--color-bg-secondary)' : '#34C759', color: saving ? 'var(--color-text-secondary)' : '#fff' }}>
+          style={{ background: saving ? 'var(--color-bg-secondary)' : 'var(--color-primary)', color: saving ? 'var(--color-text-secondary)' : 'var(--color-white)' }}>
           {saving ? 'Сохранение...' : 'Сохранить'}
         </button>
       </div>

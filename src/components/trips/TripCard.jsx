@@ -2,9 +2,9 @@ import { useNavigate } from 'react-router-dom'
 
 const statusLabels = { confirmed: 'Подтверждено', pending: 'Ожидает', completed: 'Завершено' }
 const statusColors = {
-  confirmed: '#34C759',
-  pending: '#FF9500',
-  completed: '#8E8E93',
+  confirmed: 'var(--color-primary)',
+  pending: 'var(--color-warning)',
+  completed: 'var(--color-text-secondary)',
 }
 
 export default function TripCard({ trip }) {
@@ -62,14 +62,14 @@ export default function TripCard({ trip }) {
             <button
               onClick={(e) => { e.stopPropagation(); navigate(`/payment/${trip.id}`) }}
               className="text-[13px] font-semibold px-5 py-2 rounded-full border-none cursor-pointer active:scale-[0.97] transition-transform"
-              style={{ background: '#FF9500', color: '#fff' }}
+              style={{ background: 'var(--color-warning)', color: 'var(--color-white)' }}
             >
               Оплатить
             </button>
           )}
           {trip.status === 'confirmed' && (
             <span className="text-[13px] font-semibold px-5 py-2 rounded-full"
-              style={{ background: 'rgba(52,199,89,0.25)', color: '#34C759' }}>
+              style={{ background: 'rgba(52,199,89,0.25)', color: 'var(--color-primary)' }}>
               Оплачено
             </span>
           )}

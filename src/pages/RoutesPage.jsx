@@ -59,7 +59,7 @@ export default function RoutesPage() {
             </svg>
             {favCount > 0 && (
               <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] rounded-full flex items-center justify-center text-[10px] font-bold text-white px-1"
-                style={{ background: '#FF3B30' }}>
+                style={{ background: 'var(--color-danger)' }}>
                 {favCount}
               </span>
             )}

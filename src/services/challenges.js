@@ -1,3 +1,4 @@
+import {challenges,totalPoints,maxPoints as exampleMax} from '../data/challenges'
 import { supabase } from '../lib/supabase'
 
 const CATEGORY_LABELS = {
@@ -7,6 +8,7 @@ const CATEGORY_LABELS = {
 }
 
 export async function getChallenges(userId) {
+  if(!supabase)return challenges
   const { data: all, error } = await supabase
     .from('challenges')
     .select('*')
@@ -39,6 +41,7 @@ export async function getChallenges(userId) {
 }
 
 export async function getEcoPoints(userId) {
+  if(!supabase)return {totalPoints,maxPoints:exampleMax}
   const { data: challenges } = await supabase
     .from('challenges')
     .select('points')

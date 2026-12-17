@@ -96,7 +96,7 @@ export default function TripsPage() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] uppercase font-bold" style={{ color: trip.spotsLeft < 5 ? '#FF9500' : 'var(--color-text-secondary)' }}>
+                  <span className="text-[10px] uppercase font-bold" style={{ color: trip.spotsLeft < 5 ? 'var(--color-warning)' : 'var(--color-text-secondary)' }}>
                     Осталось мест: {trip.spotsLeft}
                   </span>
                 </div>

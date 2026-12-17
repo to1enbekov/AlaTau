@@ -208,7 +208,7 @@ export default function MarketplaceDetailModal({ item, category, onClose }) {
         <button
           onClick={handleBook}
           className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
-          style={{ background: 'var(--color-primary)', color: '#fff' }}
+          style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
         >
           Забронировать и оплатить
         </button>

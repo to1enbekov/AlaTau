@@ -10,8 +10,8 @@ export default function FilterTabs({ tabs, activeTab, onTabChange }) {
               onClick={() => onTabChange(tab.value)}
               className="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border-none cursor-pointer active:scale-[0.97] transition-all"
               style={{
-                background: isActive ? '#34C759' : 'var(--color-bg-secondary)',
-                color: isActive ? '#fff' : 'var(--color-text-secondary)',
+                background: isActive ? 'var(--color-primary)' : 'var(--color-bg-secondary)',
+                color: isActive ? 'var(--color-white)' : 'var(--color-text-secondary)',
               }}
             >
               {tab.label}

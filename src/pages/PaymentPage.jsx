@@ -79,8 +79,8 @@ export default function PaymentPage() {
       <div className="flex flex-col items-center justify-center h-full px-8 text-center"
         style={{ background: 'var(--color-bg)' }}>
         <div className="w-24 h-24 rounded-full flex items-center justify-center mb-6"
-          style={{ background: '#E8F5E9' }}>
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#34C759" strokeWidth="2.5">
+          style={{ background: 'var(--color-legacy-e8f5e9)' }}>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2.5">
             <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
             <polyline points="22 4 12 14.01 9 11.01"/>
           </svg>
@@ -93,7 +93,7 @@ export default function PaymentPage() {
           {isMarketplace ? 'Продавец получит уведомление и подтвердит бронь' : 'Продавцы получат уведомление и подтвердят бронь'}
         </p>
         <div className="mt-6 flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#34C759' }} />
+          <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--color-primary)' }} />
           <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
             {isMarketplace ? 'Переходим в маркетплейс...' : 'Переходим к поездкам...'}
           </span>
@@ -171,9 +171,9 @@ export default function PaymentPage() {
         <div className="rounded-2xl p-4" style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}>
           <p className="text-sm font-semibold mb-3" style={{ color: 'var(--color-text)' }}>Способ оплаты</p>
           <div className="flex items-center gap-3 p-3 rounded-xl"
-            style={{ background: 'var(--color-bg-secondary)', border: '2px solid #E30613' }}>
+            style={{ background: 'var(--color-bg-secondary)', border: '2px solid var(--color-legacy-e30613)' }}>
             <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: '#E30613' }}>
+              style={{ background: 'var(--color-legacy-e30613)' }}>
               <span className="text-white font-black text-[11px] leading-none">kaspi</span>
             </div>
             <div>
@@ -181,7 +181,7 @@ export default function PaymentPage() {
               <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>Быстрая оплата через Kaspi</p>
             </div>
             <div className="ml-auto w-5 h-5 rounded-full flex items-center justify-center"
-              style={{ background: '#E30613' }}>
+              style={{ background: 'var(--color-legacy-e30613)' }}>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
@@ -208,7 +208,7 @@ export default function PaymentPage() {
           onClick={handlePay}
           disabled={paying}
           className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-all"
-          style={{ background: '#E30613', color: '#fff', opacity: paying ? 0.8 : 1 }}
+          style={{ background: 'var(--color-legacy-e30613)', color: 'var(--color-white)', opacity: paying ? 0.8 : 1 }}
         >
           {paying ? (
             <span className="flex items-center justify-center gap-2">

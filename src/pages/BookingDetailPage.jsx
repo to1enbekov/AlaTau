@@ -9,9 +9,9 @@ const TYPE_ICONS = {
 }
 
 const STATUS_CONFIG = {
-  paid:      { label: 'Оплачено',  bg: '#E8F5E9', color: '#34C759' },
-  pending:   { label: 'Ожидает оплаты', bg: '#FFF3E0', color: '#FF9500' },
-  cancelled: { label: 'Отменено',  bg: '#F5F5F5',  color: '#999'    },
+  paid:      { label: 'Оплачено',  bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
+  pending:   { label: 'Ожидает оплаты', bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
+  cancelled: { label: 'Отменено',  bg: 'var(--color-legacy-f5f5f5)',  color: 'var(--color-legacy-999)'    },
 }
 
 export default function BookingDetailPage() {
@@ -56,8 +56,8 @@ export default function BookingDetailPage() {
 
         {/* Карточка услуги */}
         <div className="rounded-2xl overflow-hidden relative h-44" style={{ background: 'var(--color-primary)', boxShadow: 'var(--shadow-card)' }}>
-          <div className="absolute top-0 right-0 w-32 h-32 rounded-full opacity-10" style={{ background: '#fff', transform: 'translate(30%, -30%)' }} />
-          <div className="absolute bottom-0 left-0 w-20 h-20 rounded-full opacity-10" style={{ background: '#fff', transform: 'translate(-30%, 30%)' }} />
+          <div className="absolute top-0 right-0 w-32 h-32 rounded-full opacity-10" style={{ background: 'var(--color-white)', transform: 'translate(30%, -30%)' }} />
+          <div className="absolute bottom-0 left-0 w-20 h-20 rounded-full opacity-10" style={{ background: 'var(--color-white)', transform: 'translate(-30%, 30%)' }} />
           <div className="absolute top-3 left-3">
             <span className="px-3 py-1.5 rounded-full text-xs font-semibold"
               style={{ background: status.bg, color: status.color }}>
@@ -133,7 +133,7 @@ export default function BookingDetailPage() {
         {/* Статус инфо */}
         {booking.status === 'paid' && (
           <div className="flex items-start gap-2 px-1">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34C759" strokeWidth="2" className="flex-shrink-0 mt-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" className="flex-shrink-0 mt-0.5">
               <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
@@ -143,7 +143,7 @@ export default function BookingDetailPage() {
         )}
         {booking.status === 'pending' && (
           <div className="flex items-start gap-2 px-1">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF9500" strokeWidth="2" className="flex-shrink-0 mt-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" strokeWidth="2" className="flex-shrink-0 mt-0.5">
               <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
@@ -153,7 +153,7 @@ export default function BookingDetailPage() {
         )}
         {booking.status === 'cancelled' && (
           <div className="flex items-start gap-2 px-1">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" strokeWidth="2" className="flex-shrink-0 mt-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-legacy-999)" strokeWidth="2" className="flex-shrink-0 mt-0.5">
               <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
@@ -182,14 +182,14 @@ export default function BookingDetailPage() {
               }
             })}
             className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
-            style={{ background: 'var(--color-primary)', color: '#fff' }}
+            style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
           >
             Оплатить {booking.price.toLocaleString()} тг
           </button>
         )}
         {booking.status === 'paid' && (
           <button disabled className="w-full py-4 rounded-2xl text-base font-bold border-none"
-            style={{ background: '#E8F5E9', color: '#34C759' }}>
+            style={{ background: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' }}>
             Оплачено
           </button>
         )}

@@ -13,7 +13,7 @@ const SERVICE_ICONS = {
 }
 
 const statusLabels = { draft: 'Черновик', pending: 'Ожидает оплаты', confirmed: 'Подтверждено', completed: 'Завершено' }
-const statusColors = { draft: '#8E8E93', pending: '#FF9500', confirmed: '#34C759', completed: '#8E8E93' }
+const statusColors = { draft: 'var(--color-text-secondary)', pending: 'var(--color-warning)', confirmed: 'var(--color-primary)', completed: 'var(--color-text-secondary)' }
 
 // Мок-данные для dev-режима (без Supabase)
 const DEMO_TRIPS = {
@@ -221,7 +221,7 @@ export default function TripDetailsPage() {
         {/* Инфо о статусе */}
         {trip.status === 'confirmed' && (
           <div className="flex items-start gap-2 px-1">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34C759" strokeWidth="2" className="flex-shrink-0 mt-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" className="flex-shrink-0 mt-0.5">
               <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
@@ -231,7 +231,7 @@ export default function TripDetailsPage() {
         )}
         {trip.status === 'pending' && (
           <div className="flex items-start gap-2 px-1">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF9500" strokeWidth="2" className="flex-shrink-0 mt-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" strokeWidth="2" className="flex-shrink-0 mt-0.5">
               <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
@@ -261,7 +261,7 @@ export default function TripDetailsPage() {
           <button
             onClick={() => navigate(`/payment/${trip.id}`)}
             className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
-            style={{ background: 'var(--color-primary)', color: '#fff' }}
+            style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
           >
             Оплатить {(trip.total_price || 0).toLocaleString()} тг
           </button>
@@ -270,7 +270,7 @@ export default function TripDetailsPage() {
           <button
             disabled
             className="w-full py-4 rounded-2xl text-base font-bold border-none"
-            style={{ background: '#E8F5E9', color: '#34C759' }}
+            style={{ background: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' }}
           >
             ✓ Поездка подтверждена
           </button>
@@ -279,7 +279,7 @@ export default function TripDetailsPage() {
           <button
             onClick={() => setShowReview(!showReview)}
             className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
-            style={{ background: showReview ? 'var(--color-bg-secondary)' : '#34C759', color: showReview ? 'var(--color-text-secondary)' : '#fff' }}
+            style={{ background: showReview ? 'var(--color-bg-secondary)' : 'var(--color-primary)', color: showReview ? 'var(--color-text-secondary)' : 'var(--color-white)' }}
           >
             {showReview ? 'Скрыть' : 'Оставить отзыв'}
           </button>
@@ -287,7 +287,7 @@ export default function TripDetailsPage() {
         {trip.status === 'completed' && reviewSent && (
           <button disabled
             className="w-full py-4 rounded-2xl text-base font-bold border-none"
-            style={{ background: '#E8F5E9', color: '#34C759' }}>
+            style={{ background: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' }}>
             Отзыв отправлен
           </button>
         )}

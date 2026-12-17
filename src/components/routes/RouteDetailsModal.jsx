@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 
 const difficultyLabels = { easy: 'Лёгкий', medium: 'Средний', hard: 'Сложный' }
-const difficultyColors = { easy: '#34C759', medium: '#FF9500', hard: '#FF3B30' }
+const difficultyColors = { easy: 'var(--color-primary)', medium: 'var(--color-warning)', hard: 'var(--color-danger)' }
 
 export default function RouteDetailsModal({ route, onClose }) {
   const navigate = useNavigate()
@@ -33,7 +33,7 @@ export default function RouteDetailsModal({ route, onClose }) {
                 {difficultyLabels[route.difficulty]}
               </div>
               <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg" style={{ background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(10px)' }}>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="#F0C14B" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--color-star)" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 <span className="text-white text-xs font-bold">{route.rating}</span>
               </div>
             </div>
@@ -72,7 +72,7 @@ export default function RouteDetailsModal({ route, onClose }) {
           <button
             onClick={() => { onClose(); navigate('/trips') }}
             className="w-full py-4 rounded-2xl text-base font-bold text-white border-none cursor-pointer active:scale-[0.98] transition-transform"
-            style={{ background: '#34C759', boxShadow: '0 8px 16px rgba(52,199,89,0.25)' }}
+            style={{ background: 'var(--color-primary)', boxShadow: '0 8px 16px rgba(52,199,89,0.25)' }}
           >
             Афиша походов
           </button>

@@ -1,3 +1,4 @@
+import {routes} from '../data/routes'
 import { supabase } from '../lib/supabase'
 
 // Преобразуем данные БД в формат, ожидаемый компонентами
@@ -30,6 +31,7 @@ function mapRoute(r) {
 }
 
 export async function getRoutes({ search = '', difficulty = 'all', region = 'all' } = {}) {
+  if (!supabase) return routes.filter(r=>(difficulty==='all'||r.difficulty===difficulty)&&r.title.toLowerCase().includes(search.toLowerCase()))
   let query = supabase
     .from('routes')
     .select('*')
@@ -54,6 +56,7 @@ export async function getRoutes({ search = '', difficulty = 'all', region = 'all
 }
 
 export async function getRegions() {
+  if(!supabase)return []
   const { data, error } = await supabase
     .from('routes')
     .select('region')

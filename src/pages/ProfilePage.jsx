@@ -58,11 +58,11 @@ export default function ProfilePage() {
 
       {/* Баннер */}
       <div className="relative overflow-hidden rounded-b-3xl"
-        style={{ background: 'linear-gradient(135deg, #34C759 0%, #28A745 50%, #1E7E34 100%)' }}>
+        style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-legacy-28a745) 50%, var(--color-legacy-1e7e34) 100%)' }}>
         <div className="absolute top-0 right-0 w-40 h-40 rounded-full opacity-15"
-          style={{ background: '#fff', transform: 'translate(30%, -30%)' }} />
+          style={{ background: 'var(--color-white)', transform: 'translate(30%, -30%)' }} />
         <div className="absolute bottom-0 left-0 w-28 h-28 rounded-full opacity-10"
-          style={{ background: '#fff', transform: 'translate(-30%, 30%)' }} />
+          style={{ background: 'var(--color-white)', transform: 'translate(-30%, 30%)' }} />
 
         <div className="relative px-5 pt-6 pb-6">
           <div className="flex items-center justify-between mb-4">
@@ -77,7 +77,7 @@ export default function ProfilePage() {
                 </svg>
                 {unreadCount > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] rounded-full flex items-center justify-center text-[9px] font-bold text-white px-1"
-                    style={{ background: '#FF3B30' }}>
+                    style={{ background: 'var(--color-danger)' }}>
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -99,7 +99,7 @@ export default function ProfilePage() {
                 className="w-20 h-20 rounded-full object-cover"
                 style={{ border: '3px solid rgba(255,255,255,0.5)' }} />
               <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                style={{ background: '#FFB800', border: '2px solid #34C759' }}>
+                style={{ background: 'var(--color-legacy-ffb800)', border: '2px solid var(--color-primary)' }}>
                 {level}
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function ProfilePage() {
               {username && <p className="text-sm text-white/70 truncate">{username}</p>}
               <div className="flex items-center gap-2 mt-1.5">
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold"
-                  style={{ background: 'rgba(255,255,255,0.25)', color: '#fff' }}>
+                  style={{ background: 'rgba(255,255,255,0.25)', color: 'var(--color-white)' }}>
                   {levelName}
                 </span>
               </div>
@@ -119,7 +119,7 @@ export default function ProfilePage() {
           <div className="mt-4">
             <div className="w-full rounded-full overflow-hidden" style={{ height: '6px', background: 'rgba(255,255,255,0.25)' }}>
               <div className="h-full rounded-full transition-all duration-500"
-                style={{ width: `${levelProgress}%`, background: '#fff' }} />
+                style={{ width: `${levelProgress}%`, background: 'var(--color-white)' }} />
             </div>
             <div className="flex justify-between mt-1.5">
               <span className="text-xs text-white/60">Прогресс уровня</span>
