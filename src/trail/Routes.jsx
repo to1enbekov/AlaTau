@@ -1,3 +1,4 @@
+import Offline from './Offline'
 import Guide from './Guide'
 import {Link} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
@@ -22,7 +23,7 @@ export default function RoutesPage(){
  <div className="chips">{tracks.map(r=><button key={r.id} className={'btn '+(r.id===track.id?'tint':'')} onClick={()=>selectTrack(r.id)}>{r.title}</button>)}</div>
  <article className="panel stack"><div className="row spread"><h2 className="row"><MountainSnow/>{track.title}</h2><Link className="icon tint" to="/app" aria-label={t('map')}><Map/></Link></div>
  <small>{(track.meters/1000).toFixed(1)} km · {t('oneWay')} · {t('difficult')} {track.difficulty}/3</small>
- <Elevation track={track}/>
+ <Elevation track={track}/><Offline/>
  <small>{t('trailCaution')}</small>
  {track.services.map(([x,y,k])=><small key={x}>{t(k)} · {y.toFixed(5)}, {x.toFixed(5)} · OSM</small>)}
  {remote()&&s.userId&&<button className="btn" onClick={()=>attempt(async()=>{await unwrap(remote().from('hiking_preferences').upsert({user_id:uid(),track:s.profile.track===track.id?null:track.id}));await refresh()})}><Pin/>{t(s.profile.track===track.id?'planned':'plan')}</button>}

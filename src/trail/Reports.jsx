@@ -16,7 +16,7 @@ function Form({draft,update,close,pick}){
  try{
  const gps=await locate(),p=point||gps
  if(distance(gps,p)>500)throw Error(t('range'))
- const data={id:crypto.randomUUID(),kind,severity,description,lon:p.lon,lat:p.lat,gpsLon:gps.lon,gpsLat:gps.lat,altitude:p.altitude??gps.altitude,created_at:now()}
+ const data={photoAI:!!file&&localStorage.getItem('photoAI')==='yes',id:crypto.randomUUID(),kind,severity,description,lon:p.lon,lat:p.lat,gpsLon:gps.lon,gpsLat:gps.lat,altitude:p.altitude??gps.altitude,created_at:now()}
  const result=await submit('report',data,await compress(file))
  close();notify(t(result))
  }finally{wait(false)}
