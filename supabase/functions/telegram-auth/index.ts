@@ -1,123 +1,57 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+import {env,admin,caller,json} from '../_shared/api.ts'
+const enc=new TextEncoder()
+async function hmac(secret:BufferSource,body:string){
+ const key=await crypto.subtle.importKey('raw',secret,{name:'HMAC',hash:'SHA-256'},false,['sign'])
+ return crypto.subtle.sign('HMAC',key,enc.encode(body))
 }
-
-// Проверяет подпись Telegram initData через HMAC-SHA256
-async function validateTelegramData(initData: string, botToken: string) {
-  const params = new URLSearchParams(initData)
-  const hash = params.get('hash')
-  if (!hash) throw new Error('No hash in initData')
-  params.delete('hash')
-
-  const dataCheckString = [...params.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([k, v]) => `${k}=${v}`)
-    .join('\n')
-
-  const encoder = new TextEncoder()
-
-  // secret = HMAC-SHA256("WebAppData", bot_token)
-  const keyMaterial = await crypto.subtle.importKey(
-    'raw', encoder.encode('WebAppData'),
-    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
-  )
-  const secretKey = await crypto.subtle.sign('HMAC', keyMaterial, encoder.encode(botToken))
-
-  // verify = HMAC-SHA256(secret, data_check_string)
-  const signKey = await crypto.subtle.importKey(
-    'raw', secretKey,
-    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
-  )
-  const signature = await crypto.subtle.sign('HMAC', signKey, encoder.encode(dataCheckString))
-
-  const calculatedHash = Array.from(new Uint8Array(signature))
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('')
-
-  if (calculatedHash !== hash) throw new Error('Invalid Telegram signature')
-
-  const userStr = params.get('user')
-  if (!userStr) throw new Error('No user in initData')
-  return JSON.parse(userStr)
+async function verify(data:string,widget:boolean){
+ const params=new URLSearchParams(data),hash=params.get('hash'),time=Number(params.get('auth_date'))
+ if(!hash||!Number.isFinite(time)||Math.abs(Date.now()/1000-time)>300||!env('TELEGRAM_BOT_TOKEN'))throw Error()
+ params.delete('hash')
+ if(new Set(params.keys()).size!==Array.from(params).length)throw Error()
+ params.sort()
+ const body=Array.from(params,([k,v])=>k+'='+v).join('\n'),token=env('TELEGRAM_BOT_TOKEN')
+ const secret=widget?await crypto.subtle.digest('SHA-256',enc.encode(token)):await hmac(enc.encode('WebAppData'),token)
+ const sig=new Uint8Array(await hmac(secret,body))
+ if(!/^[a-f0-9]{64}$/.test(hash)||sig.reduce((m,v,i)=>m|(v^parseInt(hash.slice(i*2,i*2+2),16)),0))throw Error()
+ const identity=widget?Object.fromEntries(params):JSON.parse(params.get('user')||'{}')
+ if(!Number.isSafeInteger(+identity.id)||+identity.id<=0)throw Error()
+ return identity
 }
-
-Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
-  }
-
-  try {
-    const { initData } = await req.json()
-
-    const BOT_TOKEN              = Deno.env.get('TELEGRAM_BOT_TOKEN')!
-    const SUPABASE_URL           = Deno.env.get('SUPABASE_URL')!
-    const SUPABASE_SERVICE_ROLE  = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-
-    // 1. Валидируем данные от Telegram
-    const tgUser = await validateTelegramData(initData, BOT_TOKEN)
-
-    // 2. Создаём admin-клиент
-    const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE, {
-      auth: { autoRefreshToken: false, persistSession: false }
-    })
-
-    // 3. Детерминированный email + пароль на основе Telegram ID
-    //    Пользователь никогда не видит это — это внутренний механизм
-    const email    = `tg_${tgUser.id}@alatau.app`
-    const password = `tg_${tgUser.id}_${BOT_TOKEN.slice(-10)}`
-
-    // 4. Пробуем войти (пользователь уже существует)
-    let { data: signInData } = await admin.auth.signInWithPassword({ email, password })
-
-    // 5. Если не существует — создаём
-    if (!signInData?.session) {
-      const { data: created, error: createErr } = await admin.auth.admin.createUser({
-        email,
-        password,
-        email_confirm: true,
-      })
-      if (createErr) throw createErr
-
-      // Входим после создания
-      const { data: freshLogin } = await admin.auth.signInWithPassword({ email, password })
-      signInData = freshLogin
-    }
-
-    if (!signInData?.session) throw new Error('Failed to obtain session')
-
-    const userId = signInData.user!.id
-
-    // 6. Upsert пользователя в нашей таблице users
-    await admin.from('users').upsert({
-      id:          userId,
-      telegram_id: tgUser.id,
-      username:    tgUser.username   ?? null,
-      first_name:  tgUser.first_name ?? null,
-      last_name:   tgUser.last_name  ?? null,
-      avatar_url:  tgUser.photo_url  ?? null,
-      updated_at:  new Date().toISOString(),
-    }, { onConflict: 'id' })
-
-    // 7. Получаем актуальные данные пользователя
-    const { data: userData } = await admin
-      .from('users')
-      .select('*')
-      .eq('id', userId)
-      .single()
-
-    return new Response(
-      JSON.stringify({ session: signInData.session, user: userData }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    )
-
-  } catch (err: any) {
-    console.error('[telegram-auth]', err.message)
-    return new Response(
-      JSON.stringify({ error: err.message }),
-      { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    )
-  }
+Deno.serve(async req=>{
+ if(req.method==='OPTIONS')return json({})
+ try{
+ const input=await req.json()
+ if(input.vapid)return json({key:env('VAPID_PUBLIC_KEY')})
+ const t=await verify(input.widget?new URLSearchParams(input.widget).toString():input.initData,!!input.widget)
+ const db=admin(),tgid=Number(t.id)
+ const {data:link,error}=await db.from('telegram_links').select('user_id').eq('telegram_id',tgid).maybeSingle()
+ if(error)throw error
+ let account=link?.user_id
+ if(input.link){
+ const user=await caller(req);if(!user||(account&&account!==user.id))return json({error:'Account conflict'},409)
+ account=user.id
+ }else if(!account){
+ const legacy=await db.from('users').select('id').eq('telegram_id',tgid).maybeSingle()
+ if(legacy.data){
+ const old=await db.auth.admin.getUserById(legacy.data.id)
+ if(old.data.user?.email!=='tg_'+tgid+'@alatau.app')throw Error()
+ account=legacy.data.id
+ }else{
+ const created=await db.auth.admin.createUser({email:crypto.randomUUID()+'@telegram.invalid',email_confirm:true,app_metadata:{telegram:tgid}})
+ if(!created.data.user)throw Error()
+ account=created.data.user.id
+ await db.from('users').update({first_name:t.first_name,last_name:t.last_name,username:t.username,avatar_url:t.photo_url}).eq('id',account)
+ }
+ }
+ const bound=await db.rpc('telegram_binding',{tgid,account});if(bound.error)throw bound.error
+ if(input.link)return json({linked:true})
+ const user=(await db.auth.admin.getUserById(account)).data.user
+ if(!user?.email)throw Error()
+ const {data,error:err}=await db.auth.admin.generateLink({type:'magiclink',email:user.email})
+ if(err||data.user.id!==account)throw Error()
+ const auth=await admin().auth.verifyOtp({token_hash:data.properties.hashed_token,type:'email'})
+ if(!auth.data.session||auth.data.user?.id!==account)throw Error()
+ return json({session:auth.data.session})
+ }catch{return json({error:'Telegram authentication failed'},401)}
 })

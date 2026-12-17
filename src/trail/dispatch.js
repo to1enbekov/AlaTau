@@ -4,6 +4,8 @@ import {assessment,reputation,ttl} from './hazards'
 import i18n from '../i18n'
 export function localAction(type,data,photo){
  const s=get(),row={...data,user_id:uid(),created_at:data.created_at||now()}
+ if(type==='sos_events')set({sos:[row,...s.sos]})
+ if(type==='cancel')set({sos:s.sos.filter(x=>x.id!==data.id)})
  if(type==='group_messages')set({messages:[...s.messages,row]})
  if(type==='checkins')set({checks:[...s.checks,row]})
  if(type==='report'){
@@ -31,7 +33,8 @@ export async function deliver(type,data,photo){
  return unwrap(db.rpc('report',{payload}))
  }
  if(type==='vote')return unwrap(db.rpc('vote',data))
- if(['checkins','group_messages'].includes(type))return unwrap(db.from(type).insert(data))
+ if(type==='cancel')return unwrap(db.from('sos_events').update({cancelled_at:data.cancelled_at}).eq('id',data.id))
+ if(['checkins','group_messages','sos_events'].includes(type))return unwrap(db.from(type).insert(data))
  throw Error(type)
 }
 export async function submit(type,data,photo){

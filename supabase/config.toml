@@ -1,0 +1,10 @@
+project_id = "alatau-diploma"
+
+[functions.telegram-auth]
+verify_jwt = false
+[functions.notify]
+verify_jwt = false
+[functions.bot]
+verify_jwt = false
+[functions.guide]
+verify_jwt = false
