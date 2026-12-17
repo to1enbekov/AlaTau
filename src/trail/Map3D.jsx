@@ -16,7 +16,7 @@ export default function Map3D({track,layers,pins,reports,pick,focus,onReport,fal
  else onReport?.(dots.find(p=>p.id===feature.properties.id))}} interactiveLayerIds={layers.hazards?['dots']:[]}
  terrain={{source:'relief',exaggeration:1.15}}>
  <NavigationControl position="top-right" visualizePitch/>
- <Source id="relief" {...dem}><Layer id="shade" type="hillshade" paint={{'hillshade-exaggeration':.38}}/></Source>
+ <Source id="relief" {...dem}/><Source id="shading" {...dem}><Layer id="shade" type="hillshade" paint={{'hillshade-exaggeration':.38}}/></Source>
  <Source type="geojson" data="/paths.geojson"><Layer id="paths" type="line" paint={{'line-color':'#806146','line-dasharray':[2,2],'line-width':1.4}}/></Source>
  <Source type="geojson" data={geo({type:'LineString',coordinates:track.line})}><Layer id="route" type="line" layout={{visibility:layers.routes?'visible':'none'}} paint={{'line-color':'#087653','line-width':5}}/></Source>
  <Source id="reports" type="geojson" data={data} cluster clusterRadius={40} clusterMaxZoom={14}>

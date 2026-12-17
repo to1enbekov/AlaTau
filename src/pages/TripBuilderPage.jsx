@@ -149,7 +149,7 @@ export default function TripBuilderPage() {
     )
   }
 
-  if (!route) return null
+  if (!route) return <p className="page">Маршрут недоступен</p>
 
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--color-bg)' }}>

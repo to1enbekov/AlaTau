@@ -62,6 +62,7 @@ export default function RouteDetailsModal({ route, onClose }) {
             </div>
           </div>
 
+          <button className="btn tint mb-3 w-full" onClick={()=>navigate('/trip-builder/'+route.id)}>Выбрать гида</button>
           <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--color-text)' }}>Обзор маршрута</h3>
           <p className="text-sm leading-relaxed whitespace-pre-wrap" style={{ color: 'var(--color-text-secondary)' }}>
             {route.description}

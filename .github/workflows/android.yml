@@ -21,7 +21,9 @@ jobs:
         with:
           java-version: '21'
           distribution: temurin
-      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - run: npm ci
       - run: npm run build && npx cap sync android
       - name: Assemble APKs
