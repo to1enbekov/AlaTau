@@ -1,4 +1,21 @@
 export const phrases = {
+  roundTrip: ['Туда и обратно', 'Барып қайту', 'Round trip'],
+  chooseGuide: ['Выбрать гида', 'Гид таңдау', 'Choose a guide'],
+  searchTrail: ['Найти маршрут', 'Бағытты іздеу', 'Search routes'],
+  everyRoute: ['Все', 'Барлығы', 'All'],
+  favourites: ['Избранное', 'Таңдаулы', 'Favourites'],
+  emptySearch: ['Маршрутов не найдено', 'Бағыт табылмады', 'No routes found'],
+  passMissing: ['Озёрный перевал · без трека', 'Озёрный асуы · трек жоқ', 'Ozerny Pass · no track'],
+  easyTrail: ['Лёгкие', 'Жеңіл', 'Easy'],
+  midTrail: ['Средние', 'Орташа', 'Moderate'],
+  hardTrail: ['Сложные', 'Күрделі', 'Hard'],
+  startPin: ['Старт', 'Бастау', 'Start'],
+  roadPart: [
+    'Часть пути проходит по дороге. Уточните доступ и условия прохода.',
+    'Жолдың бір бөлігі автожолмен өтеді. Өту шарттарын анықтаңыз.',
+    'Part of the trail uses roads. Check pedestrian access.',
+  ],
+
   example: ['Пример', 'Үлгі', 'Example'],
   examples: [
     'Учебные отметки · не сводка с местности',

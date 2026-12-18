@@ -422,3 +422,51 @@ small,
   border-radius: 14px;
   background: color-mix(in srgb, var(--signal) 14%, transparent);
 }
+
+.rail {
+  display: flex;
+  overflow: auto;
+  gap: 8px;
+  scrollbar-width: none;
+  padding-block: 3px;
+}
+.rail .btn {
+  flex: none;
+}
+.art,
+.trailCard img {
+  width: 100%;
+  object-fit: cover;
+  height: 152px;
+  border-radius: 18px;
+}
+.trailCard {
+  position: relative;
+  isolation: isolate;
+}
+.trailCard img {
+  height: 190px;
+}
+.trailCard a > div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 38px 18px 15px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(transparent, #041923ed);
+  color: white;
+}
+.trailCard button {
+  position: absolute;
+  inset: 12px 12px auto auto;
+}
+.trailCard button[aria-pressed='true'] {
+  color: var(--color-danger);
+}
+.topo.schematic {
+  background: repeating-linear-gradient(
+    145deg,
+    var(--mint),
+    var(--mint) 19px,
+    var(--color-bg-secondary) 20px
+  );
+}

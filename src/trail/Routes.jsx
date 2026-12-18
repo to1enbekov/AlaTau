@@ -45,7 +45,7 @@ function Elevation({ track }) {
       </svg>
       <div className="row spread">
         <small>{low} m</small>
-        <b>↗ {high - low} m</b>
+        <b>↕ {high - low} m</b>
         <small>{high} m</small>
       </div>
     </div>
@@ -58,8 +58,13 @@ export default function RoutesPage() {
   const along = s.reports.filter((r) => active(r) && trailDistance(r, track.line) < 300)
   return (
     <main className="page stack">
-      <h1>{t('routes')}</h1>
-      <div className="chips">
+      <div className="row spread">
+        <h1>{t('routes')}</h1>
+        <Link className="btn tint" to="/catalog">
+          {t('catalog')}
+        </Link>
+      </div>
+      <div className="rail">
         {tracks.map((r) => (
           <button
             key={r.id}
@@ -80,8 +85,17 @@ export default function RoutesPage() {
             <Map />
           </Link>
         </div>
+        <img alt="" className="art" src={track.image} />
+        <p>{track.description}</p>
+        {track.road && <small>{t('roadPart')}</small>}
         <small>
           {(track.meters / 1000).toFixed(1)} km · {t('oneWay')} · {t('difficult')} {track.difficulty}/3
+        </small>
+        <b>
+          ↑ {track.ascent} m · ↓ {track.descent} m
+        </b>
+        <small>
+          {t('roundTrip')} · ≈ {track.hours} h
         </small>
         <Elevation track={track} />
         <Offline />
@@ -188,6 +202,9 @@ export default function RoutesPage() {
         <Guide mode="analysis" />
       </section>
       <h2>{t('services')}</h2>
+      <Link className="btn primary" to={remote() ? '/marketplace' : '/trip-builder/' + track.id}>
+        {t('chooseGuide')}
+      </Link>
       {['catalog', 'marketplace', 'trips', 'challenges'].map((path, i) => (
         <Link className="btn spread" key={path} to={'/' + path}>
           {t(['catalog', 'services', 'events', 'achieve'][i])}

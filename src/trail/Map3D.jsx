@@ -26,7 +26,14 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
   return (
     <Map
       ref={map}
-      initialViewState={{ longitude: 77.09, latitude: 43.155, zoom: 12.35, pitch: 46 }}
+      initialViewState={{
+        bounds: [
+          [Math.min(...track.line.map((p) => p[0])), Math.min(...track.line.map((p) => p[1]))],
+          [Math.max(...track.line.map((p) => p[0])), Math.max(...track.line.map((p) => p[1]))],
+        ],
+        fitBoundsOptions: { padding: 66, maxZoom: 15 },
+        pitch: 36,
+      }}
       mapStyle="https://tiles.openfreemap.org/styles/liberty"
       maxPitch={75}
       onError={(e) => {

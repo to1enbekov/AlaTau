@@ -63,6 +63,20 @@ try {
       await p.locator('.explore').waitFor()
       await shot('examples', '.explore .panel')
     }
+    if (phase === 'P1') {
+      await open('/catalog')
+      await p
+        .locator('.trailCard img')
+        .first()
+        .evaluate((img) => img.decode())
+      await shot('catalog')
+      await p.getByText('Кольсай I — II', { exact: true }).click()
+      await p.locator('.art').waitFor()
+      await shot('kolsai')
+      await open('/app/routes')
+      await btn('Пик Фурманова').click()
+      await shot('furmanov')
+    }
     // scenes
     await p.close()
   }

@@ -45,7 +45,7 @@ export default function MapPage() {
     weather: false,
   })
   const pins = [
-    { ...onTrack(track, 0), label: 'Медеу' },
+    { ...onTrack(track, 0), label: t('startPin') },
     { ...onTrack(track, 1), label: track.title },
     ...s.positions.map((p) => ({
       ...p,
@@ -75,7 +75,7 @@ export default function MapPage() {
     <main className="mapPage">
       {layers.terrain && s.network ? (
         <Suspense fallback={lite}>
-          <Map3D {...props} />
+          <Map3D key={track.id} {...props} />
         </Suspense>
       ) : (
         lite

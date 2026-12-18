@@ -1,4 +1,12 @@
-import { projection, unproject, xy } from './geo'
+const coords = (line, project) =>
+  line
+    .map((p) =>
+      project(p)
+        .map((n) => n.toFixed(1))
+        .join(','),
+    )
+    .join(' ')
+import { projection as fixedProject, unproject as fixedUnproject, xy } from './geo'
 import { useEffect, useState, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 export default function Topo({ track, layers, pins = [], reports = [], pick, focus, onReport }) {
@@ -19,21 +27,28 @@ export default function Topo({ track, layers, pins = [], reports = [], pick, foc
       .then((d) => setPaths(d.geometry.coordinates))
       .catch(() => {})
   }, [])
-  const coords = (line) =>
-    line
-      .map((p) =>
-        projection(p)
-          .map((n) => n.toFixed(1))
-          .join(','),
-      )
-      .join(' ')
+  const fixed = ['furmanov', 'panorama', 'kim'].includes(track.id)
+  const drawing = useMemo(() => {
+    if (fixed) return { projection: fixedProject, unproject: fixedUnproject }
+    const xs = track.line.map((p) => p[0]),
+      ys = track.line.map((p) => p[1])
+    const x = Math.min(...xs),
+      y = Math.max(...ys)
+    const w = Math.max(...xs) - x || 0.001,
+      h = y - Math.min(...ys) || 0.001
+    return {
+      projection: ([a, b]) => [125 + ((a - x) * 750) / w, 190 + ((y - b) * 500) / h],
+      unproject: ([a, b]) => ({ lon: x + ((a - 125) * w) / 750, lat: y - ((b - 190) * h) / 500 }),
+    }
+  }, [fixed, track])
+  const { projection, unproject } = drawing
   const pathsLayer = useMemo(
-    () => paths.map((line, i) => <polyline key={i} points={coords(line)} />),
+    () => paths.map((line, i) => <polyline key={i} points={coords(line, fixedProject)} />),
     [paths],
   )
   const dots = reports.filter((p) => layers.coverage || !['signal', 'offline'].includes(p.kind))
   return (
-    <div className="topo" ref={el}>
+    <div className={fixed ? 'topo' : 'topo schematic'} ref={el}>
       <svg
         viewBox="0 0 1000 900"
         preserveAspectRatio="none"
@@ -44,11 +59,11 @@ export default function Topo({ track, layers, pins = [], reports = [], pick, foc
           pick?.(unproject([p.x, p.y]))
         }}
       >
-        <g className="sidepaths">{pathsLayer}</g>
+        {fixed && <g className="sidepaths">{pathsLayer}</g>}
         {layers.routes && (
           <>
-            <polyline className="halo" points={coords(track.line)} />
-            <polyline className="route" points={coords(track.line)} />
+            <polyline className="halo" points={coords(track.line, projection)} />
+            <polyline className="route" points={coords(track.line, projection)} />
           </>
         )}
         {layers.heat &&
