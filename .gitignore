@@ -38,5 +38,7 @@ test-results/
 playwright-report/
 *.jks
 *.keystore
+*.p12
+*.dpapi.xml
 *.apk
 output/

@@ -1,0 +1,875 @@
+{
+  "lighthouseVersion": "11.7.1",
+  "requestedUrl": "http://127.0.0.1:4175/",
+  "mainDocumentUrl": "http://127.0.0.1:4175/",
+  "finalDisplayedUrl": "http://127.0.0.1:4175/",
+  "finalUrl": "http://127.0.0.1:4175/",
+  "fetchTime": "2026-12-18T00:43:16.700Z",
+  "gatherMode": "navigation",
+  "runWarnings": [],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "environment": {
+    "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Mobile Safari/537.36",
+    "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "benchmarkIndex": 2419.5,
+    "credits": {}
+  },
+  "audits": {
+    "viewport": {
+      "id": "viewport",
+      "title": "Has a `<meta name=\"viewport\">` tag with `width` or `initial-scale`",
+      "description": "A `<meta name=\"viewport\">` not only optimizes your app for mobile screen sizes, but also prevents [a 300 millisecond delay to user input](https://developer.chrome.com/blog/300ms-tap-delay-gone-away/). [Learn more about using the viewport meta tag](https://developer.chrome.com/docs/lighthouse/pwa/viewport/).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "warnings": [],
+      "metricSavings": {
+        "INP": 0
+      },
+      "details": {
+        "type": "debugdata",
+        "viewportContent": "width=device-width,initial-scale=1,viewport-fit=cover"
+      },
+      "guidanceLevel": 3
+    },
+    "installable-manifest": {
+      "id": "installable-manifest",
+      "title": "Web app manifest and service worker meet the installability requirements",
+      "description": "Service worker is the technology that enables your app to use many Progressive Web App features, such as offline, add to homescreen, and push notifications. With proper service worker and manifest implementations, browsers can proactively prompt users to add your app to their homescreen, which can lead to higher engagement. [Learn more about manifest installability requirements](https://developer.chrome.com/docs/lighthouse/pwa/installable-manifest/).",
+      "score": 1,
+      "scoreDisplayMode": "binary",
+      "warnings": [],
+      "details": {
+        "type": "table",
+        "headings": [],
+        "items": [],
+        "debugData": {
+          "type": "debugdata",
+          "manifestUrl": "http://127.0.0.1:4175/manifest.webmanifest"
+        }
+      }
+    },
+    "splash-screen": {
+      "id": "splash-screen",
+      "title": "Configured for a custom splash screen",
+      "description": "A themed splash screen ensures a high-quality experience when users launch your app from their homescreens. [Learn more about splash screens](https://developer.chrome.com/docs/lighthouse/pwa/splash-screen/).",
+      "score": 1,
+      "scoreDisplayMode": "binary",
+      "details": {
+        "type": "debugdata",
+        "items": [
+          {
+            "failures": [],
+            "isParseFailure": false,
+            "hasStartUrl": true,
+            "hasIconsAtLeast144px": true,
+            "hasIconsAtLeast512px": true,
+            "fetchesIcon": true,
+            "hasPWADisplayValue": true,
+            "hasBackgroundColor": true,
+            "hasThemeColor": true,
+            "hasShortName": true,
+            "shortNameLength": true,
+            "hasName": true,
+            "hasMaskableIcon": true
+          }
+        ]
+      }
+    },
+    "themed-omnibox": {
+      "id": "themed-omnibox",
+      "title": "Sets a theme color for the address bar.",
+      "description": "The browser address bar can be themed to match your site. [Learn more about theming the address bar](https://developer.chrome.com/docs/lighthouse/pwa/themed-omnibox/).",
+      "score": 1,
+      "scoreDisplayMode": "binary",
+      "details": {
+        "type": "debugdata",
+        "items": [
+          {
+            "failures": [],
+            "themeColor": "#123c30",
+            "isParseFailure": false,
+            "hasStartUrl": true,
+            "hasIconsAtLeast144px": true,
+            "hasIconsAtLeast512px": true,
+            "fetchesIcon": true,
+            "hasPWADisplayValue": true,
+            "hasBackgroundColor": true,
+            "hasThemeColor": true,
+            "hasShortName": true,
+            "shortNameLength": true,
+            "hasName": true,
+            "hasMaskableIcon": true
+          }
+        ]
+      }
+    },
+    "maskable-icon": {
+      "id": "maskable-icon",
+      "title": "Manifest has a maskable icon",
+      "description": "A maskable icon ensures that the image fills the entire shape without being letterboxed when installing the app on a device. [Learn about maskable manifest icons](https://developer.chrome.com/docs/lighthouse/pwa/maskable-icon-audit/).",
+      "score": 1,
+      "scoreDisplayMode": "binary"
+    },
+    "content-width": {
+      "id": "content-width",
+      "title": "Content is sized correctly for the viewport",
+      "description": "If the width of your app's content doesn't match the width of the viewport, your app might not be optimized for mobile screens. [Learn how to size content for the viewport](https://developer.chrome.com/docs/lighthouse/pwa/content-width/).",
+      "score": 1,
+      "scoreDisplayMode": "binary"
+    },
+    "pwa-cross-browser": {
+      "id": "pwa-cross-browser",
+      "title": "Site works cross-browser",
+      "description": "To reach the most number of users, sites should work across every major browser. [Learn about cross-browser compatibility](https://developer.chrome.com/docs/lighthouse/pwa/pwa-cross-browser/).",
+      "score": null,
+      "scoreDisplayMode": "manual"
+    },
+    "pwa-page-transitions": {
+      "id": "pwa-page-transitions",
+      "title": "Page transitions don't feel like they block on the network",
+      "description": "Transitions should feel snappy as you tap around, even on a slow network. This experience is key to a user's perception of performance. [Learn more about page transitions](https://developer.chrome.com/docs/lighthouse/pwa/pwa-page-transitions/).",
+      "score": null,
+      "scoreDisplayMode": "manual"
+    },
+    "pwa-each-page-has-url": {
+      "id": "pwa-each-page-has-url",
+      "title": "Each page has a URL",
+      "description": "Ensure individual pages are deep linkable via URL and that URLs are unique for the purpose of shareability on social media. [Learn more about providing deep links](https://developer.chrome.com/docs/lighthouse/pwa/pwa-each-page-has-url/).",
+      "score": null,
+      "scoreDisplayMode": "manual"
+    }
+  },
+  "configSettings": {
+    "output": [
+      "json"
+    ],
+    "maxWaitForFcp": 30000,
+    "maxWaitForLoad": 45000,
+    "pauseAfterFcpMs": 1000,
+    "pauseAfterLoadMs": 1000,
+    "networkQuietThresholdMs": 1000,
+    "cpuQuietThresholdMs": 1000,
+    "formFactor": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Mobile Safari/537.36",
+    "auditMode": false,
+    "gatherMode": false,
+    "clearStorageTypes": [
+      "file_systems",
+      "shader_cache",
+      "service_workers",
+      "cache_storage"
+    ],
+    "disableStorageReset": false,
+    "debugNavigation": false,
+    "channel": "cli",
+    "usePassiveGathering": false,
+    "disableFullPageScreenshot": false,
+    "skipAboutBlank": false,
+    "blankPage": "about:blank",
+    "ignoreStatusCode": false,
+    "budgets": null,
+    "locale": "en-US",
+    "blockedUrlPatterns": null,
+    "additionalTraceCategories": null,
+    "extraHeaders": null,
+    "precomputedLanternData": null,
+    "onlyAudits": null,
+    "onlyCategories": [
+      "pwa"
+    ],
+    "skipAudits": null
+  },
+  "categories": {
+    "pwa": {
+      "title": "PWA",
+      "description": "These checks validate the aspects of a Progressive Web App. [Learn what makes a good Progressive Web App](https://web.dev/articles/pwa-checklist).",
+      "manualDescription": "These checks are required by the baseline [PWA Checklist](https://web.dev/articles/pwa-checklist) but are not automatically checked by Lighthouse. They do not affect your score but it's important that you verify them manually.",
+      "supportedModes": [
+        "navigation"
+      ],
+      "auditRefs": [
+        {
+          "id": "installable-manifest",
+          "weight": 2,
+          "group": "pwa-installable"
+        },
+        {
+          "id": "splash-screen",
+          "weight": 1,
+          "group": "pwa-optimized"
+        },
+        {
+          "id": "themed-omnibox",
+          "weight": 1,
+          "group": "pwa-optimized"
+        },
+        {
+          "id": "content-width",
+          "weight": 1,
+          "group": "pwa-optimized"
+        },
+        {
+          "id": "viewport",
+          "weight": 2,
+          "group": "pwa-optimized"
+        },
+        {
+          "id": "maskable-icon",
+          "weight": 1,
+          "group": "pwa-optimized"
+        },
+        {
+          "id": "pwa-cross-browser",
+          "weight": 0
+        },
+        {
+          "id": "pwa-page-transitions",
+          "weight": 0
+        },
+        {
+          "id": "pwa-each-page-has-url",
+          "weight": 0
+        }
+      ],
+      "id": "pwa",
+      "score": 1
+    }
+  },
+  "categoryGroups": {
+    "metrics": {
+      "title": "Metrics"
+    },
+    "load-opportunities": {
+      "title": "Opportunities",
+      "description": "These suggestions can help your page load faster. They don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+    },
+    "budgets": {
+      "title": "Budgets",
+      "description": "Performance budgets set standards for the performance of your site."
+    },
+    "diagnostics": {
+      "title": "Diagnostics",
+      "description": "More information about the performance of your application. These numbers don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+    },
+    "pwa-installable": {
+      "title": "Installable"
+    },
+    "pwa-optimized": {
+      "title": "PWA Optimized"
+    },
+    "a11y-best-practices": {
+      "title": "Best practices",
+      "description": "These items highlight common accessibility best practices."
+    },
+    "a11y-color-contrast": {
+      "title": "Contrast",
+      "description": "These are opportunities to improve the legibility of your content."
+    },
+    "a11y-names-labels": {
+      "title": "Names and labels",
+      "description": "These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."
+    },
+    "a11y-navigation": {
+      "title": "Navigation",
+      "description": "These are opportunities to improve keyboard navigation in your application."
+    },
+    "a11y-aria": {
+      "title": "ARIA",
+      "description": "These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."
+    },
+    "a11y-language": {
+      "title": "Internationalization and localization",
+      "description": "These are opportunities to improve the interpretation of your content by users in different locales."
+    },
+    "a11y-audio-video": {
+      "title": "Audio and video",
+      "description": "These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."
+    },
+    "a11y-tables-lists": {
+      "title": "Tables and lists",
+      "description": "These are opportunities to improve the experience of reading tabular or list data using assistive technology, like a screen reader."
+    },
+    "seo-mobile": {
+      "title": "Mobile Friendly",
+      "description": "Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn how to make pages mobile-friendly](https://developers.google.com/search/mobile-sites/)."
+    },
+    "seo-content": {
+      "title": "Content Best Practices",
+      "description": "Format your HTML in a way that enables crawlers to better understand your app’s content."
+    },
+    "seo-crawl": {
+      "title": "Crawling and Indexing",
+      "description": "To appear in search results, crawlers need access to your app."
+    },
+    "best-practices-trust-safety": {
+      "title": "Trust and Safety"
+    },
+    "best-practices-ux": {
+      "title": "User Experience"
+    },
+    "best-practices-browser-compat": {
+      "title": "Browser Compatibility"
+    },
+    "best-practices-general": {
+      "title": "General"
+    },
+    "hidden": {
+      "title": ""
+    }
+  },
+  "stackPacks": [],
+  "fullPageScreenshot": {
+    "screenshot": {
+      "data": "data:image/webp;base64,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",
+      "width": 412,
+      "height": 823
+    },
+    "nodes": {
+      "1-0-META": {
+        "id": "",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "1-1-META": {
+        "id": "",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "1-2-META": {
+        "id": "",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "1-3-META": {
+        "id": "",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "1-4-META": {
+        "id": "",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "1-5-META": {
+        "id": "",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "1-6-META": {
+        "id": "",
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      }
+    }
+  },
+  "timing": {
+    "entries": [
+      {
+        "startTime": 2536.96,
+        "name": "lh:config",
+        "duration": 1501.45,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 2539.88,
+        "name": "lh:config:resolveArtifactsToDefns",
+        "duration": 334.51,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 4038.63,
+        "name": "lh:runner:gather",
+        "duration": 5451.58,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 4122.81,
+        "name": "lh:driver:connect",
+        "duration": 12.11,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 4135.38,
+        "name": "lh:driver:navigate",
+        "duration": 13.02,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 4148.85,
+        "name": "lh:gather:getBenchmarkIndex",
+        "duration": 1007.4,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5156.46,
+        "name": "lh:gather:getVersion",
+        "duration": 1.16,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5158.95,
+        "name": "lh:prepare:navigationMode",
+        "duration": 85.91,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5184.58,
+        "name": "lh:storage:clearDataForOrigin",
+        "duration": 28.67,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5213.46,
+        "name": "lh:storage:clearBrowserCaches",
+        "duration": 27.56,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5242.62,
+        "name": "lh:gather:prepareThrottlingAndNetwork",
+        "duration": 2.11,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5251.81,
+        "name": "lh:driver:navigate",
+        "duration": 2466.27,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7721.97,
+        "name": "lh:computed:NetworkRecords",
+        "duration": 1.59,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7724.18,
+        "name": "lh:gather:getArtifact:DevtoolsLog",
+        "duration": 0.05,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7724.26,
+        "name": "lh:gather:getArtifact:InstallabilityErrors",
+        "duration": 1.04,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7724.36,
+        "name": "lh:gather:getInstallabilityErrors",
+        "duration": 0.91,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7725.31,
+        "name": "lh:gather:getArtifact:MetaElements",
+        "duration": 10.04,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7735.59,
+        "name": "lh:gather:getArtifact:NetworkUserAgent",
+        "duration": 0.11,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7735.74,
+        "name": "lh:gather:getArtifact:Stacks",
+        "duration": 19.05,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7735.87,
+        "name": "lh:gather:collectStacks",
+        "duration": 18.89,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7754.81,
+        "name": "lh:gather:getArtifact:ViewportDimensions",
+        "duration": 1.94,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7756.78,
+        "name": "lh:gather:getArtifact:WebAppManifest",
+        "duration": 2.79,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7756.95,
+        "name": "lh:gather:getWebAppManifest",
+        "duration": 2.59,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 7759.59,
+        "name": "lh:gather:getArtifact:FullPageScreenshot",
+        "duration": 1683.8,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9491.08,
+        "name": "lh:runner:audit",
+        "duration": 19.74,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9491.36,
+        "name": "lh:runner:auditing",
+        "duration": 18.8,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9493.8,
+        "name": "lh:audit:viewport",
+        "duration": 3.14,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9494.41,
+        "name": "lh:computed:ViewportMeta",
+        "duration": 1.13,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9497.32,
+        "name": "lh:audit:installable-manifest",
+        "duration": 2.78,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9498.15,
+        "name": "lh:computed:ManifestValues",
+        "duration": 1.02,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9500.44,
+        "name": "lh:audit:splash-screen",
+        "duration": 1.69,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9502.52,
+        "name": "lh:audit:themed-omnibox",
+        "duration": 1.36,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9504.2,
+        "name": "lh:audit:maskable-icon",
+        "duration": 1.12,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9505.85,
+        "name": "lh:audit:content-width",
+        "duration": 1.14,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9507.25,
+        "name": "lh:audit:pwa-cross-browser",
+        "duration": 0.67,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9508.45,
+        "name": "lh:audit:pwa-page-transitions",
+        "duration": 0.7,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9509.53,
+        "name": "lh:audit:pwa-each-page-has-url",
+        "duration": 0.61,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9510.16,
+        "name": "lh:runner:generate",
+        "duration": 0.64,
+        "entryType": "measure"
+      }
+    ],
+    "total": 5471.32
+  },
+  "i18n": {
+    "rendererFormattedStrings": {
+      "calculatorLink": "See calculator.",
+      "collapseView": "Collapse view",
+      "crcInitialNavigation": "Initial Navigation",
+      "crcLongestDurationLabel": "Maximum critical path latency:",
+      "dropdownCopyJSON": "Copy JSON",
+      "dropdownDarkTheme": "Toggle Dark Theme",
+      "dropdownPrintExpanded": "Print Expanded",
+      "dropdownPrintSummary": "Print Summary",
+      "dropdownSaveGist": "Save as Gist",
+      "dropdownSaveHTML": "Save as HTML",
+      "dropdownSaveJSON": "Save as JSON",
+      "dropdownViewer": "Open in Viewer",
+      "dropdownViewUnthrottledTrace": "View Unthrottled Trace",
+      "errorLabel": "Error!",
+      "errorMissingAuditInfo": "Report error: no audit information",
+      "expandView": "Expand view",
+      "firstPartyChipLabel": "1st party",
+      "footerIssue": "File an issue",
+      "hide": "Hide",
+      "labDataTitle": "Lab Data",
+      "lsPerformanceCategoryDescription": "[Lighthouse](https://developers.google.com/web/tools/lighthouse/) analysis of the current page on an emulated mobile network. Values are estimated and may vary.",
+      "manualAuditsGroupTitle": "Additional items to manually check",
+      "notApplicableAuditsGroupTitle": "Not applicable",
+      "openInANewTabTooltip": "Open in a new tab",
+      "opportunityResourceColumnLabel": "Opportunity",
+      "opportunitySavingsColumnLabel": "Estimated Savings",
+      "passedAuditsGroupTitle": "Passed audits",
+      "pwaRemovalMessage": "As per [Chrome’s updated Installability Criteria](https://developer.chrome.com/blog/update-install-criteria), Lighthouse will be deprecating the PWA category in a future release. Please refer to the [updated PWA documentation](https://developer.chrome.com/docs/devtools/progressive-web-apps/) for future PWA testing.",
+      "runtimeAnalysisWindow": "Initial page load",
+      "runtimeAnalysisWindowSnapshot": "Point-in-time snapshot",
+      "runtimeAnalysisWindowTimespan": "User interactions timespan",
+      "runtimeCustom": "Custom throttling",
+      "runtimeDesktopEmulation": "Emulated Desktop",
+      "runtimeMobileEmulation": "Emulated Moto G Power",
+      "runtimeNoEmulation": "No emulation",
+      "runtimeSettingsAxeVersion": "Axe version",
+      "runtimeSettingsBenchmark": "Unthrottled CPU/Memory Power",
+      "runtimeSettingsCPUThrottling": "CPU throttling",
+      "runtimeSettingsDevice": "Device",
+      "runtimeSettingsNetworkThrottling": "Network throttling",
+      "runtimeSettingsScreenEmulation": "Screen emulation",
+      "runtimeSettingsUANetwork": "User agent (network)",
+      "runtimeSingleLoad": "Single page session",
+      "runtimeSingleLoadTooltip": "This data is taken from a single page session, as opposed to field data summarizing many sessions.",
+      "runtimeSlow4g": "Slow 4G throttling",
+      "runtimeUnknown": "Unknown",
+      "show": "Show",
+      "showRelevantAudits": "Show audits relevant to:",
+      "snippetCollapseButtonLabel": "Collapse snippet",
+      "snippetExpandButtonLabel": "Expand snippet",
+      "thirdPartyResourcesLabel": "Show 3rd-party resources",
+      "throttlingProvided": "Provided by environment",
+      "toplevelWarningsMessage": "There were issues affecting this run of Lighthouse:",
+      "unattributable": "Unattributable",
+      "varianceDisclaimer": "Values are estimated and may vary. The [performance score is calculated](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) directly from these metrics.",
+      "viewTraceLabel": "View Trace",
+      "viewTreemapLabel": "View Treemap",
+      "warningAuditsGroupTitle": "Passed audits but with warnings",
+      "warningHeader": "Warnings: "
+    },
+    "icuMessagePaths": {
+      "core/audits/viewport.js | title": [
+        "audits.viewport.title"
+      ],
+      "core/audits/viewport.js | description": [
+        "audits.viewport.description"
+      ],
+      "core/audits/installable-manifest.js | title": [
+        "audits[installable-manifest].title"
+      ],
+      "core/audits/installable-manifest.js | description": [
+        "audits[installable-manifest].description"
+      ],
+      "core/audits/splash-screen.js | title": [
+        "audits[splash-screen].title"
+      ],
+      "core/audits/splash-screen.js | description": [
+        "audits[splash-screen].description"
+      ],
+      "core/audits/themed-omnibox.js | title": [
+        "audits[themed-omnibox].title"
+      ],
+      "core/audits/themed-omnibox.js | description": [
+        "audits[themed-omnibox].description"
+      ],
+      "core/audits/maskable-icon.js | title": [
+        "audits[maskable-icon].title"
+      ],
+      "core/audits/maskable-icon.js | description": [
+        "audits[maskable-icon].description"
+      ],
+      "core/audits/content-width.js | title": [
+        "audits[content-width].title"
+      ],
+      "core/audits/content-width.js | description": [
+        "audits[content-width].description"
+      ],
+      "core/audits/manual/pwa-cross-browser.js | title": [
+        "audits[pwa-cross-browser].title"
+      ],
+      "core/audits/manual/pwa-cross-browser.js | description": [
+        "audits[pwa-cross-browser].description"
+      ],
+      "core/audits/manual/pwa-page-transitions.js | title": [
+        "audits[pwa-page-transitions].title"
+      ],
+      "core/audits/manual/pwa-page-transitions.js | description": [
+        "audits[pwa-page-transitions].description"
+      ],
+      "core/audits/manual/pwa-each-page-has-url.js | title": [
+        "audits[pwa-each-page-has-url].title"
+      ],
+      "core/audits/manual/pwa-each-page-has-url.js | description": [
+        "audits[pwa-each-page-has-url].description"
+      ],
+      "core/config/default-config.js | pwaCategoryTitle": [
+        "categories.pwa.title"
+      ],
+      "core/config/default-config.js | pwaCategoryDescription": [
+        "categories.pwa.description"
+      ],
+      "core/config/default-config.js | pwaCategoryManualDescription": [
+        "categories.pwa.manualDescription"
+      ],
+      "core/config/default-config.js | metricGroupTitle": [
+        "categoryGroups.metrics.title"
+      ],
+      "core/config/default-config.js | loadOpportunitiesGroupTitle": [
+        "categoryGroups[load-opportunities].title"
+      ],
+      "core/config/default-config.js | loadOpportunitiesGroupDescription": [
+        "categoryGroups[load-opportunities].description"
+      ],
+      "core/config/default-config.js | budgetsGroupTitle": [
+        "categoryGroups.budgets.title"
+      ],
+      "core/config/default-config.js | budgetsGroupDescription": [
+        "categoryGroups.budgets.description"
+      ],
+      "core/config/default-config.js | diagnosticsGroupTitle": [
+        "categoryGroups.diagnostics.title"
+      ],
+      "core/config/default-config.js | diagnosticsGroupDescription": [
+        "categoryGroups.diagnostics.description"
+      ],
+      "core/config/default-config.js | pwaInstallableGroupTitle": [
+        "categoryGroups[pwa-installable].title"
+      ],
+      "core/config/default-config.js | pwaOptimizedGroupTitle": [
+        "categoryGroups[pwa-optimized].title"
+      ],
+      "core/config/default-config.js | a11yBestPracticesGroupTitle": [
+        "categoryGroups[a11y-best-practices].title"
+      ],
+      "core/config/default-config.js | a11yBestPracticesGroupDescription": [
+        "categoryGroups[a11y-best-practices].description"
+      ],
+      "core/config/default-config.js | a11yColorContrastGroupTitle": [
+        "categoryGroups[a11y-color-contrast].title"
+      ],
+      "core/config/default-config.js | a11yColorContrastGroupDescription": [
+        "categoryGroups[a11y-color-contrast].description"
+      ],
+      "core/config/default-config.js | a11yNamesLabelsGroupTitle": [
+        "categoryGroups[a11y-names-labels].title"
+      ],
+      "core/config/default-config.js | a11yNamesLabelsGroupDescription": [
+        "categoryGroups[a11y-names-labels].description"
+      ],
+      "core/config/default-config.js | a11yNavigationGroupTitle": [
+        "categoryGroups[a11y-navigation].title"
+      ],
+      "core/config/default-config.js | a11yNavigationGroupDescription": [
+        "categoryGroups[a11y-navigation].description"
+      ],
+      "core/config/default-config.js | a11yAriaGroupTitle": [
+        "categoryGroups[a11y-aria].title"
+      ],
+      "core/config/default-config.js | a11yAriaGroupDescription": [
+        "categoryGroups[a11y-aria].description"
+      ],
+      "core/config/default-config.js | a11yLanguageGroupTitle": [
+        "categoryGroups[a11y-language].title"
+      ],
+      "core/config/default-config.js | a11yLanguageGroupDescription": [
+        "categoryGroups[a11y-language].description"
+      ],
+      "core/config/default-config.js | a11yAudioVideoGroupTitle": [
+        "categoryGroups[a11y-audio-video].title"
+      ],
+      "core/config/default-config.js | a11yAudioVideoGroupDescription": [
+        "categoryGroups[a11y-audio-video].description"
+      ],
+      "core/config/default-config.js | a11yTablesListsVideoGroupTitle": [
+        "categoryGroups[a11y-tables-lists].title"
+      ],
+      "core/config/default-config.js | a11yTablesListsVideoGroupDescription": [
+        "categoryGroups[a11y-tables-lists].description"
+      ],
+      "core/config/default-config.js | seoMobileGroupTitle": [
+        "categoryGroups[seo-mobile].title"
+      ],
+      "core/config/default-config.js | seoMobileGroupDescription": [
+        "categoryGroups[seo-mobile].description"
+      ],
+      "core/config/default-config.js | seoContentGroupTitle": [
+        "categoryGroups[seo-content].title"
+      ],
+      "core/config/default-config.js | seoContentGroupDescription": [
+        "categoryGroups[seo-content].description"
+      ],
+      "core/config/default-config.js | seoCrawlingGroupTitle": [
+        "categoryGroups[seo-crawl].title"
+      ],
+      "core/config/default-config.js | seoCrawlingGroupDescription": [
+        "categoryGroups[seo-crawl].description"
+      ],
+      "core/config/default-config.js | bestPracticesTrustSafetyGroupTitle": [
+        "categoryGroups[best-practices-trust-safety].title"
+      ],
+      "core/config/default-config.js | bestPracticesUXGroupTitle": [
+        "categoryGroups[best-practices-ux].title"
+      ],
+      "core/config/default-config.js | bestPracticesBrowserCompatGroupTitle": [
+        "categoryGroups[best-practices-browser-compat].title"
+      ],
+      "core/config/default-config.js | bestPracticesGeneralGroupTitle": [
+        "categoryGroups[best-practices-general].title"
+      ]
+    }
+  }
+}

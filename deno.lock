@@ -164,6 +164,12 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
+        "npm:@capacitor-community/background-geolocation@^1.2.26",
+        "npm:@capacitor/android@^8.7.1",
+        "npm:@capacitor/cli@^8.7.1",
+        "npm:@capacitor/core@^8.7.1",
+        "npm:@capacitor/haptics@^8.0.2",
+        "npm:@capacitor/local-notifications@^8.3.1",
         "npm:@eslint/js@^9.39.1",
         "npm:@playwright/test@^1.66.0",
         "npm:@react-three/drei@^10.7.9",

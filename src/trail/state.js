@@ -1,31 +1,101 @@
-import {useSyncExternalStore} from 'react'
-import {supabase as db} from '../lib/supabase'
+import { useSyncExternalStore } from 'react'
+import { supabase as db } from '../lib/supabase'
 import i18n from '../i18n'
-const listeners=new Set()
-const initial={reports:[],alerts:[],groups:[],members:[],positions:[],messages:[],checks:[],points:[],sos:[],contacts:[],profile:{},medical:{},gps:null,role:false,trackId:localStorage.getItem('track')||'furmanov',queue:[],history:[],selected:null,toast:'',network:navigator.onLine,updated:null}
-let state={...initial,demo:sessionStorage.getItem('demo')==='1'}
-export const get=()=>state
-export function set(values){state={...state,...values};listeners.forEach(fn=>fn())}
-function subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)}
-export function useTrail(){return useSyncExternalStore(subscribe,get)}
-export const remote=()=>db&&!state.demo?db:null
-export const uid=()=>state.demo?'me':state.userId||'local'
-export const now=()=>new Date().toISOString()
-export function selectTrack(trackId){localStorage.setItem('track',trackId);set({trackId})}
-let clear
-export function notify(toast){set({toast});clearTimeout(clear);clear=setTimeout(()=>set({toast:''}),4800)}
-export async function unwrap(query){const {data,error}=await query;if(error)throw error;return data}
-export async function attempt(fn){try{return await fn()}catch(e){notify(e.message||String(e))}}
-export function locate(){
- if(state.demo&&state.positions.length){const p=state.positions.find(p=>p.user_id==='me')||state.positions[0];return Promise.resolve({...p,accuracy:8})}
- return new Promise((resolve,reject)=>{
- const fail=()=>reject(new Error(i18n.t('gpsError')))
- if(!navigator.geolocation)return fail()
- navigator.geolocation.getCurrentPosition(({coords:c})=>{
- const gps={lon:c.longitude,lat:c.latitude,accuracy:c.accuracy,altitude:c.altitude,heading:c.heading,updated_at:now()}
- set({gps});resolve(gps)
- },fail,{enableHighAccuracy:true,timeout:10000,maximumAge:15000})
- })
+const listeners = new Set()
+const initial = {
+  reports: [],
+  alerts: [],
+  groups: [],
+  members: [],
+  positions: [],
+  messages: [],
+  checks: [],
+  points: [],
+  sos: [],
+  contacts: [],
+  profile: {},
+  medical: {},
+  gps: null,
+  role: false,
+  trackId: localStorage.getItem('track') || 'furmanov',
+  queue: [],
+  history: [],
+  selected: null,
+  toast: '',
+  network: navigator.onLine,
+  updated: null,
 }
-export function resetSession(userId){set({...initial,userId,network:navigator.onLine})}
-export function demoMode(enable){sessionStorage.setItem('demo',enable?'1':'0');location.assign(enable?'/app':'/')}
+let state = { ...initial, demo: sessionStorage.getItem('demo') === '1' }
+export const get = () => state
+export function set(values) {
+  state = { ...state, ...values }
+  listeners.forEach((fn) => fn())
+}
+function subscribe(fn) {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}
+export function useTrail() {
+  return useSyncExternalStore(subscribe, get)
+}
+export const remote = () => (db && !state.demo ? db : null)
+export const uid = () => (state.demo ? 'me' : state.userId || 'local')
+export const now = () => new Date().toISOString()
+export function selectTrack(trackId) {
+  localStorage.setItem('track', trackId)
+  set({ trackId })
+}
+let clear
+export function notify(toast) {
+  set({ toast })
+  clearTimeout(clear)
+  clear = setTimeout(() => set({ toast: '' }), 4800)
+}
+export async function unwrap(query) {
+  const { data, error } = await query
+  if (error) throw error
+  return data
+}
+export async function attempt(fn) {
+  try {
+    return await fn()
+  } catch (e) {
+    notify(e.message || String(e))
+  }
+}
+export function locate() {
+  if (state.demo && !state.positions.length) return Promise.reject(Error(i18n.t('gpsError')))
+  if (state.demo && state.positions.length) {
+    const p = state.positions.find((p) => p.user_id === 'me') || state.positions[0]
+    return Promise.resolve({ ...p, accuracy: 8 })
+  }
+  return new Promise((resolve, reject) => {
+    const fail = () => reject(new Error(i18n.t('gpsError')))
+    if (!navigator.geolocation) return fail()
+    navigator.geolocation.getCurrentPosition(
+      ({ coords: c }) => {
+        const gps = {
+          lon: c.longitude,
+          lat: c.latitude,
+          accuracy: c.accuracy,
+          altitude: c.altitude,
+          heading: c.heading,
+          updated_at: now(),
+        }
+        set({ gps })
+        resolve(gps)
+      },
+      fail,
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 },
+    )
+  })
+}
+export function resetSession(userId) {
+  if (state.recording !== undefined) navigator.geolocation?.clearWatch(state.recording)
+  state = { ...initial, userId, demo: false, network: navigator.onLine }
+  listeners.forEach((fn) => fn())
+}
+export function demoMode(enable) {
+  sessionStorage.setItem('demo', enable ? '1' : '0')
+  location.assign(enable ? '/app' : '/')
+}

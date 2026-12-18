@@ -1,31 +1,63 @@
-import {get,set,remote,unwrap,now} from './state'
-let generation=0
-export async function refresh(){
- const db=remote(),s=get()
- if(!db||!navigator.onLine)return
- const id=++generation,values={}
- const query=async(key,table,apply=q=>q)=>{values[key]=await unwrap(apply(db.from(table).select('*')))}
- await Promise.all([query('reports','hazard_reports',q=>q.order('created_at',{ascending:false}).limit(300)),query('alerts','official_alerts',q=>q.gt('expires_at',now()))])
- if(s.userId){
- await Promise.all([query('mods','moderators'),query('groups','groups',q=>q.order('starts_at',{ascending:false})),query('contacts','emergency_contacts'),query('prefs','hiking_preferences'),query('scores','user_reputation'),query('cards','medical_info'),query('sos','sos_events',q=>q.is('cancelled_at',null))])
- values.role=!!values.mods.length
- values.profile={...values.prefs[0],score:values.scores[0]?.score??50}
- values.medical=values.cards.find(x=>x.user_id===s.userId)||{}
- if(values.role){
- values.allGroups=values.groups
- const ids=await unwrap(db.from('group_members').select('group_id').eq('user_id',s.userId))
- values.groups=values.groups.filter(g=>ids.some(i=>i.group_id===g.id))
- }
- const open=values.groups.filter(g=>!g.returned_at)
- const group=open.find(g=>g.id===s.selected)||open[0]
- Object.assign(values,{selected:group?.id,members:[],positions:[],messages:[],points:[],checks:[],invite:null})
- if(group){
- const q=x=>x.eq('group_id',group.id)
- await Promise.all([query('members','group_members',q),query('positions','live_locations',q),query('messages','group_messages',x=>q(x).order('created_at',{ascending:false}).limit(80)),query('points','group_checkpoints',q),query('checks','checkins',q),query('invites','group_invites',q)])
- values.invite=values.invites[0]?.token
- values.messages.reverse()
- }else values.sharing=false
- }
- if(id===generation&&!get().demo&&get().userId===s.userId)set({...values,updated:now()})
+import { get, set, remote, unwrap, now } from './state'
+let generation = 0
+export async function refresh() {
+  const db = remote(),
+    s = get()
+  if (!db || !navigator.onLine) return
+  const id = ++generation,
+    values = {}
+  const query = async (key, table, apply = (q) => q) => {
+    values[key] = await unwrap(apply(db.from(table).select('*')))
+  }
+  await Promise.all([
+    query('reports', 'hazard_reports', (q) => q.order('created_at', { ascending: false }).limit(300)),
+    query('alerts', 'official_alerts', (q) => q.gt('expires_at', now())),
+  ])
+  if (s.userId) {
+    await Promise.all([
+      query('mods', 'moderators'),
+      query('groups', 'groups', (q) => q.order('starts_at', { ascending: false })),
+      query('contacts', 'emergency_contacts'),
+      query('prefs', 'hiking_preferences'),
+      query('scores', 'user_reputation'),
+      query('cards', 'medical_info'),
+      query('sos', 'sos_events', (q) => q.is('cancelled_at', null)),
+    ])
+    values.role = !!values.mods.length
+    values.profile = { ...values.prefs[0], score: values.scores[0]?.score ?? 50 }
+    values.medical = values.cards.find((x) => x.user_id === s.userId) || {}
+    if (values.role) {
+      values.allGroups = values.groups
+      const ids = await unwrap(db.from('group_members').select('group_id').eq('user_id', s.userId))
+      values.groups = values.groups.filter((g) => ids.some((i) => i.group_id === g.id))
+    }
+    const open = values.groups.filter((g) => !g.returned_at)
+    const group = open.find((g) => g.id === s.selected) || open[0]
+    Object.assign(values, {
+      selected: group?.id,
+      members: [],
+      positions: [],
+      messages: [],
+      points: [],
+      checks: [],
+      invite: null,
+    })
+    if (group) {
+      const q = (x) => x.eq('group_id', group.id)
+      await Promise.all([
+        query('members', 'group_members', q),
+        query('positions', 'live_locations', q),
+        query('messages', 'group_messages', (x) => q(x).order('created_at', { ascending: false }).limit(80)),
+        query('points', 'group_checkpoints', q),
+        query('checks', 'checkins', q),
+        query('invites', 'group_invites', q),
+      ])
+      values.invite = values.invites[0]?.token
+      values.messages.reverse()
+    } else values.sharing = false
+  }
+  if (id === generation && !get().demo && get().userId === s.userId) set({ ...values, updated: now() })
 }
-export function invalidate(){generation++}
+export function invalidate() {
+  generation++
+}

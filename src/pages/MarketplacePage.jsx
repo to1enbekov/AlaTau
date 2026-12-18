@@ -1,25 +1,62 @@
-import {useEffect,useState} from 'react'
+import { useEffect, useState } from 'react'
 import Guide from '../components/marketplace/GuideCard'
 import Equipment from '../components/marketplace/EquipmentCard'
 import Transfer from '../components/marketplace/TransferCard'
 import Housing from '../components/marketplace/HousingCard'
 import Detail from '../components/marketplace/MarketplaceDetailModal'
-import {getGuides,getEquipment,getTransfers,getHousing,recordMarketLead} from '../services/marketplace'
-import {guides} from '../data/guides'
-import {equipment} from '../data/equipment'
-import {transfers} from '../data/transfers'
-import {housing} from '../data/housing'
-import {supabase} from '../lib/supabase'
-import {useAuth} from '../context/AuthContext'
-const catalog={guides:['Гиды',Guide,'guide',getGuides,guides],equipment:['Снаряжение',Equipment,'item',getEquipment,equipment],transfers:['Трансферы',Transfer,'transfer',getTransfers,transfers],housing:['Жильё',Housing,'housing',getHousing,housing]}
-export default function MarketplacePage(){
- const {user}=useAuth()
- const [category,choose]=useState('guides'), [item,select]=useState(), [rows,set]=useState({}),[lead,mark]=useState(false)
- const [,Card,prop,load,examples]=catalog[category]
- useEffect(()=>{if(supabase)load().then(items=>set(old=>({...old,[category]:items}))).catch(console.error)},[load,category])
- return <main className="page stack"><h1>Услуги</h1><div className="chips">{Object.entries(catalog).map(([k,[label]])=><button key={k} className={'btn '+(k===category?'tint':'')} onClick={()=>choose(k)}>{label}</button>)}</div>
- <small>Учебный каталог · оплата имитируется. Проверьте наличие услуг у организатора.</small>
- {(rows[category]||examples).map(row=><Card key={row.id} {...{[prop]:row}} onClick={()=>select(row)}/>)}
- {item&&<Detail item={item} category={category} onClose={()=>select(null)}/>}
- {user&&<button className="btn" disabled={lead} onClick={async()=>{await recordMarketLead(user.id);mark(true)}}>{lead?'Интерес отмечен':'Сообщить о запуске'}</button>}</main>
+import { getGuides, getEquipment, getTransfers, getHousing, recordMarketLead } from '../services/marketplace'
+import { guides } from '../data/guides'
+import { equipment } from '../data/equipment'
+import { transfers } from '../data/transfers'
+import { housing } from '../data/housing'
+import { supabase } from '../lib/supabase'
+import { useAuth } from '../context/AuthContext'
+const catalog = {
+  guides: ['Гиды', Guide, 'guide', getGuides, guides],
+  equipment: ['Снаряжение', Equipment, 'item', getEquipment, equipment],
+  transfers: ['Трансферы', Transfer, 'transfer', getTransfers, transfers],
+  housing: ['Жильё', Housing, 'housing', getHousing, housing],
+}
+export default function MarketplacePage() {
+  const { user } = useAuth()
+  const [category, choose] = useState('guides'),
+    [item, select] = useState(),
+    [rows, set] = useState({}),
+    [lead, mark] = useState(false)
+  const [, Card, prop, load, examples] = catalog[category]
+  useEffect(() => {
+    if (supabase)
+      load()
+        .then((items) => set((old) => ({ ...old, [category]: items })))
+        .catch(console.error)
+  }, [load, category])
+  return (
+    <main className="page stack">
+      <h1>Услуги</h1>
+      <div className="chips">
+        {Object.entries(catalog).map(([k, [label]]) => (
+          <button key={k} className={'btn ' + (k === category ? 'tint' : '')} onClick={() => choose(k)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <small>Учебный каталог · оплата имитируется. Проверьте наличие услуг у организатора.</small>
+      {(rows[category] || examples).map((row) => (
+        <Card key={row.id} {...{ [prop]: row }} onClick={() => select(row)} />
+      ))}
+      {item && <Detail item={item} category={category} onClose={() => select(null)} />}
+      {user && (
+        <button
+          className="btn"
+          disabled={lead}
+          onClick={async () => {
+            await recordMarketLead(user.id)
+            mark(true)
+          }}
+        >
+          {lead ? 'Интерес отмечен' : 'Сообщить о запуске'}
+        </button>
+      )}
+    </main>
+  )
 }

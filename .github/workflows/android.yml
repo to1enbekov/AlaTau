@@ -26,15 +26,21 @@ jobs:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - run: npm ci
       - run: npm run build && npx cap sync android
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - name: Assemble APKs
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug assembleRelease
+          cp app/build/outputs/apk/debug/app-debug.apk ../AlaTau-debug.apk
+      - name: Sign and verify release
         working-directory: android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
         run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug assembleRelease
-          cp app/build/outputs/apk/debug/app-debug.apk ../AlaTau-debug.apk
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
             printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > "$RUNNER_TEMP/release.p12"
             export ANDROID_STORE_PASSWORD="$(printf '%s' "$ANDROID_STORE_PASSWORD" | tr -d '\r\n')"
