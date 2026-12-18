@@ -486,3 +486,29 @@
     animation: none;
   }
 }
+
+.iosSteps {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  max-width: 34rem;
+}
+.iosSteps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.45;
+}
+.iosSteps span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 700;
+  background: var(--color-primary);
+  color: var(--ink-on-green, #09271c);
+}

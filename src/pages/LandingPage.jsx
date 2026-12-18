@@ -27,7 +27,6 @@ function Install() {
     <section id="install" className="installBlock">
       <div className="stack">
         <h2>{t('install')} AlaTau</h2>
-        <p>{t('withoutInstall')}</p>
         <div className="chips">
           {['iOS', 'Android'].map((p) => (
             <button key={p} className={'btn ' + (p === platform ? 'primary' : '')} onClick={() => choose(p)}>
@@ -36,7 +35,14 @@ function Install() {
           ))}
         </div>
         {platform === 'iOS' ? (
-          <p>{t('installIos')}</p>
+          <ol className="iosSteps">
+            {['iosOpen', 'iosShare', 'iosHome'].map((key, i) => (
+              <li key={key}>
+                <span>{i + 1}</span>
+                {t(key)}
+              </li>
+            ))}
+          </ol>
         ) : (
           <>
             <p>{t('installAndroid')}</p>
@@ -58,7 +64,7 @@ function Install() {
           </>
         )}
       </div>
-      <QRCodeSVG value={platform === 'Android' ? apk : location.origin} size={148} marginSize={3} />
+      {platform === 'Android' && <QRCodeSVG value={apk} size={148} marginSize={3} />}
     </section>
   )
 }

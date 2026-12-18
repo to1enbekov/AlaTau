@@ -29,6 +29,12 @@ function Notifications() {
       closed = true
     }
   }, [])
+  if (
+    /iPhone|iPad/.test(navigator.userAgent) &&
+    !navigator.standalone &&
+    !matchMedia('(display-mode: standalone)').matches
+  )
+    return <small>{t('iosPush')}</small>
   async function toggle() {
     if (native) {
       const { LocalNotifications } = await import('@capacitor/local-notifications')

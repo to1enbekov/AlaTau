@@ -1,4 +1,25 @@
 export const phrases = {
+  iosOpen: [
+    'Откройте этот сайт в Safari на iPhone.',
+    'Сайтты iPhone телефонында Safari арқылы ашыңыз.',
+    'Open this site in Safari on your iPhone.',
+  ],
+  iosShare: [
+    'Нажмите «Поделиться» и выберите «На экран Домой».',
+    '«Бөлісу» түймесін басып, «Басты экранға қосу» тармағын таңдаңыз.',
+    'Tap Share and choose Add to Home Screen.',
+  ],
+  iosHome: [
+    'Нажмите «Добавить» и откройте AlaTau с экрана «Домой».',
+    '«Қосу» түймесін басып, басты экраннан AlaTau қолданбасын ашыңыз.',
+    'Tap Add, then open AlaTau from your Home Screen.',
+  ],
+  iosPush: [
+    'Для Web Push на iOS 16.4 и новее откройте AlaTau с экрана «Домой».',
+    'iOS 16.4 және кейінгі нұсқаларында Web Push үшін AlaTau қолданбасын басты экраннан ашыңыз.',
+    'On iOS 16.4 or later, launch AlaTau from your Home Screen to use Web Push.',
+  ],
+
   smsCoords: ['SMS с координатами', 'Координаттары бар SMS', 'SMS with coordinates'],
 
   returnReminder: [
@@ -376,11 +397,6 @@ export const phrases = {
     'Дипломный проект о безопасности горного туризма, взаимопомощи и координации групп.',
     'Тау туризмінің қауіпсіздігі, өзара көмек және топтарды үйлестіру жөніндегі дипломдық жоба.',
     'A diploma project on mountain safety, crowdsourcing and group coordination.',
-  ],
-  installIos: [
-    'В Safari откройте меню «Поделиться», выберите «На экран Домой» и нажмите «Добавить».',
-    'Safari-де «Бөлісу» → «Басты экранға қосу» → «Қосу» тармақтарын таңдаңыз.',
-    'Open Share in Safari, choose Add to Home Screen, then Add.',
   ],
   installAndroid: [
     'Откройте меню ⋮ в Chrome и нажмите «Установить приложение».',

@@ -17,6 +17,8 @@ export default defineConfig({
       manifest: {
         name: 'AlaTau · Горы Алматы',
         short_name: 'AlaTau',
+        id: '/app',
+        lang: 'ru',
         start_url: '/app',
         scope: '/',
         display: 'standalone',
