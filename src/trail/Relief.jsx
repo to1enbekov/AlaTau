@@ -61,7 +61,7 @@ function Terrain({ heights, scroll }) {
       <mesh geometry={geo}>
         <meshStandardMaterial vertexColors flatShading side={DoubleSide} />
       </mesh>
-      {tracks.map(({ id, line }, i) => {
+      {tracks.slice(0, 3).map(({ id, line }, i) => {
         const points = line.map(([x, y, h]) => [
           (((x - 77.046) / 0.101) * 139 - 70) / 15,
           (h - 2100) / 535 + 0.085,

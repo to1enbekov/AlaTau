@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 test('local group persists messages, checks and return without sending data', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-06-20T09:00:00+05:00'))
   const requests = []
   page.on('request', (r) => {
     if (r.method() === 'POST') requests.push(r.url())

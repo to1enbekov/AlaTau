@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Play, Pause, SkipForward, RotateCcw, X } from 'lucide-react'
+import { Bell, Play, Pause, SkipForward, RotateCcw, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { get, set, useTrail, demoMode } from './state'
 import { setup, frame, scenes } from './scenario'
@@ -31,6 +31,10 @@ export default function Demo() {
     }, 500)
     return () => clearInterval(timer)
   }, [speed, paused, s.demo])
+  useEffect(() => {
+    if (s.demo && s.stage > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      navigator.vibrate?.([25, 40, 30])
+  }, [s.stage, s.demo])
   if (!s.demo) return null
   return (
     <aside className="demoBar">
@@ -68,7 +72,8 @@ export default function Demo() {
           <X />
         </button>
       </div>
-      <div className="demoStatus" role="status">
+      <div className={'demoStatus pushStage stage' + s.stage} role="status" key={s.stage}>
+        <Bell size={16} />
         {(s.stage || 0) + 1}/7 · {t(scenes[s.stage || 0])}
       </div>
     </aside>

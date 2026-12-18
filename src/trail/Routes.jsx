@@ -1,3 +1,5 @@
+import { dateTime, measure, number } from '../trail/format'
+import Week from './Week'
 import Recorder from './Recorder.jsx'
 import { downloadGPX } from './recorder'
 import Offline from './Offline'
@@ -9,8 +11,10 @@ import { useTrail, remote, selectTrack, uid, attempt, unwrap } from './state'
 import { refresh } from './refresh'
 import { tracks } from './tracks'
 import { usePlan } from './usePlan'
-import { label } from './hazards'
-import { useState } from 'react'
+import { trailDistance } from './geo'
+import { label, active } from './hazards'
+import { useState, lazy, Suspense } from 'react'
+const Flyover = lazy(() => import('./Flyover'))
 function Elevation({ track }) {
   const { t } = useTranslation(),
     [tilt, toggle] = useState(false)
@@ -43,9 +47,9 @@ function Elevation({ track }) {
         </g>
       </svg>
       <div className="row spread">
-        <small>{low} m</small>
-        <b>↗ {high - low} m</b>
-        <small>{high} m</small>
+        <small>{measure(low, 'm')}</small>
+        <b>↕ {measure(high - low, 'm')}</b>
+        <small>{measure(high, 'm')}</small>
       </div>
     </div>
   )
@@ -53,11 +57,21 @@ function Elevation({ track }) {
 export default function RoutesPage() {
   const { t } = useTranslation(),
     s = useTrail(),
-    { track, forecasts, result } = usePlan()
+    { track, forecasts, result, members } = usePlan()
+  const [fly, show] = useState(false)
+  const along = s.reports.filter((r) => active(r) && trailDistance(r, track.line) < 300)
   return (
     <main className="page stack">
-      <h1>{t('routes')}</h1>
-      <div className="chips">
+      <div className="row spread">
+        <h1>{t('routes')}</h1>
+        <Link className="btn tint" to="/catalog">
+          {t('catalog')}
+        </Link>
+      </div>
+      <Link className="btn tint" to="/trips">
+        {t('findPeople')} · {t('feedTitle')}
+      </Link>
+      <div className="rail">
         {tracks.map((r) => (
           <button
             key={r.id}
@@ -78,9 +92,26 @@ export default function RoutesPage() {
             <Map />
           </Link>
         </div>
+        <img alt="" className="art" src={track.image} />
+        <p>{track.description}</p>
+        {track.road && <small>{t('roadPart')}</small>}
         <small>
-          {(track.meters / 1000).toFixed(1)} km · {t('oneWay')} · {t('difficult')} {track.difficulty}/3
+          {measure(track.meters / 1000, 'km')} · {t('oneWay')} · {t('difficult')} {track.difficulty}/3
         </small>
+        <b>
+          ↑ {measure(track.ascent, 'm')} · ↓ {measure(track.descent, 'm')}
+        </b>
+        <small>
+          {t('roundTrip')} · ≈ {measure(track.hours, 'h')}
+        </small>
+        <button className="btn tint" aria-expanded={fly} onClick={() => show(!fly)}>
+          {t('fly')}
+        </button>
+        {fly && (
+          <Suspense fallback={<small>{t('videoLoading')}</small>}>
+            <Flyover key={track.id} track={track} />
+          </Suspense>
+        )}
         <Elevation track={track} />
         <Offline />
         <button
@@ -127,13 +158,18 @@ export default function RoutesPage() {
         {(result.factors.weather >= 65 || forecasts.some((f) => f.code >= 95 || f.gust >= 60)) && (
           <p className="danger">{t('decline')}</p>
         )}
-        <h2>
-          {t('risk')} · {result.score ?? '—'}/100
-        </h2>
-        <strong className={result.level === 'riskRed' ? 'danger' : ''}>{t(result.level)}</strong>
+        <div className={'riskBand ' + result.level}>
+          <h2>
+            {t('risk')} · {result.score}/100
+          </h2>
+          <strong>{t(result.level)}</strong>
+        </div>
+        {!result.complete && <small>{t('partial')}</small>}
         {Object.entries(result.factors).map(([k, v]) => (
           <div key={k} className="row spread">
-            <span>{t(k)}</span>
+            <span>
+              {t(k)} {result.assumed.includes(k) && <small>· {t('estimate')}</small>}
+            </span>
             <b>{v == null ? '—' : Math.round(v)}</b>
           </div>
         ))}
@@ -142,38 +178,48 @@ export default function RoutesPage() {
       <section className="panel stack">
         <h2>{t('forecast')}</h2>
         <small>
-          {s.demo ? t('demoOnly') : 'Open-Meteo'} · {new Date(result.end).toLocaleString()}
+          {s.demo ? t('demoOnly') : 'Open-Meteo'} · {dateTime(forecasts.period || result.end)}
         </small>
+        {forecasts.stale && (
+          <b>
+            {t('cachedWeather')} {dateTime(forecasts.saved)}
+          </b>
+        )}
         {forecasts.length ? (
           forecasts.map((r, i) => (
             <div key={i}>
               <b>
-                {r.alt} m · {r.temp} °C {r.code >= 95 && ' · ⚡ ' + t('storm')}
+                {measure(r.alt, 'm')} · {number(r.temp)} °C {r.code >= 95 && ' · ⚡ ' + t('storm')}
               </b>
               <p className="muted">
-                {t('wind')} {r.wind} km/h · {t('gusts')} {r.gust} km/h · {r.rain} mm · {t('snow')} {r.snow} cm
-                · 0 °C ↑ {r.zero} m
+                {t('wind')} {measure(r.wind, 'speed')} · {t('gusts')} {measure(r.gust, 'speed')} ·{' '}
+                {measure(r.rain, 'mm')} · {t('snow')} {measure(r.snow, 'cm')}· 0 °C ↑ {measure(r.zero, 'm')}
               </p>
             </div>
           ))
         ) : (
-          <p>{t('missing')}</p>
+          <p>{t('noWeather')}</p>
         )}
         <h3>{t('hazards')}</h3>
-        {result.samples.length ? (
-          result.samples.map((p) => (
+        {along.length ? (
+          along.map((p) => (
             <p key={p.id}>
-              {t(label(p.kind))} · {t(p.status)} · {new Date(p.created_at).toLocaleString()}
+              {p.example && t('example') + ' · '}
+              {t(label(p.kind))} · {t(p.status)} · {dateTime(p.created_at)}
             </p>
           ))
         ) : (
-          <p>{t(s.demo || (s.network && s.updated) ? 'noReports' : 'noFeed')}</p>
+          <p>{t('noReports')}</p>
         )}
       </section>
+      <Week track={track} members={members} />
       <section className="panel">
         <Guide mode="analysis" />
       </section>
       <h2>{t('services')}</h2>
+      <Link className="btn primary" to={remote() ? '/marketplace' : '/trip-builder/' + track.id}>
+        {t('chooseGuide')}
+      </Link>
       {['catalog', 'marketplace', 'trips', 'challenges'].map((path, i) => (
         <Link className="btn spread" key={path} to={'/' + path}>
           {t(['catalog', 'services', 'events', 'achieve'][i])}

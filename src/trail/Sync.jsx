@@ -1,3 +1,4 @@
+import { clock } from '../trail/format'
 import { useEffect } from 'react'
 import { set, useTrail, get, remote, resetSession } from './state'
 import { useAuth } from '../context/AuthContext'
@@ -18,7 +19,18 @@ export default function Sync() {
     Promise.all([loadSnapshot(owner), packageFor(owner + ':' + get().trackId), pending(owner)]).then(
       ([old, pack, queue]) => {
         if (owner !== uid() || get().demo) return
-        if (old && (!remote() || !navigator.onLine)) set(old)
+        if (old && (!remote() || !navigator.onLine))
+          set(
+            remote()
+              ? old
+              : {
+                  ...old,
+                  reports: [
+                    ...(old.reports || []).filter((r) => !r.example),
+                    ...get().reports.filter((r) => r.example),
+                  ],
+                },
+          )
         if (pack && !navigator.onLine) set({ reports: pack.reports })
         if (queue.length)
           set({
@@ -50,6 +62,9 @@ export default function Sync() {
     if (db) {
       channel = db.channel('safety')
       for (const table of [
+        'hike_listings',
+        'hike_returns',
+        'hike_requests',
         'hazard_reports',
         'official_alerts',
         'groups',
@@ -101,7 +116,7 @@ export default function Sync() {
           {!s.network ? t('offline') : ''}{' '}
           {s.queue.length > 0 &&
             t(s.queue.some((q) => q.failed) ? 'failed' : 'pending') + ' ' + s.queue.length}{' '}
-          {s.updated && new Date(s.updated).toLocaleTimeString()}
+          {s.updated && clock(s.updated)}
         </div>
       )}
     </>

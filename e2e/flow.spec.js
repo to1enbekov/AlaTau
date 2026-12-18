@@ -34,7 +34,7 @@ test('install, offline demo, report, group, SOS and cancellation', async ({ page
   await tab('Группа').click()
   await expect(page.getByText('Участники · 4')).toBeVisible()
   await btn('Дальше').click()
-  await expect(page.getByText(/Отстал от группы/).first()).toBeVisible()
+  await expect(page.getByText(/Отстаёт/).first()).toBeVisible()
   await btn('Всё ок').click()
   await expect(page.locator('p').getByText('Всё ок', { exact: true })).toBeVisible()
   await tab('SOS').click()

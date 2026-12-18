@@ -1,3 +1,6 @@
+import { Segments } from './Widgets'
+import { HazardIcon } from './Markers'
+import { dateTime, measure, ago } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, MapPin, LocateFixed } from 'lucide-react'
@@ -40,13 +43,25 @@ function Form({ draft, update, close, pick }) {
   }
   return (
     <Sheet title={t('reportTitle')} close={close}>
-      <div className="chips">
+      <div className="hazardGrid">
         {Object.keys(ttl).map((k) => (
           <button
-            className={'btn ' + (k === kind ? 'tint' : '')}
+            aria-pressed={k === kind}
             key={k}
             onClick={() => change({ kind: k, severity: ['spring', 'signal', 'shelter'].includes(k) ? 1 : 3 })}
           >
+            <span
+              className={
+                'hazardShape lvl' +
+                (['spring', 'signal', 'shelter'].includes(k)
+                  ? 1
+                  : ['animals', 'damage', 'offline'].includes(k)
+                    ? 2
+                    : 3)
+              }
+            >
+              <HazardIcon kind={k} />
+            </span>
             {t(label(k))}
           </button>
         ))}
@@ -60,20 +75,12 @@ function Form({ draft, update, close, pick }) {
           {point ? point.lat.toFixed(4) + ', ' + point.lon.toFixed(4) : t('point')}
         </button>
       </div>
-      <label>
-        {t('severity')}
-        <select
-          className="w-full mt-2"
-          value={severity}
-          onChange={(e) => change({ severity: +e.target.value })}
-        >
-          {levels.map((k, i) => (
-            <option key={k} value={i + 1}>
-              {t(k)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Segments
+        title={t('severity')}
+        items={levels.map((k, i) => [i + 1, t(k)])}
+        value={severity}
+        onChange={(severity) => change({ severity })}
+      />
       <textarea
         maxLength={600}
         aria-label={t('description')}
@@ -106,7 +113,7 @@ function Form({ draft, update, close, pick }) {
       <small>
         {t('range')} · {t('photo')} → {t('review')}
       </small>
-      <button className="btn primary" disabled={!kind || busy} onClick={() => attempt(send)}>
+      <button className="btn primary stickySend" disabled={!kind || busy} onClick={() => attempt(send)}>
         {busy ? '…' : t('send')}
       </button>
     </Sheet>
@@ -173,14 +180,17 @@ export default function Reports({ sheet, show, focus, reports }) {
               })
             }
           >
-            {t('near')} · 5 km
+            {t('near')} · {measure(5, 'km')}
           </button>
         </div>
         {!list.length && <p>{t('noReports')}</p>}
         {list.map((p) => (
           <button className="btn spread" key={p.id} onClick={() => show(p)}>
             {t(label(p.kind))}
-            <small>{t(p.status)}</small>
+            <small>
+              {p.example && t('example') + ' · '}
+              {t(p.status)} · {ago(p.created_at)}
+            </small>
           </button>
         ))}
       </Sheet>
@@ -193,13 +203,19 @@ export default function Reports({ sheet, show, focus, reports }) {
       <b>
         {t(levels[p.severity - 1])} · {t(p.status)}
       </b>
-      <p>{p.description}</p>
+      {p.example && (
+        <small>
+          {t('example')} · ✓ {p.votes.length}
+        </small>
+      )}
+      <p>{p.note ? t(p.note) : p.description}</p>
       <Photo photo={p.photo} />
       <small>
-        {new Date(p.created_at).toLocaleString()} · {p.lat.toFixed(5)}, {p.lon.toFixed(5)} ·{' '}
-        {p.altitude ?? '—'} m
+        {dateTime(p.created_at)} · {p.lat.toFixed(5)}, {p.lon.toFixed(5)} ·{' '}
+        {p.altitude != null ? measure(p.altitude) : ''}
       </small>
-      {uid() !== p.user_id &&
+      {(!p.example || s.demo) &&
+        uid() !== p.user_id &&
         !p.voted &&
         !p.moderated &&
         [true, false].map((yes) => (

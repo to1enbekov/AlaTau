@@ -1,3 +1,4 @@
+import i18n from '../i18n'
 import { Capacitor, registerPlugin } from '@capacitor/core'
 export const native = Capacitor.isNativePlatform()
 export async function vibrateSOS() {
@@ -8,12 +9,12 @@ export async function vibrateSOS() {
 export async function watchAndroid(update, onError) {
   const { LocalNotifications } = await import('@capacitor/local-notifications')
   if ((await LocalNotifications.requestPermissions()).display !== 'granted')
-    throw Error('Нужно разрешение на уведомления')
+    throw Error(i18n.t('needPermission'))
   const plugin = registerPlugin('BackgroundGeolocation')
   const id = await plugin.addWatcher(
     {
       backgroundTitle: 'AlaTau · GPS',
-      backgroundMessage: 'Позиция доступна группе. Отключить в разделе «Группа».',
+      backgroundMessage: i18n.t('trackingNotice'),
       requestPermissions: true,
       stale: false,
       distanceFilter: 30,

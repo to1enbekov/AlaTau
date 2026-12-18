@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { get as read, set as save } from './weatherCache'
 import { onTrack } from './tracks'
-const fields =
+export const fields =
   'temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation,snowfall,freezing_level_height,weather_code'
 const dateKey = (time) => new Date(time + 18000000).toISOString().slice(0, 10)
-export function summarize(row, alt, start, end) {
+export function summarize(row, alt, start, end, day = 0) {
   const h = row.hourly
   const indices = h.time
     .map((n, i) => (n * 1000 >= start - 3599999 && n * 1000 <= end ? i : -1))
@@ -21,34 +21,60 @@ export function summarize(row, alt, start, end) {
     snow: extreme('snowfall'),
     zero: extreme('freezing_level_height', Math.min),
     code: extreme('weather_code'),
-    sunrise: row.daily.sunrise[0] * 1000,
-    sunset: row.daily.sunset[0] * 1000,
+    sunrise: row.daily.sunrise[day] * 1000,
+    sunset: row.daily.sunset[day] * 1000,
   }
 }
+const pending = new Map()
 export async function forecast(track, start, end) {
-  const pts = [0, 0.5, 1].map((n) => onTrack(track, n))
-  const key = track.id + dateKey(start) + dateKey(end)
-  let cached = await read(key)
-  if (!cached || cached.saved < Date.now() - 1800000) {
-    const params = new URLSearchParams({
-      latitude: pts.map((p) => p.lat).join(','),
-      longitude: pts.map((p) => p.lon).join(','),
-      elevation: pts.map((p) => p.altitude).join(','),
-      timezone: 'Asia/Almaty',
-      timeformat: 'unixtime',
-      hourly: fields,
-      daily: 'sunrise,sunset',
-      start_date: dateKey(start),
-      end_date: dateKey(end),
-    })
-    const res = await fetch('https://api.open-meteo.com/v1/forecast?' + params, {
-      signal: AbortSignal.timeout(8500),
-    })
-    if (!res.ok) throw Error('forecast')
-    cached = { rows: await res.json(), saved: Date.now() }
-    await save(key, cached)
+  const points = [0, 0.5, 1].map((n) => onTrack(track, n))
+  const day = dateKey(start),
+    key = 'v2:' + track.id + day + dateKey(end),
+    last = 'last:' + track.id
+  const cached = await read(key).catch(() => null)
+  const parse = ({ rows, saved }) => {
+    if (rows?.length !== points.length) throw Error('Missing samples')
+    return Object.assign(
+      rows.map((v, i) => summarize(v, points[i].altitude, start, end)),
+      { saved },
+    )
   }
-  return cached.rows.map((v, i) => summarize(v, pts[i].altitude, start, end))
+  if (cached && cached.saved > Date.now() - 1800000) return parse(cached)
+  try {
+    if (!pending.has(key)) {
+      const params = new URLSearchParams({
+        latitude: points.map((p) => p.lat).join(','),
+        longitude: points.map((p) => p.lon).join(','),
+        elevation: points.map((p) => p.altitude).join(','),
+        timezone: 'Asia/Almaty',
+        timeformat: 'unixtime',
+        hourly: fields,
+        daily: 'sunrise,sunset',
+        start_date: day,
+        end_date: dateKey(end),
+      })
+      pending.set(
+        key,
+        fetch('https://api.open-meteo.com/v1/forecast?' + params, { signal: AbortSignal.timeout(8500) })
+          .then(async (res) => {
+            if (!res.ok) throw Error('forecast')
+            return { rows: await res.json(), saved: Date.now() }
+          })
+          .finally(() => pending.delete(key)),
+      )
+    }
+    const raw = await pending.get(key),
+      rows = parse(raw)
+    await Promise.all([save(key, raw), save(last, { rows: [...rows], saved: raw.saved, start, end })]).catch(
+      () => {},
+    )
+    return rows
+  } catch {
+    if (cached) return Object.assign(parse(cached), { stale: true })
+    const old = await read(last).catch(() => null)
+    if (old) return Object.assign(old.rows, { saved: old.saved, stale: true, period: old.start })
+    return []
+  }
 }
 export function useWeather(track, start, end, demo) {
   const [data, setData] = useState(null)
@@ -66,10 +92,12 @@ export function useWeather(track, start, end, demo) {
         })
     }
     update()
+    window.addEventListener('online', update)
     const timer = setInterval(update, 1800000)
     return () => {
       active = false
       clearInterval(timer)
+      window.removeEventListener('online', update)
     }
   }, [track, start, end, demo, stamp])
   if (demo)

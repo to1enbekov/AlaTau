@@ -31,7 +31,7 @@ if ($ref -notmatch '^[a-z0-9]{20}$') { throw 'Проверьте project ref' }
 npx --yes supabase@3.7.0 db push --remote=$ref --dry-run
 ```
 
-Проверьте адрес и список из 11 миграций. Затем примените их к новому проекту и загрузите линии трёх маршрутов. Для psql задайте DATABASE_URL прямого подключения или Session Pooler в защищённой среде терминала. Можно выполнить содержимое supabase/seed.sql в SQL Editor проекта.
+Проверьте адрес и список из 12 миграций. Затем примените их к новому проекту и загрузите линии 15 маршрутов. Для psql задайте DATABASE_URL прямого подключения или Session Pooler в защищённой среде терминала. Можно выполнить содержимое supabase/seed.sql в SQL Editor проекта.
 
 ```powershell
 npx --yes supabase@3.7.0 db push --remote=$ref
@@ -39,7 +39,7 @@ if ($LASTEXITCODE) { throw 'Миграции не выполнены' }
 psql "$env:DATABASE_URL" -X -1 -v ON_ERROR_STOP=1 -f supabase/seed.sql
 ```
 
-Проверьте в SQL Editor, что три линии валидны и в публикации есть таблицы из миграции mountain_safety. Синтетические опасности и туристы формируются только в src/trail/scenario.js. Они намеренно не загружаются в публичную ленту.
+Проверьте в SQL Editor, что все 15 линий валидны и в публикации есть таблицы из миграции mountain_safety. Синтетические опасности и туристы формируются на устройстве в src/trail/scenario.js, examples.js и board.js. Они намеренно не загружаются в публичную ленту.
 
 ```sql
 select id, extensions.st_isvalid(geom) from public.route_tracks;
@@ -53,7 +53,7 @@ select id, public, file_size_limit from storage.buckets where id='hazards';
 insert into public.moderators(user_id) values ('<UUID из раздела пользователей Auth>') on conflict do nothing;
 ```
 
-Строгий RLS применён к пользовательским данным. Не публикуйте схему trail_private через Data API. Для тестового экземпляра с пустой лентой выполните psql "$env:DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/safety.sql. Тест использует три синтетических идентификатора и откат. В локальной проверке использовался изолированный PostgreSQL с PostGIS и минимальными таблицами Storage. Этот тест не подтверждает работу реального почтового сервиса, Storage API, Realtime или доставки.
+Строгий RLS применён к пользовательским данным. Не публикуйте схему trail_private через Data API. Для тестового экземпляра с пустой лентой выполните psql "$env:DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/safety.sql. Повторите для supabase/tests/board.sql, чтобы проверить доступ к заявкам, приём в группу и публикацию. Обе проверки создают синтетические записи и завершаются откатом. В локальной проверке использовался изолированный PostgreSQL с PostGIS и минимальными таблицами Storage. Этот тест не подтверждает работу реального почтового сервиса, Storage API, Realtime или доставки.
 
 ## 3. Клиент и сервер
 
@@ -127,3 +127,9 @@ try { .\gradlew.bat assembleDebug } finally { Pop-Location }
 APK появится в android/app/build/outputs/apk/debug/. В Actions на форке уже настроены секреты ANDROID_KEYSTORE_BASE64 (PKCS12, alias alatau) и ANDROID_STORE_PASSWORD. Ключ хранится отдельно от git. Не меняйте сертификат для обновления установленной версии. Храните защищённую резервную копию и проверьте возможность восстановления на другом устройстве. После подключения облака добавьте **Actions Variables** VITE_SUPABASE_URL и VITE_SUPABASE_ANON_KEY. Веб-деплой не обновит уже установленный APK.
 
 После зелёного CI поставьте новый уникальный тег vX.Y.Z на протестированный main и отправьте тег в origin. Workflow Android создаёт GitHub Release с подписанным AlaTau.apk и SHA256SUMS.txt. Сверьте Get-FileHash .\AlaTau.apk -Algorithm SHA256 с опубликованным файлом. Проверка подписи выполняется в CI через apksigner. Испытания на реальном телефоне, включая энергосбережение, фоновые разрешения и обработчики tel и sms, остаются обязательными.
+
+## 7. Воспроизводимый показ
+
+Установите браузеры командой npx playwright install chromium webkit, а FFmpeg добавьте в PATH. В одном терминале запустите npm run build и npm run preview -- --host 127.0.0.1 --port 4175. В другом запустите npm run demo:video. Скрипт прогревает Service Worker, закрывает страницу и заново открывает корень с отключённой сетью. Запись идёт в docs/demo.mp4. Внешних отправок в демо нет.
+
+Для снимков запустите npm run dev -- --host 127.0.0.1 --port 5173 и npm run screens. Для отдельной проверки WebGL, экспорта и тестовой геолокации доступны node scripts/map-check.mjs и node scripts/media-check.mjs. Геопозиция в последнем задаётся Playwright. При запуске тестов приложения оставляйте переменные облачной базы пустыми. На физических устройствах используйте [протокол](FIELD_TEST.md).

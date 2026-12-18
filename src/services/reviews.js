@@ -1,3 +1,4 @@
+import { locale, zone } from '../trail/format'
 import { supabase } from '../lib/supabase'
 
 function formatTimeAgo(dateStr) {
@@ -10,7 +11,7 @@ function formatTimeAgo(dateStr) {
   const days = Math.floor(hrs / 24)
   if (days < 7) return `${days} дн назад`
   if (days < 30) return `${Math.floor(days / 7)} нед назад`
-  return new Date(dateStr).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
+  return new Date(dateStr).toLocaleDateString(locale(), { timeZone: zone, day: 'numeric', month: 'short' })
 }
 
 function mapReview(r) {
@@ -24,8 +25,9 @@ function mapReview(r) {
     userName: r.users
       ? [r.users.first_name, r.users.last_name].filter(Boolean).join(' ') || 'Пользователь'
       : 'Пользователь',
-    userAvatar: r.users?.avatar_url
-      || `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.user_id}&backgroundColor=b6e3f4`,
+    userAvatar:
+      r.users?.avatar_url ||
+      `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.user_id}&backgroundColor=b6e3f4`,
   }
 }
 

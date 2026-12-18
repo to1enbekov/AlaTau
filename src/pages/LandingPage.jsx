@@ -1,16 +1,8 @@
 import { lazy, Suspense, useEffect, useState, useRef, Component } from 'react'
+import { measure } from '../trail/format'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import {
-  ArrowUpRight,
-  ArrowDownToLine,
-  Play,
-  MapPinned,
-  UsersRound,
-  Radio,
-  Rotate3D,
-  MountainSnow,
-} from 'lucide-react'
+import { ArrowUpRight, ArrowDownToLine, Play, Bell, Rotate3D, MountainSnow } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import Controls from '../Controls'
 import { promptInstall } from '../install'
@@ -18,7 +10,7 @@ import { demoMode } from '../trail/state'
 import './landing.css'
 const Relief = lazy(() => import('../trail/Relief')),
   Explore = lazy(() => import('../trail/Explore'))
-const apk = 'https://github.com/to1enbekov/AlaTau/releases/latest/download/AlaTau.apk'
+const apk = 'https://github.com/to1enbekov/AlaTau/releases/download/v1.1.0/AlaTau.apk'
 const bot = 'https://t.me/aalatau_bot'
 class Boundary extends Component {
   state = { failed: false }
@@ -36,6 +28,7 @@ function Install() {
     <section id="install" className="installBlock">
       <div className="stack">
         <h2>{t('install')} AlaTau</h2>
+        <p>{t('withoutInstall')}</p>
         <div className="chips">
           {['iOS', 'Android', 'Telegram'].map((p) => (
             <button key={p} className={'btn ' + (p === platform ? 'primary' : '')} onClick={() => choose(p)}>
@@ -61,7 +54,7 @@ function Install() {
             </p>
             <a className="btn primary" href={apk}>
               <ArrowDownToLine />
-              {t('apk')}
+              {t('apk')} · v1.1.0 · ≈ {measure(6, 'MB')}
             </a>
           </>
         ) : (
@@ -140,7 +133,19 @@ export default function LandingPage() {
     return () => observer.disconnect()
   }, [])
   return (
-    <main className="landing" onScroll={(e) => (scroll.current = e.currentTarget.scrollTop)}>
+    <main
+      className="landing"
+      onScroll={(e) => {
+        scroll.current = e.currentTarget.scrollTop
+        for (const frame of e.currentTarget.querySelectorAll('.phoneFrame')) {
+          const y = frame.parentElement.getBoundingClientRect().top
+          frame.style.setProperty(
+            '--spin',
+            Math.max(-18, Math.min(18, (y - innerHeight * 0.3) * 0.04)) + 'deg',
+          )
+        }
+      }}
+    >
       <header className="landBar row spread">
         <a href="#top" className="brand row">
           <img width="42" height="42" alt="" src="/icon-192.png" />
@@ -181,17 +186,26 @@ export default function LandingPage() {
           <h2>{t('why')}</h2>
           <p>{t('problem')}</p>
         </section>
+        <section className="stack">
+          <h2>{t('difference')}</h2>
+          <p>{t('differenceText')}</p>
+        </section>
         <div className="pillars">
           {[
-            ['community', 'communityText', MapPinned],
-            ['group', 'groupText', UsersRound],
-            ['sos', 'sosText', Radio],
-          ].map(([k, v, Icon], i) => (
+            ['crowdsourcing', 'communityText', 'map'],
+            ['coordination', 'groupText', 'group'],
+            ['sos', 'sosText', 'sos'],
+          ].map(([k, v, image]) => (
             <article key={k} className="panel stack">
-              <div className={'preview preview' + i}>
-                <div className="mock row">
-                  <Icon size={27} />
-                  {['OSM', '●  ●  ●  ●', 'SOS'][i]}
+              <div className="phoneView">
+                <div className="phoneFrame">
+                  <img
+                    src={'/preview/' + image + '.webp'}
+                    alt={t(k)}
+                    loading="lazy"
+                    width="206"
+                    height="445"
+                  />
                 </div>
               </div>
               <h3>{t(k)}</h3>
@@ -199,6 +213,33 @@ export default function LandingPage() {
             </article>
           ))}
         </div>
+        <section className="demoStory panel stack">
+          <h2>{t('simulate')}</h2>
+          <div className="storyLine">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="storyEvents">
+            {['walking', 'behind', 'rockfall', 'alarmDemo', 'completed'].map((k, i) => (
+              <b key={k} style={{ animationDelay: i * 3 + 's' }}>
+                <Bell size={18} />
+                {t(k)}
+              </b>
+            ))}
+          </div>
+          <Link
+            className="btn primary"
+            to="/app"
+            onClick={(e) => {
+              e.preventDefault()
+              demoMode(true)
+            }}
+          >
+            {t('open')} · {t('demo')}
+          </Link>
+        </section>
         <section className="stack" id="how">
           <h2>{t('how')}</h2>
           <div className="steps">
@@ -212,11 +253,20 @@ export default function LandingPage() {
         </section>
         <div ref={section}>
           {visible && (
-            <Suspense fallback={<div className="skeleton">AlaTau</div>}>
+            <Suspense fallback={<div className="skeleton" aria-hidden="true" />}>
               <Explore />
             </Suspense>
           )}
         </div>
+        <section id="faq" className="stack">
+          <h2>{t('faq')}</h2>
+          {[1, 2, 3].map((i) => (
+            <details className="panel" key={i}>
+              <summary>{t('faqQ' + i)}</summary>
+              <p>{t('faqA' + i)}</p>
+            </details>
+          ))}
+        </section>
         <Install />
         <footer id="about" className="stack">
           <h2>{t('about')}</h2>

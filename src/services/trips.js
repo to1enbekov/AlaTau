@@ -1,3 +1,4 @@
+import { locale, zone } from '../trail/format'
 import { supabase } from '../lib/supabase'
 
 const SERVICE_LABELS = {
@@ -10,14 +11,17 @@ const SERVICE_LABELS = {
 function mapTrip(t) {
   const routeImages = t.routes?.images_json || []
 
-  const services = [...new Set(
-    (t.trip_items || []).map(item => SERVICE_LABELS[item.service_type]).filter(Boolean)
-  )]
+  const services = [
+    ...new Set((t.trip_items || []).map((item) => SERVICE_LABELS[item.service_type]).filter(Boolean)),
+  ]
 
   let date = '—'
   if (t.date_start) {
-    date = new Date(t.date_start).toLocaleDateString('ru-RU', {
-      day: 'numeric', month: 'long', year: 'numeric',
+    date = new Date(t.date_start).toLocaleDateString(locale(), {
+      timeZone: zone,
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
     })
   }
 

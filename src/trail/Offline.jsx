@@ -1,3 +1,4 @@
+import { dateOnly, measure } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { Download, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -42,7 +43,7 @@ export default function Offline() {
       done = 0
     try {
       for (const url of list) {
-        update(done + '/' + list.length + ' · ' + Math.round(bytes / 1024) + ' KB')
+        update(done + '/' + list.length + ' · ' + measure(Math.round(bytes / 1024), 'KB'))
         const response =
           (await cache.match(url)) || (await fetch(url, { signal: AbortSignal.timeout(10000) }))
         if (!response.ok) throw Error(url)
@@ -83,13 +84,12 @@ export default function Offline() {
     <div className="stack">
       <button className="btn tint" disabled={!!progress} onClick={() => attempt(download)}>
         <Download size={18} />
-        {progress || t('download') + ' · ~' + (tiles(track).length * 0.045).toFixed(1) + ' MB'}
+        {progress || t('download') + ' · ~' + measure(tiles(track).length * 0.045, 'MB')}
       </button>
       {saved?.id === id && (
         <button className="btn" onClick={() => attempt(clear)}>
           <Trash2 size={17} />
-          {t('remove')} · {(saved.bytes / 1048576).toFixed(2)} MB ·{' '}
-          {new Date(saved.updated).toLocaleDateString()}
+          {t('remove')} · {measure(saved.bytes / 1048576, 'MB', 2)} · {dateOnly(saved.updated)}
         </button>
       )}
     </div>

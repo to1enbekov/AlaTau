@@ -1,6 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { LazyMotion, domAnimation, m as Motion, useReducedMotion } from 'motion/react'
+import { animate } from 'motion/mini'
+import { spring } from 'motion'
+import { useLayoutEffect, useRef } from 'react'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { FavoritesProvider } from './context/FavoritesContext.jsx'
 import TabBar from './components/layout/TabBar'
@@ -35,44 +37,48 @@ const Profile = lazy(() => import('./trail/Profile'))
 const SosPage = lazy(() => import('./trail/SosPage'))
 function Content() {
   const { pathname } = useLocation(),
-    reduced = useReducedMotion()
+    viewport = useRef(null)
+  useLayoutEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const animation = animate(
+      viewport.current,
+      {
+        transform: ['translateY(5px)', 'translateY(0px)'],
+        opacity: [0.6, 1],
+      },
+      { type: spring, stiffness: 400, damping: 32 },
+    )
+    return () => animation.cancel()
+  }, [pathname])
   return (
     <div className="shell">
       <Sync />
       <Demo />
       <Tracker />
-      <LazyMotion features={domAnimation}>
-        <Motion.div
-          key={pathname}
-          className="viewport"
-          initial={reduced ? false : { opacity: 0.6, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-        >
-          <Suspense fallback={<div className="skeleton">AlaTau</div>}>
-            <Routes>
-              <Route path="/app" element={<MapPage />} />
-              <Route path="/app/routes" element={<TrailRoutes />} />
-              <Route path="/app/profile" element={<Profile />} />
-              <Route path="/app/group" element={<GroupPage />} />
-              <Route path="/app/sos" element={<SosPage />} />
-              <Route path="/admin" element={<Admin />} />
-              {legacy.map(([path, Page]) => (
-                <Route
-                  key={path}
-                  path={path}
-                  element={
-                    <div className="legacy">
-                      <Page />
-                    </div>
-                  }
-                />
-              ))}
-              <Route path="*" element={<Navigate to="/app" replace />} />
-            </Routes>
-          </Suspense>
-        </Motion.div>
-      </LazyMotion>
+      <div ref={viewport} key={pathname} className="viewport">
+        <Suspense fallback={<div className="skeleton">AlaTau</div>}>
+          <Routes>
+            <Route path="/app" element={<MapPage />} />
+            <Route path="/app/routes" element={<TrailRoutes />} />
+            <Route path="/app/profile" element={<Profile />} />
+            <Route path="/app/group" element={<GroupPage />} />
+            <Route path="/app/sos" element={<SosPage />} />
+            <Route path="/admin" element={<Admin />} />
+            {legacy.map(([path, Page]) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <div className="legacy">
+                    <Page />
+                  </div>
+                }
+              />
+            ))}
+            <Route path="*" element={<Navigate to="/app" replace />} />
+          </Routes>
+        </Suspense>
+      </div>
       <TabBar />
     </div>
   )

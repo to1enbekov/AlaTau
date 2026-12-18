@@ -1,11 +1,12 @@
+import { marketText, priceLocale } from '../../marketText'
 import { useNavigate } from 'react-router-dom'
 import ReviewsList from '../reviews/ReviewsList'
 
 const typeLabels = {
-  guides: 'Гид',
-  equipment: 'Снаряжение',
-  transfers: 'Трансфер',
-  housing: 'Жильё',
+  get guides() { return marketText('Гид') },
+  get equipment() { return marketText('Снаряжение') },
+  get transfers() { return marketText('Трансфер') },
+  get housing() { return marketText('Жильё') },
 }
 
 function InfoRow({ icon, label, value }) {
@@ -30,12 +31,12 @@ function GuideContent({ item }) {
           <p className="text-sm mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{item.specialization}</p>
         </div>
       </div>
-      <InfoRow icon="📋" label="Опыт" value={item.experience} />
-      <InfoRow icon="⭐" label="Рейтинг" value={item.rating} />
-      <InfoRow icon="💰" label="Стоимость" value={`${item.price?.toLocaleString()} тг/чел`} />
+      <InfoRow icon="📋" label={marketText('Опыт')} value={item.experience} />
+      <InfoRow icon="⭐" label={marketText('Рейтинг')} value={item.rating} />
+      <InfoRow icon="💰" label={marketText('Стоимость')} value={`${item.price?.toLocaleString(priceLocale())} ${marketText('тг/чел')}`} />
       {item.languages?.length > 0 && (
         <div className="mt-4">
-          <p className="text-xs font-medium mb-2" style={{ color: 'var(--color-text-secondary)' }}>Языки</p>
+          <p className="text-xs font-medium mb-2" style={{ color: 'var(--color-text-secondary)' }}>{marketText('Языки')}</p>
           <div className="flex flex-wrap gap-2">
             {item.languages.map(l => (
               <span key={l} className="text-xs px-3 py-1.5 rounded-full" style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text)' }}>{l}</span>
@@ -62,8 +63,8 @@ function EquipmentContent({ item }) {
       {item.description && (
         <p className="text-sm mb-4" style={{ color: 'var(--color-text-secondary)' }}>{item.description}</p>
       )}
-      <InfoRow icon="⭐" label="Рейтинг" value={item.rating} />
-      <InfoRow icon="💰" label="Аренда" value={`${item.price?.toLocaleString()} тг/${item.priceUnit}`} />
+      <InfoRow icon="⭐" label={marketText('Рейтинг')} value={item.rating} />
+      <InfoRow icon="💰" label={marketText('Аренда')} value={`${item.price?.toLocaleString(priceLocale())} ${marketText('тг/')}${item.priceUnit}`} />
     </>
   )
 }
@@ -73,10 +74,10 @@ function TransferContent({ item }) {
     <>
       <h3 className="text-lg font-bold" style={{ color: 'var(--color-text)' }}>{item.title}</h3>
       <p className="text-sm mt-0.5 mb-5" style={{ color: 'var(--color-text-secondary)' }}>{item.provider}</p>
-      <InfoRow icon="🕐" label="В пути" value={item.duration} />
-      <InfoRow icon="👥" label="Вместимость" value={item.capacity} />
-      <InfoRow icon="⭐" label="Рейтинг" value={item.rating} />
-      <InfoRow icon="💰" label="Стоимость" value={`${item.price?.toLocaleString()} тг/${item.priceUnit}`} />
+      <InfoRow icon="🕐" label={marketText('В пути')} value={item.duration} />
+      <InfoRow icon="👥" label={marketText('Вместимость')} value={item.capacity} />
+      <InfoRow icon="⭐" label={marketText('Рейтинг')} value={item.rating} />
+      <InfoRow icon="💰" label={marketText('Стоимость')} value={`${item.price?.toLocaleString(priceLocale())} ${marketText('тг/')}${item.priceUnit}`} />
     </>
   )
 }
@@ -96,11 +97,11 @@ function HousingContent({ item }) {
           <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{item.location}</span>
         </div>
       )}
-      <InfoRow icon="⭐" label="Рейтинг" value={item.rating} />
-      <InfoRow icon="💰" label="Стоимость" value={`${item.price?.toLocaleString()} тг/${item.priceUnit}`} />
+      <InfoRow icon="⭐" label={marketText('Рейтинг')} value={item.rating} />
+      <InfoRow icon="💰" label={marketText('Стоимость')} value={`${item.price?.toLocaleString(priceLocale())} ${marketText('тг/')}${item.priceUnit}`} />
       {(item.amenities || []).length > 0 && (
         <div className="mt-4">
-          <p className="text-xs font-medium mb-2" style={{ color: 'var(--color-text-secondary)' }}>Удобства</p>
+          <p className="text-xs font-medium mb-2" style={{ color: 'var(--color-text-secondary)' }}>{marketText('Удобства')}</p>
           <div className="flex flex-wrap gap-2">
             {item.amenities.map(a => (
               <span key={a} className="text-xs px-3 py-1.5 rounded-full" style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text)' }}>{a}</span>
@@ -177,7 +178,7 @@ export default function MarketplaceDetailModal({ item, category, onClose }) {
         style={{ borderBottom: '1px solid var(--color-bg-secondary)' }}>
         <div>
           <h2 className="text-lg font-bold" style={{ color: 'var(--color-text)' }}>{typeLabels[category]}</h2>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>Подробная информация</p>
+          <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>{marketText('Подробная информация')}</p>
         </div>
         <button
           onClick={onClose}
@@ -200,9 +201,9 @@ export default function MarketplaceDetailModal({ item, category, onClose }) {
       <div className="flex-shrink-0 px-5 pt-3 pb-24"
         style={{ borderTop: '1px solid var(--color-bg-secondary)' }}>
         <div className="flex items-center justify-between mb-3">
-          <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Стоимость</span>
+          <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{marketText('Стоимость')}</span>
           <span className="text-xl font-bold" style={{ color: 'var(--color-text)' }}>
-            {price.toLocaleString()} тг
+            {price.toLocaleString(priceLocale())} {marketText('тг')}
           </span>
         </div>
         <button
@@ -210,7 +211,7 @@ export default function MarketplaceDetailModal({ item, category, onClose }) {
           className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
           style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
         >
-          Забронировать и оплатить
+          {marketText('Забронировать и оплатить')}
         </button>
       </div>
       </div>

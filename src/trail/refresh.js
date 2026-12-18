@@ -10,11 +10,14 @@ export async function refresh() {
     values[key] = await unwrap(apply(db.from(table).select('*')))
   }
   await Promise.all([
+    query('listings', 'hike_listings', (q) => q.order('starts_at').limit(80)),
+    query('returns', 'hike_returns', (q) => q.order('returned_at', { ascending: false }).limit(12)),
     query('reports', 'hazard_reports', (q) => q.order('created_at', { ascending: false }).limit(300)),
     query('alerts', 'official_alerts', (q) => q.gt('expires_at', now())),
   ])
   if (s.userId) {
     await Promise.all([
+      query('requests', 'hike_requests'),
       query('mods', 'moderators'),
       query('groups', 'groups', (q) => q.order('starts_at', { ascending: false })),
       query('contacts', 'emergency_contacts'),

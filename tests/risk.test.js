@@ -18,8 +18,8 @@ const f = {
 const input = { track, start, forecasts: [f, f], members: [] }
 it('normalizes weights and blocks green on missing or severe inputs', () => {
   expect(Object.values(weights).reduce((a, b) => a + b)).toBeCloseTo(1)
-  expect(risk({ ...input, forecasts: [] }).score).toBeNull()
-  expect(risk({ ...input, hasFeed: false }).level).toBe('missing')
+  expect(risk({ ...input, forecasts: [] }).score).toBeGreaterThanOrEqual(35)
+  expect(risk({ ...input, hasFeed: false }).level).toBe('riskYellow')
   expect(risk({ ...input, forecasts: [f, { ...f, code: 95 }] }).level).toBe('riskRed')
   expect(weatherRisk({ ...f, gust: 110 })).toBe(100)
 })

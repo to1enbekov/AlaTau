@@ -1,3 +1,7 @@
+import { Picker, Stepper } from './Widgets'
+import { Bell } from 'lucide-react'
+import TimePicker from './TimePicker'
+import { clock, dateTime } from '../trail/format'
 import { appOrigin } from './links'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -9,14 +13,15 @@ import { activeGroup, changeGroup, createHike } from './groups'
 import { submit } from './dispatch'
 import { tracks, byId } from './tracks'
 import Sheet from './Sheet'
-function localTime(hours) {
-  const d = new Date(Date.now() + hours * 3600000)
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
-}
+import { planTime } from './timing'
+import { clock as sunClock, parseWall } from './format'
 export function Setup({ token, done }) {
   const { t } = useTranslation(),
     s = useTrail()
   const [busy, wait] = useState(false)
+  const [track, pick] = useState(s.trackId)
+  const [timing, change] = useState(() => planTime(byId(track)))
+  const { starts, deadline, sunset, short } = timing
   async function save(e) {
     e.preventDefault()
     const d = Object.fromEntries(new FormData(e.target))
@@ -31,8 +36,8 @@ export function Setup({ token, done }) {
       } else
         await createHike({
           ...d,
-          starts: new Date(d.starts).toISOString(),
-          deadline: new Date(d.deadline).toISOString(),
+          starts: new Date(parseWall(d.starts)).toISOString(),
+          deadline: new Date(parseWall(d.deadline)).toISOString(),
           threshold: +d.threshold,
           buffer: +d.buffer,
         })
@@ -60,40 +65,38 @@ export function Setup({ token, done }) {
             {t('groupName')}
             <input name="title" required maxLength={90} placeholder="AlaTau" />
           </label>
-          <label className="stack">
-            {t('track')}
-            <select name="track" defaultValue={s.trackId}>
-              {tracks.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.title}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Picker
+            name="track"
+            title={t('track')}
+            value={track}
+            items={tracks.map((r) => [r.id, r.title])}
+            onChange={(v) => {
+              pick(v)
+              change(planTime(byId(v), starts))
+            }}
+          />
           {['starts', 'deadline'].map((k, i) => (
-            <label key={k} className="stack">
-              {t(i ? 'returnTime' : 'start')}
-              <input required type="datetime-local" name={k} defaultValue={localTime(i ? 10 : 0)} />
-            </label>
+            <TimePicker
+              key={k}
+              name={k}
+              title={t(i ? 'returnTime' : 'start')}
+              value={timing[k]}
+              onChange={(v) => change(i ? { ...timing, deadline: v } : planTime(byId(track), v))}
+            />
           ))}
-          <div className="row">
-            {['threshold', 'buffer'].map((k, i) => (
-              <label key={k} className="grow">
-                {t(k)}
-                <input
-                  name={k}
-                  required
-                  type="number"
-                  min={i ? 0 : 50}
-                  max={i ? 180 : 5000}
-                  defaultValue={i ? 15 : 300}
-                />
-              </label>
-            ))}
-          </div>
+          <small>
+            {t('sunset')} · {sunClock(sunset)} · Алматы
+          </small>
+          {(short || parseWall(deadline) > sunset) && (
+            <p role="status" className="danger">
+              {t(parseWall(deadline) > sunset ? 'overSun' : 'sunWarning')}
+            </p>
+          )}
+          <Stepper name="threshold" title={t('threshold')} initial={300} />
+          <Stepper name="buffer" title={t('buffer')} initial={15} min={0} max={180} step={5} />
         </>
       )}
-      {(!remote() || !s.userId) && <small>{t(!remote() ? 'local' : 'authRequired')}</small>}
+      {(!remote() || !s.userId) && <small>{t(!remote() ? 'guest' : 'authRequired')}</small>}
       <button className="btn primary" disabled={busy}>
         {t(token ? 'join' : 'create')}
       </button>
@@ -113,15 +116,21 @@ export function Chat({ g, leader }) {
   return (
     <section className="panel stack">
       <h2>{t('chat')}</h2>
-      {s.messages.slice(-18).map((m) => (
-        <div key={m.id} className={m.rally ? 'alert' : ''}>
-          <small>
-            {s.members.find((x) => x.user_id === m.user_id)?.name} ·{' '}
-            {new Date(m.created_at).toLocaleTimeString()}
-          </small>
-          <p>{m.event ? t(m.event) : m.body}</p>
-        </div>
-      ))}
+      {s.messages.slice(-18).map((m) =>
+        m.event ? (
+          <div key={m.id} className="systemEvent">
+            <Bell size={15} />
+            {t(m.event)} · {clock(m.created_at)}
+          </div>
+        ) : (
+          <div key={m.id} className={m.rally ? 'alert' : ''}>
+            <small>
+              {s.members.find((x) => x.user_id === m.user_id)?.name} · {clock(m.created_at)}
+            </small>
+            <p>{m.body}</p>
+          </div>
+        ),
+      )}
       <div className="chips">
         {['ok', 'rest', 'help', 'slow'].map((k) => (
           <button className="btn" key={k} onClick={() => attempt(() => post(t(k)))}>
@@ -172,7 +181,7 @@ export function HikeSheet({ g, mode, close }) {
   const text = [
     g.title,
     byId(g.track).title,
-    new Date(g.starts_at).toLocaleString() + ' — ' + new Date(g.deadline).toLocaleString(),
+    dateTime(g.starts_at) + ' — ' + dateTime(g.deadline),
     ...s.members.map((m) => m.name + ' · ' + (m.gear || []).map((k) => t(k)).join(', ')),
     ...s.contacts.map((c) => c.name + ' ' + c.phone),
     t('tripOnly'),

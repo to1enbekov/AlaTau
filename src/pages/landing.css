@@ -348,3 +348,141 @@
     flex-grow: 1;
   }
 }
+
+.hero .btn.primary {
+  background: var(--color-primary);
+  color: var(--ink);
+}
+.phoneView {
+  perspective: 1000px;
+  display: grid;
+  place-items: center;
+  padding: 20px 0 24px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(145deg, var(--mint), var(--color-bg-secondary));
+}
+.phoneFrame {
+  width: min(69%, 194px);
+  position: relative;
+  transform: rotateY(var(--spin, -14deg)) rotateX(6deg);
+  border: 6px solid #14171a;
+  box-shadow:
+    3px 1px 0 #8d969a,
+    0 18px 24px #001b1730;
+  border-radius: 32px;
+  overflow: hidden;
+}
+.phoneFrame::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 36%;
+  width: 28%;
+  height: 9px;
+  background: black;
+  border-radius: 14px;
+}
+.phoneFrame img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 412/890;
+}
+#faq summary {
+  min-height: 44px;
+  line-height: 1.5;
+  font-weight: 650;
+}
+.storyLine {
+  height: 100px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: url('/topo0.webp') center/cover;
+}
+.storyLine i {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 60%;
+  left: 9%;
+  background: var(--trail-line);
+  border: 3px solid white;
+  border-radius: 50%;
+  animation: march 15s infinite linear;
+}
+.storyLine i:nth-child(2) {
+  margin: -16px 0 0 12px;
+}
+.storyLine i:nth-child(3) {
+  margin: 8px 0 0 20px;
+}
+.storyLine i:last-child {
+  background: var(--color-danger);
+  animation-name: lagWalk;
+}
+@keyframes march {
+  0% {
+    left: 9%;
+    top: 70%;
+  }
+  65%,
+  100% {
+    left: 83%;
+    top: 31%;
+  }
+}
+@keyframes lagWalk {
+  0%,
+  35% {
+    left: 5%;
+    top: 48%;
+  }
+  70% {
+    left: 45%;
+    top: 55%;
+  }
+  100% {
+    left: 77%;
+    top: 35%;
+  }
+}
+.storyEvents {
+  position: relative;
+  height: 44px;
+}
+.storyEvents b {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: storyCycle 15s infinite;
+}
+@keyframes storyCycle {
+  0%,
+  20%,
+  100% {
+    opacity: 0;
+  }
+  2%,
+  18% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phoneFrame {
+    transform: none;
+  }
+  .storyEvents b {
+    display: none;
+  }
+  .storyEvents b:first-child {
+    display: flex;
+    opacity: 1;
+  }
+  .storyLine i {
+    animation: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { marketText } from '../../marketText'
 export default function ChallengeCard({ challenge }) {
   return (
     <div className="rounded-2xl p-4" style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}>
@@ -28,7 +29,7 @@ export default function ChallengeCard({ challenge }) {
 
       {!challenge.completed && (
         <button className="w-full mt-4 text-[13px] font-semibold py-2.5 rounded-full border-none cursor-pointer active:scale-[0.97] transition-transform" style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text)' }}>
-          Выполнить
+          {marketText('Выполнить')}
         </button>
       )}
     </div>

@@ -1,3 +1,6 @@
+import { Publish } from './Community'
+import { ProfileCards, GuestDetails, Preferences } from './ProfileCards'
+import { dateTime } from '../trail/format'
 import { appOrigin } from './links'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -7,7 +10,7 @@ import Controls from '../Controls'
 import { useTrail, remote, attempt, unwrap, uid, demoMode } from './state'
 import { useAuth } from '../context/AuthContext'
 import { Telegram, Personal } from './Account'
-import { byId } from './tracks'
+
 export default function Profile() {
   const { t } = useTranslation(),
     { user } = useAuth(),
@@ -34,11 +37,17 @@ export default function Profile() {
         <h1>{t('profile')}</h1>
         <Controls />
       </div>
+      <ProfileCards user={user} />
+      {s.groups
+        .filter((g) => g.returned_at)
+        .map((g) => (
+          <Publish key={g.id} hike={g} />
+        ))}
       <button className="btn primary" onClick={() => demoMode(!s.demo)}>
         {t(s.demo ? 'exitDemo' : 'demo')}
       </button>
       {!db ? (
-        <small>{t(s.demo ? 'demoOnly' : 'local')}</small>
+        <GuestDetails />
       ) : (
         <>
           {user && join && (
@@ -61,41 +70,12 @@ export default function Profile() {
           </details>
         </>
       )}
-      <section className="panel stack">
-        <h2>{t('settings')}</h2>
-        <label className="row spread">
-          {t('theme')}
-          <select
-            defaultValue={localStorage.getItem('theme') || 'auto'}
-            onChange={(e) => {
-              localStorage.setItem('theme', e.target.value)
-              window.dispatchEvent(new Event('theme'))
-            }}
-          >
-            {['auto', 'light', 'dark'].map((k) => (
-              <option value={k} key={k}>
-                {t(k)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="row spread">
-          GPS
-          <select
-            defaultValue={localStorage.getItem('gpsInterval') || 15}
-            onChange={(e) => localStorage.setItem('gpsInterval', e.target.value)}
-          >
-            {[15, 30, 60, 120].map((n) => (
-              <option key={n} value={n}>
-                {n} s
-              </option>
-            ))}
-          </select>
-        </label>
+      <Preferences />
+      {s.updated && (
         <small>
-          {t('sync')} · {s.updated ? new Date(s.updated).toLocaleString() : '—'}
+          {t('sync')} · {dateTime(s.updated)}
         </small>
-      </section>
+      )}
       {s.queue.map((q) => (
         <button
           key={q.key}
@@ -109,17 +89,20 @@ export default function Profile() {
             })
           }
         >
-          {t(q.failed ? 'failed' : 'pending')} · {q.type} · {q.failed || q.attempts} · {t('remove')}
+          {t(q.failed ? 'failed' : 'pending')} ·{' '}
+          {t(
+            {
+              report: 'report',
+              checkins: 'checks',
+              group_messages: 'chat',
+              sos_events: 'sos',
+              cancel: 'cancel',
+              vote: 'confirmed',
+            }[q.type] || 'savedQueue',
+          )}{' '}
+          · {q.failed || q.attempts} · {t('remove')}
         </button>
       ))}
-      <details className="panel">
-        <summary>{t('history')}</summary>
-        {s.groups.map((g) => (
-          <p key={g.id}>
-            {g.title} · {byId(g.track).title} · {new Date(g.starts_at).toLocaleDateString()}
-          </p>
-        ))}
-      </details>
       <Link className="btn" to="/profile">
         {t('profile')} · {t('settings')}
       </Link>

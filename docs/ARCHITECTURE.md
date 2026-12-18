@@ -17,6 +17,10 @@ flowchart TB
   Store --> Offline[IndexedDB и Workbox]
   Store --> Demo[Локальный сценарий]
   Shell --> Maps[MapLibre, OpenFreeMap, AWS DEM]
+  Shell --> Social[Афиша и возвращения]
+  Social --> Board[RPC board и RLS]
+  Board --> DB
+  Shell --> Export[GPX, JPG, видео на устройстве]
   Shell --> Risk[Оценка риска]
   Risk --> Weather[Open-Meteo]
   Store --> API[Supabase Auth и Data API]

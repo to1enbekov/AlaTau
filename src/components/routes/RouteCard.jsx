@@ -1,7 +1,8 @@
+import { marketText } from '../../marketText'
 import { useNavigate } from 'react-router-dom'
 import { useFavorites } from '../../context/FavoritesContext'
 
-const difficultyLabels = { easy: 'Лёгкий', medium: 'Средний', hard: 'Сложный' }
+const difficultyLabels = { get easy() { return marketText('Лёгкий') }, get medium() { return marketText('Средний') }, get hard() { return marketText('Сложный') } }
 const difficultyColors = { easy: 'var(--color-primary)', medium: 'var(--color-warning)', hard: 'var(--color-danger)' }
 
 export default function RouteCard({ route, onClick }) {
@@ -62,7 +63,7 @@ export default function RouteCard({ route, onClick }) {
           className="mt-3 w-full py-2.5 rounded-2xl text-sm font-bold border-none cursor-pointer active:scale-[0.97] transition-transform"
           style={{ background: 'rgba(255,255,255,0.92)', color: 'var(--color-text)' }}
         >
-          Афиша походов
+          {marketText('Афиша походов')}
         </button>
       </div>
     </div>

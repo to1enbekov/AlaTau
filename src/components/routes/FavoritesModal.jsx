@@ -1,3 +1,4 @@
+import { marketText } from '../../marketText'
 import RouteCard from './RouteCard'
 import { useFavorites } from '../../context/FavoritesContext'
 
@@ -20,9 +21,9 @@ export default function FavoritesModal({ routes, onClose }) {
       <div className="flex-shrink-0 flex items-center justify-between px-5 pt-5 pb-3"
         style={{ borderBottom: '1px solid var(--color-bg-secondary)' }}>
         <div>
-          <h2 className="text-lg font-bold" style={{ color: 'var(--color-text)' }}>Избранные маршруты</h2>
+          <h2 className="text-lg font-bold" style={{ color: 'var(--color-text)' }}>{marketText('Избранные маршруты')}</h2>
           <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>
-            {favRoutes.length > 0 ? `${favRoutes.length} сохранённых` : 'Пока пусто'}
+            {favRoutes.length > 0 ? `${favRoutes.length} ${marketText('сохранённых')}` : marketText('Пока пусто')}
           </p>
         </div>
         <button
@@ -43,9 +44,9 @@ export default function FavoritesModal({ routes, onClose }) {
             <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" strokeWidth="1.2" className="mb-4" style={{ opacity: 0.4 }}>
               <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
             </svg>
-            <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>Нет избранных</p>
+            <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>{marketText('Нет избранных')}</p>
             <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
-              Нажмите на сердечко на карточке маршрута
+              {marketText('Нажмите на сердечко на карточке маршрута')}
             </p>
           </div>
         ) : (

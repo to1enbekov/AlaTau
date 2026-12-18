@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from 'react'
 import { supabase as db } from '../lib/supabase'
 import i18n from '../i18n'
+import { examples } from './examples'
 const listeners = new Set()
 const initial = {
-  reports: [],
+  reports: db || sessionStorage.getItem('demo') === '1' ? [] : examples(),
   alerts: [],
   groups: [],
   members: [],
@@ -20,6 +21,9 @@ const initial = {
   trackId: localStorage.getItem('track') || 'furmanov',
   queue: [],
   history: [],
+  listings: [],
+  returns: [],
+  requests: [],
   selected: null,
   toast: '',
   network: navigator.onLine,
@@ -95,7 +99,7 @@ export function resetSession(userId) {
   state = { ...initial, userId, demo: false, network: navigator.onLine }
   listeners.forEach((fn) => fn())
 }
-export function demoMode(enable) {
+export function demoMode(enable, path = '/app') {
   sessionStorage.setItem('demo', enable ? '1' : '0')
-  location.assign(enable ? '/app' : '/')
+  location.assign(enable ? path : '/')
 }

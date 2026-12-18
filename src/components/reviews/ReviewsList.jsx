@@ -1,3 +1,4 @@
+import { marketText } from '../../marketText'
 import { useState, useEffect } from 'react'
 import ReviewCard from './ReviewCard'
 import { getReviews, DEMO_REVIEWS } from '../../services/reviews'
@@ -25,7 +26,7 @@ export default function ReviewsList({ reviewableType, reviewableId }) {
   return (
     <div className="mt-4">
       <div className="flex items-center justify-between mb-2">
-        <p className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>Отзывы</p>
+        <p className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>{marketText('Отзывы')}</p>
         {reviews.length > 0 && (
           <div className="flex items-center gap-1.5">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--color-star)" stroke="none">
@@ -50,7 +51,7 @@ export default function ReviewsList({ reviewableType, reviewableId }) {
         </div>
       ) : (
         <p className="text-xs py-3" style={{ color: 'var(--color-text-secondary)' }}>
-          Пока нет отзывов
+          {marketText('Пока нет отзывов')}
         </p>
       )}
     </div>

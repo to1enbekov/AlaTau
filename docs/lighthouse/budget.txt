@@ -1,25 +1,26 @@
-/ 120090 bytes gzip [
-  [ 'Controls-Dw6n9GZU.js', 729 ],
-  [ 'LandingPage-BxHQNTXD.js', 2775 ],
-  [ 'arrow-up-right-BQMABRGA.js', 182 ],
-  [ 'index-D4DllBYM.js', 102440 ],
-  [ 'index-E0qTdUAx.js', 6145 ],
-  [ 'mountain-snow-DIdJTClo.js', 313 ],
-  [ 'state-CU0wyWQG.js', 5148 ],
+/ 161933 bytes gzip [
+  [ 'Controls-D8cOqfGf.js', 731 ],
+  [ 'LandingPage-BFEk1mCf.js', 2978 ],
+  [ 'arrow-up-right-BjeLRkSq.js', 180 ],
+  [ 'index-9ynLeLFU.js', 6144 ],
+  [ 'index-BN3-lZeO.js', 107818 ],
+  [ 'mountain-snow-mTxRkIGP.js', 311 ],
+  [ 'state-Dk3W2vRt.js', 41413 ],
   [ 'workbox-window.prod.es5-BBnX5xw4.js', 2358 ]
 ]
-/app 175006 bytes gzip [
-  [ 'MapPage-DXqvpQMK.js', 2067 ],
-  [ 'Reports-CLdhdhF5.js', 1984 ],
-  [ 'Sheet-BharwjVr.js', 707 ],
-  [ 'Shell-x4VkB_NE.js', 46121 ],
-  [ 'groups-DfCemA30.js', 3157 ],
-  [ 'index-D4DllBYM.js', 102440 ],
-  [ 'locate-fixed-hZUHUoh7.js', 249 ],
-  [ 'map-BucjSPWv.js', 1366 ],
-  [ 'mountain-snow-DIdJTClo.js', 313 ],
-  [ 'state-CU0wyWQG.js', 5148 ],
-  [ 'tracks-BeqEM48m.js', 6999 ],
-  [ 'usePlan-ATUSVNBs.js', 2097 ],
+/app 182839 bytes gzip [
+  [ 'MapPage-C_ioWZaO.js', 2189 ],
+  [ 'Markers-5tc5c5hU.js', 2344 ],
+  [ 'Reports-6qWGp-Jo.js', 2918 ],
+  [ 'Shell-DOA-w-e4.js', 15623 ],
+  [ 'Topo-B7UdfaJX.js', 1699 ],
+  [ 'camera-BI44gH_k.js', 272 ],
+  [ 'groups-qIiUhxcP.js', 3020 ],
+  [ 'index-BN3-lZeO.js', 107818 ],
+  [ 'locate-fixed-3M9-U6-K.js', 246 ],
+  [ 'mountain-snow-mTxRkIGP.js', 311 ],
+  [ 'navigation-Cvdkz7e0.js', 213 ],
+  [ 'state-Dk3W2vRt.js', 41413 ],
+  [ 'usePlan-BryItVKu.js', 2415 ],
   [ 'workbox-window.prod.es5-BBnX5xw4.js', 2358 ]
 ]

@@ -1,9 +1,10 @@
+import { marketText } from '../marketText'
 export const user = {
-  name: "Асылбек",
+  get name() { return marketText('Асылбек') },
   username: "@asylbek_tg",
   avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Asylbek&backgroundColor=c0aede",
   level: 3,
-  levelName: "Опытный следопыт",
+  get levelName() { return marketText('Опытный следопыт') },
   levelProgress: 65,
   isSeller: false,
   stats: {
@@ -14,20 +15,20 @@ export const user = {
   achievements: [
     {
       id: 1,
-      title: "Первое восхождение!",
-      description: "Завершён первый маршрут",
+      get title() { return marketText('Первое восхождение!') },
+      get description() { return marketText('Завершён первый маршрут') },
       icon: "mountain"
     },
     {
       id: 2,
-      title: "Эко-герой",
-      description: "Собрано 5 кг мусора",
+      get title() { return marketText('Эко-герой') },
+      get description() { return marketText('Собрано 5 кг мусора') },
       icon: "leaf"
     },
     {
       id: 3,
-      title: "Фотограф",
-      description: "10 фото в сообществе",
+      get title() { return marketText('Фотограф') },
+      get description() { return marketText('10 фото в сообществе') },
       icon: "camera"
     }
   ]
