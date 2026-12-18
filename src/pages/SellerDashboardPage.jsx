@@ -12,19 +12,77 @@ import {
   updateOrderStatus,
 } from '../services/seller'
 
-const SERVICE_LABELS = { get guide() { return marketText('Гид') }, get equipment() { return marketText('Снаряжение') }, get transfer() { return marketText('Трансфер') }, get housing() { return marketText('Жильё') } }
+const SERVICE_LABELS = {
+  get guide() {
+    return marketText('Гид')
+  },
+  get equipment() {
+    return marketText('Снаряжение')
+  },
+  get transfer() {
+    return marketText('Трансфер')
+  },
+  get housing() {
+    return marketText('Жильё')
+  },
+}
 const STATUS_CONFIG = {
-  pending: { get label() { return marketText('Ожидает') }, bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
-  confirmed: { get label() { return marketText('Подтверждён') }, bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
-  rejected: { get label() { return marketText('Отклонён') }, bg: 'var(--color-legacy-ffebee)', color: 'var(--color-danger)' },
-  cancelled: { get label() { return marketText('Отменён') }, bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-999)' },
-  completed: { get label() { return marketText('Завершён') }, bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-666)' },
+  pending: {
+    get label() {
+      return marketText('Ожидает')
+    },
+    bg: 'var(--color-legacy-fff3e0)',
+    color: 'var(--color-warning)',
+  },
+  confirmed: {
+    get label() {
+      return marketText('Подтверждён')
+    },
+    bg: 'var(--color-legacy-e8f5e9)',
+    color: 'var(--color-primary)',
+  },
+  rejected: {
+    get label() {
+      return marketText('Отклонён')
+    },
+    bg: 'var(--color-legacy-ffebee)',
+    color: 'var(--color-danger)',
+  },
+  cancelled: {
+    get label() {
+      return marketText('Отменён')
+    },
+    bg: 'var(--color-legacy-f5f5f5)',
+    color: 'var(--color-legacy-999)',
+  },
+  completed: {
+    get label() {
+      return marketText('Завершён')
+    },
+    bg: 'var(--color-legacy-f5f5f5)',
+    color: 'var(--color-legacy-666)',
+  },
 }
 
 const statusFilters = [
-  { get label() { return marketText('Все') }, value: 'all' },
-  { get label() { return marketText('Ожидают') }, value: 'pending' },
-  { get label() { return marketText('Подтверждены') }, value: 'confirmed' },
+  {
+    get label() {
+      return marketText('Все')
+    },
+    value: 'all',
+  },
+  {
+    get label() {
+      return marketText('Ожидают')
+    },
+    value: 'pending',
+  },
+  {
+    get label() {
+      return marketText('Подтверждены')
+    },
+    value: 'confirmed',
+  },
 ]
 
 function StatCard({ label, value, color }) {
@@ -125,8 +183,8 @@ function ListingItem({ listing }) {
           {listing.name}
         </p>
         <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-          {(listing.price || 0).toLocaleString(priceLocale())} {marketText('тг/')}{listing.priceUnit} ·{' '}
-          {listing.rating > 0 ? `★ ${listing.rating}` : '—'}
+          {(listing.price || 0).toLocaleString(priceLocale())} {marketText('тг/')}
+          {listing.priceUnit} · {listing.rating > 0 ? `★ ${listing.rating}` : '—'}
         </p>
       </div>
       <div
@@ -253,7 +311,7 @@ export default function SellerDashboardPage() {
             <circle cx="12" cy="7" r="4" />
           </svg>
           <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>
-            {marketText('Авторизуйтесь через Telegram')}
+            {marketText('Войдите по email в профиле')}
           </p>
           <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
             {marketText('Для доступа к кабинету продавца нужна авторизация')}
@@ -366,7 +424,8 @@ export default function SellerDashboardPage() {
           <div className="mt-3 space-y-3">
             {filteredOrders.length === 0 ? (
               <p className="text-sm text-center py-6" style={{ color: 'var(--color-text-secondary)' }}>
-                {marketText('Нет заказов')}{filter !== 'all' ? marketText('с таким статусом') : ''}
+                {marketText('Нет заказов')}
+                {filter !== 'all' ? marketText('с таким статусом') : ''}
               </p>
             ) : (
               filteredOrders.map((o) => (

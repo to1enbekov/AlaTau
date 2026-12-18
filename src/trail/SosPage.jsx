@@ -76,7 +76,7 @@ export default function SosPage() {
     [busy, wait] = useState(false),
     [status, mark] = useState('')
   const own = s.sos.find((x) => x.user_id === uid() && !x.cancelled_at)
-  const p = gps || s.gps
+  const p = gps || s.gps || (own?.lat != null ? { ...own, updated_at: own.created_at } : null)
   async function update() {
     const fix = await locate()
     record(fix)
@@ -149,21 +149,25 @@ export default function SosPage() {
           <p className="text-center">{t('hold')}</p>
         </>
       )}
-      {!s.demo && !remote() && <small>{t('localOnly')}</small>}
+      {!s.demo && (!remote() || !s.userId) && <small>{t('localOnly')}</small>}
       {status && <strong role="status">{t(status)}</strong>}
       {!s.demo && (
-        <div className="row">
+        <div className={s.contacts.length > 1 || p ? 'stack' : 'row'}>
           <a className="btn emergency grow" href="tel:112">
             <Phone />
             {t('call')}
           </a>
-          <a
-            className="btn grow"
-            href={sms(s.contacts[0]?.phone || '', body, /iPhone|iPad/.test(navigator.userAgent))}
-          >
-            <MessageSquare />
-            SMS
-          </a>
+          {(s.contacts.length ? s.contacts : [{ phone: '' }]).map((c) => (
+            <a
+              key={c.id || c.phone}
+              className="btn grow"
+              href={sms(c.phone, body, /iPhone|iPad/.test(navigator.userAgent))}
+            >
+              <MessageSquare />
+              {p ? t('smsCoords') : 'SMS'}
+              {c.name ? ' · ' + c.name : ''}
+            </a>
+          ))}
         </div>
       )}
       {own && (

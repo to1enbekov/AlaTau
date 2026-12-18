@@ -142,7 +142,7 @@ export const marketLabels = {
   Подтвердить: ['Растау', 'Confirm'],
   Отклонить: ['Қабылдамау', 'Decline'],
   'тг/': ['₸/', '₸/'],
-  'Авторизуйтесь через Telegram': ['Telegram арқылы кіріңіз', 'Sign in with Telegram'],
+  'Войдите по email в профиле': ['Профильде email арқылы кіріңіз', 'Sign in by email in your profile'],
   'Для доступа к кабинету продавца нужна авторизация': [
     'Сатушы кабинетіне кіру үшін тіркелгі қажет',
     'Sign in to access the seller dashboard',
@@ -166,7 +166,7 @@ export const marketLabels = {
   'Нет добавленных услуг': ['Қызмет қосылмады', 'No services yet'],
   Настройки: ['Баптаулар', 'Settings'],
   Авторизуйтесь: ['Кіріңіз', 'Sign in'],
-  'Откройте приложение через Telegram': ['Қолданбаны Telegram арқылы ашыңыз', 'Open the app in Telegram'],
+  'Войдите в профиль по email': ['Профильде email арқылы кіріңіз', 'Sign in to your profile by email'],
   'Username: только латиница, цифры и _': [
     'Пайдаланушы атына латын әріптерін, цифрларды және _ таңбасын енгізіңіз',
     'Use Latin letters, digits and _ in the username',
@@ -193,7 +193,7 @@ export const marketLabels = {
   опционально: ['міндетті емес', 'optional'],
   '/чел': ['/адам', '/person'],
   'Выберите дату похода': ['Жорық күнін таңдаңыз', 'Choose a hiking date'],
-  'Авторизация через Telegram': ['Telegram арқылы кіру', 'Sign in with Telegram'],
+  'Вход по email в профиле': ['Профильде email арқылы кіру', 'Sign in by email in your profile'],
   'Ошибка создания поездки': ['Сапарды құру мүмкін болмады', 'Could not create trip'],
   'Маршрут недоступен': ['Бағыт қолжетімсіз', 'Route unavailable'],
   'Собрать поездку': ['Сапарды жоспарлау', 'Plan a trip'],

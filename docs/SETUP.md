@@ -16,7 +16,7 @@ npm run e2e
 npm run preview -- --host 127.0.0.1 --port 4175
 ```
 
-Для разработки используйте npm run dev. Для автономного показа сначала откройте production-сборку онлайн, дождитесь завершения установки Service Worker, обновите страницу и проверьте запуск демо в авиарежиме. На Android в Chrome нажмите «Установить» или выберите установку в меню. На iOS откройте в Safari меню «Поделиться» → «На экран Домой». Встроенный браузер Telegram может потребовать перехода во внешний браузер. Встроенная схема с рельефом работает без интернета. Скачивание конкретного трека в «Маршрутах» добавляет локальный пакет с высотными тайлами, памятками и снимком отметок. Удаление находится там же.
+Для разработки используйте npm run dev. Для автономного показа сначала откройте production-сборку онлайн, дождитесь завершения установки Service Worker, обновите страницу и проверьте запуск демо в авиарежиме. На Android в Chrome нажмите «Установить» или выберите установку в меню. На iOS откройте в Safari меню «Поделиться» → «На экран Домой». Встроенная схема с рельефом работает без интернета. Скачивание конкретного трека в «Маршрутах» добавляет локальный пакет с высотными тайлами, памятками и снимком отметок. Удаление находится там же.
 
 ## 2. Отдельный проект Supabase
 
@@ -55,6 +55,8 @@ insert into public.moderators(user_id) values ('<UUID из раздела пол
 
 Строгий RLS применён к пользовательским данным. Не публикуйте схему trail_private через Data API. Для тестового экземпляра с пустой лентой выполните psql "$env:DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/safety.sql. Повторите для supabase/tests/board.sql, чтобы проверить доступ к заявкам, приём в группу и публикацию. Обе проверки создают синтетические записи и завершаются откатом. В локальной проверке использовался изолированный PostgreSQL с PostGIS и минимальными таблицами Storage. Этот тест не подтверждает работу реального почтового сервиса, Storage API, Realtime или доставки.
 
+В Auth задайте Site URL своего домена, разрешите /app/profile, /app/profile?** и /app/profile/native. Включите подтверждение по email. Для общедоступной регистрации нужен [собственный SMTP](https://supabase.com/docs/guides/auth/auth-smtp). Стандартная отправка ограничена участниками команды проекта. Для Android укажите SHA-256 сертификата подписи в public/.well-known/assetlinks.json. Открывайте письмо на телефоне, с которого начат вход. Сценарий проверки двух пользователей описан в [LIVE.md](LIVE.md).
+
 ## 3. Клиент и сервер
 
 В корне создайте игнорируемый .env.local. На клиент идут только две переменные. Скопируйте URL проекта и его публичный publishable или legacy anon key. Не используйте secret или service_role key.
@@ -69,7 +71,6 @@ VITE_SUPABASE_ANON_KEY=<публичный ключ>
 | Переменные | Назначение |
 |---|---|
 | APP_URL | https://alatau-diploma-nurdos.vercel.app без завершающего слеша |
-| TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET | Токен своего бота и отдельная случайная строка base64url |
 | CRON_SECRET | Другая длинная случайная строка для вызова notify |
 | VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT | Пара Web Push и действующий mailto адрес администратора |
 | LLM_BASE_URL, LLM_MODEL, LLM_API_KEY | Опциональный HTTPS-адрес совместимого API до /chat/completions, модель и ключ. Не включайте платный провайдер. Без этих переменных работают правила |
@@ -80,25 +81,17 @@ VITE_SUPABASE_ANON_KEY=<публичный ключ>
 npx --yes web-push generate-vapid-keys
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 npx --yes supabase@3.7.0 secrets set --remote=$ref --env-file .env.edge
-npx --yes supabase@3.7.0 functions deploy telegram-auth bot guide notify --remote=$ref --use-api
+npx --yes supabase@3.7.0 functions deploy guide notify --remote=$ref --use-api
 ```
 
-В supabase/config.toml проверка JWT на шлюзе выключена для этих функций. Внутри guide проверяется пользователь Auth, telegram-auth проверяет подпись Telegram и при связывании текущий аккаунт, bot и notify проверяют разные секреты. Не отключайте эти проверки.
+Функция guide проверяет пользователя через Auth. POST notify требует x-cron-secret. GET notify выдаёт только публичный ключ подписки.
 
 ## 4. Оповещения
 
 В Supabase Vault создайте секреты **alatau_notify_url** со значением https://<ref>.supabase.co/functions/v1/notify и **alatau_cron_secret** со значением CRON_SECRET. Выполните [schedule.sql](../supabase/schedule.sql) в SQL Editor. Он создаёт задачу alatau-safety-minute. Проверьте результат в cron.job_run_details и HTTP-статусы в net._http_response. Для остановки используйте select cron.unschedule('alatau-safety-minute'). Без задачи доставка и обслуживание сроков не работают.
 
 В профиле разрешите Web Push после установки PWA. На iOS нужна установленная на домашний экран PWA и iOS 16.4 или новее. Получатель приглашения в экстренные контакты должен войти, открыть одноразовую ссылку и подтвердить связь. Само сохранение телефона не отправляет SMS. Кнопка SMS открывает черновик в системном приложении. Получателя и отправку подтверждает пользователь.
-
-Для Telegram нужен владелец @aalatau_bot. В BotFather настройте домен alatau-diploma-nurdos.vercel.app, кнопку меню и URL Mini App https://alatau-diploma-nurdos.vercel.app/app. При смене бота обновите также имя в компонентах LandingPage и Account и в унаследованном интерфейсе. Проверьте, что бот не обслуживает другой действующий webhook. Следующая команда заменяет его и предназначена только для выделенного бота. Подставьте те же переменные в окружение локального терминала.
-
-```powershell
-$hook = @{ url = "https://$ref.supabase.co/functions/v1/bot"; secret_token = $env:TELEGRAM_WEBHOOK_SECRET; allowed_updates = @('message') }
-Invoke-RestMethod -Method Post -Uri ("https://api.telegram.org/bot" + $env:TELEGRAM_BOT_TOKEN + "/setWebhook") -ContentType 'application/json' -Body ($hook | ConvertTo-Json)
-```
-
-Получатель запускает /start в личном чате, связывает Telegram в профиле и включает соответствующий переключатель. Проверяйте на отдельных тестовых аккаунтах с согласованным учебным сценарием. Не звоните 112 для теста.
+В профиле включите уведомления отдельно на каждом устройстве. На iPhone для Web Push требуется установленная PWA и iOS 16.4+. Android показывает локальные уведомления при получении событий приложением и планирует напоминание на контрольное время. Если ОС остановила сеть или процесс, новые сигналы от группы могут не поступить. Время показа зависит от настроек энергосбережения. Проверяйте разрешение и реальную доставку заранее. Учебное демо не связывается с внешними получателями.
 
 ## 5. Публикация PWA
 
@@ -111,7 +104,7 @@ npx vercel env add VITE_SUPABASE_ANON_KEY production
 npx vercel deploy --prod --yes --scope to1enbekovs-projects
 ```
 
-При смене домена обновите APP_URL, redirect allowlist, адреса в index.html и src/trail/links.js, а также Telegram. Проверьте прямое открытие /app/group, /app/sos, /admin, manifest.webmanifest и sw.js. В новом браузере пройдите авторизацию, приглашение второго участника, остановку GPS и возврат. Выйдите из аккаунта перед передачей устройства.
+При смене домена обновите APP_URL, redirect allowlist, адреса в index.html и src/trail/links.js, AndroidManifest.xml и assetlinks.json. Проверьте прямое открытие /app/group, /app/sos, /admin, manifest.webmanifest и sw.js. В новом браузере пройдите авторизацию, приглашение второго участника, остановку GPS и возврат. Выйдите из аккаунта перед передачей устройства.
 
 ## 6. APK и подпись
 
@@ -124,7 +117,7 @@ Push-Location android
 try { .\gradlew.bat assembleDebug } finally { Pop-Location }
 ```
 
-APK появится в android/app/build/outputs/apk/debug/. В Actions на форке уже настроены секреты ANDROID_KEYSTORE_BASE64 (PKCS12, alias alatau) и ANDROID_STORE_PASSWORD. Ключ хранится отдельно от git. Не меняйте сертификат для обновления установленной версии. Храните защищённую резервную копию и проверьте возможность восстановления на другом устройстве. После подключения облака добавьте **Actions Variables** VITE_SUPABASE_URL и VITE_SUPABASE_ANON_KEY. Веб-деплой не обновит уже установленный APK.
+APK появится в android/app/build/outputs/apk/debug/. В Actions на форке уже настроены секреты ANDROID_KEYSTORE_BASE64 (PKCS12, alias alatau) и ANDROID_STORE_PASSWORD. Ключ хранится отдельно от git. Не меняйте сертификат для обновления установленной версии. Храните защищённую резервную копию и проверьте возможность восстановления на другом устройстве. В настройках репозитория добавьте **Actions Secrets** VITE_SUPABASE_URL и VITE_SUPABASE_ANON_KEY. Веб-деплой не обновит уже установленный APK.
 
 После зелёного CI поставьте новый уникальный тег vX.Y.Z на протестированный main и отправьте тег в origin. Workflow Android создаёт GitHub Release с подписанным AlaTau.apk и SHA256SUMS.txt. Сверьте Get-FileHash .\AlaTau.apk -Algorithm SHA256 с опубликованным файлом. Проверка подписи выполняется в CI через apksigner. Испытания на реальном телефоне, включая энергосбережение, фоновые разрешения и обработчики tel и sms, остаются обязательными.
 

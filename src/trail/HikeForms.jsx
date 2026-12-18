@@ -207,9 +207,6 @@ export function HikeSheet({ g, mode, close }) {
       ) : s.invite ? (
         <>
           <QRCodeSVG className="self-center" size={210} marginSize={3} value={url} />
-          <a className="btn" href={'https://t.me/share/url?url=' + encodeURIComponent(url)}>
-            Telegram
-          </a>
         </>
       ) : (
         <p>{t('localInvite')}</p>

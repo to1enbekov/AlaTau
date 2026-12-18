@@ -40,3 +40,29 @@ export async function nativeAlert(body) {
   if ((await LocalNotifications.checkPermissions()).display === 'granted')
     await LocalNotifications.schedule({ notifications: [{ id: 11201, title: 'AlaTau', body }] })
 }
+
+let pending = Promise.resolve()
+export function deadlines(groups) {
+  if (!native) return
+  // Serialise cancellations and replacements when Realtime sends several events together.
+  pending = pending
+    .catch(() => {})
+    .then(async () => {
+      const { LocalNotifications: local } = await import('@capacitor/local-notifications')
+      const { notifications } = await local.getPending()
+      const old = notifications.filter((n) => n.extra?.kind === 'return').map(({ id }) => ({ id }))
+      if (old.length) await local.cancel({ notifications: old })
+      if ((await local.checkPermissions()).display !== 'granted') return
+      const upcoming = groups
+        .filter((g) => !g.returned_at && Date.parse(g.deadline) > Date.now())
+        .map((g, i) => ({
+          id: 21000 + i,
+          title: 'AlaTau · ' + i18n.t('returnTime'),
+          body: g.title + ' · ' + i18n.t('returnReminder'),
+          schedule: { at: new Date(g.deadline), allowWhileIdle: true },
+          extra: { kind: 'return' },
+        }))
+      if (upcoming.length) await local.schedule({ notifications: upcoming })
+    })
+  return pending
+}

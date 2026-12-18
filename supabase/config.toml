@@ -11,11 +11,7 @@ enable_anonymous_sign_ins = false
 enabled = true
 enable_confirmations = true
 
-[functions.telegram-auth]
-verify_jwt = false
 [functions.notify]
-verify_jwt = false
-[functions.bot]
 verify_jwt = false
 [functions.guide]
 verify_jwt = false

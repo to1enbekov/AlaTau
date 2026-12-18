@@ -1,4 +1,15 @@
 export const phrases = {
+  smsCoords: ['SMS с координатами', 'Координаттары бар SMS', 'SMS with coordinates'],
+
+  returnReminder: [
+    'Подтвердите возвращение группы или уточните время.',
+    'Топтың оралғанын растаңыз немесе уақытын жаңартыңыз.',
+    'Confirm the group’s return or update the time.',
+  ],
+
+  localEnabled: ['Уведомления разрешены', 'Хабарламаларға рұқсат берілді', 'Notifications allowed'],
+  disablePush: ['Отключить Web Push', 'Web Push өшіру', 'Disable Web Push'],
+
   authRetry: [
     'Откройте ссылку в приложении на том же телефоне или запросите новую.',
     'Сілтемені сол телефондағы қолданбада ашыңыз немесе жаңасын сұраңыз.',
@@ -119,9 +130,9 @@ export const phrases = {
     'Do I need to install anything?',
   ],
   faqA1: [
-    'Откройте сайт в браузере или Telegram. Для быстрого доступа добавьте PWA на экран «Домой» или скачайте APK для Android.',
-    'Сайтты браузерде немесе Telegram арқылы ашыңыз. Жылдам ашу үшін PWA-ны басты экранға қосыңыз немесе Android үшін APK жүктеңіз.',
-    'Use a browser or Telegram. You can also add the PWA to your home screen or download the Android APK.',
+    'Откройте сайт в браузере. Для быстрого доступа добавьте PWA на экран «Домой» или скачайте APK для Android.',
+    'Сайтты браузерде ашыңыз. Жылдам ашу үшін PWA-ны басты экранға қосыңыз немесе Android үшін APK жүктеңіз.',
+    'Use a browser. You can also add the PWA to your home screen or download the Android APK.',
   ],
   faqQ2: ['Что доступно без интернета?', 'Интернетсіз не жұмыс істейді?', 'What works offline?'],
   faqA2: [
@@ -136,9 +147,9 @@ export const phrases = {
     'No. Call 112 yourself in an emergency. Demo alerts are simulated. As a guest you can send coordinates by SMS.',
   ],
   withoutInstall: [
-    'Работает без установки · Браузер и Telegram',
-    'Орнатусыз жұмыс істейді · Браузер және Telegram',
-    'No installation needed · Browser and Telegram',
+    'Работает без установки · Браузер',
+    'Орнатусыз жұмыс істейді · Браузер',
+    'No installation needed · Browser',
   ],
   simulate: ['Поход за минуту', 'Бір минуттық жорық', 'A hike in one minute'],
 
@@ -378,7 +389,6 @@ export const phrases = {
   ],
   apk: ['Скачать APK для Android', 'Android үшін APK жүктеу', 'Download Android APK'],
   rotate: ['Повернуть рельеф', 'Бедерді бұру', 'Rotate terrain'],
-  openBot: ['Открыть бота', 'Ботты ашу', 'Open bot'],
 
   ask: ['Задайте вопрос', 'Сұрақ қойыңыз', 'Ask a question'],
   rules: ['Локальные правила', 'Жергілікті ережелер', 'Local rules'],
@@ -471,7 +481,6 @@ export const phrases = {
   push: ['Включить уведомления', 'Хабарламаларды қосу', 'Enable push'],
   experience: ['Опыт', 'Тәжірибе', 'Experience'],
   logout: ['Выйти', 'Шығу', 'Sign out'],
-  link: ['Связать Telegram', 'Telegram қосу', 'Link Telegram'],
   privacy: [
     'Медкарта доступна вашей активной группе только во время SOS.',
     'Медицина картасы белсенді топқа тек SOS кезінде ашылады.',

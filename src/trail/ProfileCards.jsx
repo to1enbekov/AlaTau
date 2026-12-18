@@ -156,7 +156,7 @@ export function GuestDetails() {
       </details>
       {!s.demo && (
         <details>
-          <summary>{t('login')} · Telegram</summary>
+          <summary>{t('login')} · Email</summary>
           <small>{t('guestAuth')}</small>
         </details>
       )}

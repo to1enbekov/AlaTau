@@ -1,13 +1,13 @@
 # Архитектура AlaTau
 
-Один клиент React собирается в PWA и локальные ресурсы Capacitor. Telegram передаёт подписанные initData. На корневом адресе браузер показывает лендинг. Telegram и Android начинают с карты. React Router открывает глубокие ссылки, Vercel возвращает index.html, Service Worker делает то же без сети. Карта и модель высот загружаются отдельными модулями.
+Один клиент React собирается в PWA и локальные ресурсы Capacitor. Вход по email использует Supabase Auth, на Android код защищён PKCE. На корневом адресе браузер показывает лендинг. Android начинает с карты. React Router открывает глубокие ссылки, Vercel возвращает index.html, Service Worker делает то же без сети. Карта и модель высот загружаются отдельными модулями.
 
 ## Компоненты
 
 ```mermaid
 flowchart TB
   Browser[PWA] --> Client[React и React Router]
-  Telegram[Telegram Mini App] --> Client
+  Client --> Local[Локальные уведомления Android]
   APK[Capacitor Android] --> Client
   Client --> Landing[Лендинг и Three.js]
   Client --> Shell[Карта, группа, SOS, маршруты, профиль]
@@ -30,7 +30,7 @@ flowchart TB
   Realtime --> Store
   Store --> Edge[Edge Functions]
   Edge --> DB
-  Edge --> Channels[Web Push, Telegram, опциональная LLM]
+  Edge --> Channels[Web Push, опциональная LLM]
 ```
 
 Ключевые модули в src/trail. state.js хранит текущее состояние, Sync.jsx восстанавливает снимок, меняет подписки и запускает повторы, refresh.js загружает разрешённые RLS записи. Context авторизации отделён от профиля похода. Старые пути маркетплейса загружаются лениво в отдельном контейнере. В демо remote() не выдаёт клиент БД, события изменяют только состояние симуляции.
@@ -86,7 +86,6 @@ erDiagram
   USERS ||--o{ EMERGENCY_CONTACTS : designates
   EMERGENCY_CONTACTS ||--o| CONTACT_INVITES : consent
   USERS ||--o{ PUSH_SUBSCRIPTIONS : authorizes
-  USERS ||--o| TELEGRAM_LINKS : binds
   USERS ||--o{ DELIVERIES : receives
   USERS ||--o{ AI_REQUESTS : requests
   USERS ||--o| HIKING_PREFERENCES : chooses
@@ -121,7 +120,7 @@ sequenceDiagram
     D-->>A: Запись принята
     D-->>R: Realtime с ограничениями доступа
     N->>D: Получить задания по таймеру
-    N-->>R: Попытки Web Push и Telegram
+    N-->>R: Попытки Web Push
     N->>D: Результат каждого канала
     opt Ложная тревога
       H->>A: Отмена
