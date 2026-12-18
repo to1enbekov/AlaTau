@@ -62,6 +62,9 @@ export default function Sync() {
     if (db) {
       channel = db.channel('safety')
       for (const table of [
+        'hike_listings',
+        'hike_returns',
+        'hike_requests',
         'hazard_reports',
         'official_alerts',
         'groups',

@@ -1,3 +1,4 @@
+import { marketText, priceLocale } from '../../marketText'
 import { useFavorites } from '../../context/FavoritesContext'
 
 export default function HousingCard({ housing, onClick }) {
@@ -67,13 +68,13 @@ export default function HousingCard({ housing, onClick }) {
         <div className="flex items-center justify-between mt-3">
           <div>
             <span className="text-lg font-bold" style={{ color: 'var(--color-text)' }}>
-              {housing.price.toLocaleString()} тг
+              {housing.price.toLocaleString(priceLocale())} {marketText('тг')}
             </span>
             <span className="text-xs" style={{ color: 'var(--color-text-secondary)' }}> /{housing.priceUnit}</span>
           </div>
           <button className="text-[13px] font-semibold px-5 py-2 rounded-full border-none cursor-pointer active:scale-[0.97] transition-transform text-white"
             style={{ background: 'var(--color-primary)' }}>
-            Забронировать
+            {marketText('Забронировать')}
           </button>
         </div>
       </div>

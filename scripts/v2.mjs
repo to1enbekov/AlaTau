@@ -29,7 +29,7 @@ try {
       await p.evaluate((v) => sessionStorage.setItem('demo', v ? '1' : '0'), demo)
       await p.goto(path, { waitUntil: 'domcontentloaded' })
       await p.locator('main,.legacy').first().waitFor()
-      if (demo) await btn('Пауза').click()
+      if (demo) await p.locator('.demoControls button').first().click()
     }
     async function shot(id, selector) {
       if (selector)
@@ -137,6 +137,31 @@ try {
       await p.locator('.explore').waitFor()
       await p.locator('#faq summary').first().click()
       await shot('faq', '#faq')
+    }
+    if (phase === 'P4') {
+      await open('/trips')
+      await shot('people')
+      const first = p.locator('article').first()
+      await first.locator('input').fill('Асем')
+      await first.getByRole('button', { name: 'Подать заявку' }).click()
+      await shot('application')
+      await shot('feed', '#feed')
+      await open('/app/group', true)
+      await btn('Открыть набор').click()
+      await shot('leader', '.panel:has(button:text-is("Принять"))')
+      await open('/app/routes', true)
+      await shot('week', '.week')
+      await p.evaluate(() => localStorage.setItem('lang', 'kk'))
+      await p.reload()
+      await p.locator('.week').waitFor()
+      await shot('kazakh', '.week')
+      await open('/marketplace')
+      await p.getByRole('heading', { name: 'Қызметтер' }).waitFor()
+      await shot('services-kk')
+      await open('/app/profile', true)
+      await shot('profile-kk')
+      await open('/app/group', true)
+      await shot('group-kk', '.member:nth-child(4)')
     }
     // scenes
     await p.close()

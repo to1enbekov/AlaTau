@@ -1,3 +1,4 @@
+import { marketText } from '../marketText'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -14,10 +15,10 @@ const TYPE_CONFIG = {
 const DEFAULT_CONFIG = { color: 'var(--color-text-secondary)', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" strokeWidth="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg> }
 
 const DEMO_NOTIFICATIONS = [
-  { id: 'd1', type: 'booking_confirmed', title: 'Бронь подтверждена', message: 'Гид Айгерим подтвердила вашу бронь на Кок-Жайлау', isRead: false, timeAgo: '2 ч назад' },
-  { id: 'd2', type: 'payment_received', title: 'Оплата получена', message: 'Оплата 15 000 тг за поездку на Бутаковский водопад', isRead: false, timeAgo: '5 ч назад' },
-  { id: 'd3', type: 'challenge_completed', title: 'Челлендж выполнен!', message: 'Вы выполнили «Первое восхождение» и получили 15 эко-баллов', isRead: true, timeAgo: '1 дн назад' },
-  { id: 'd4', type: 'new_achievement', title: 'Новое достижение', message: 'Разблокировано достижение «Первое восхождение!»', isRead: true, timeAgo: '1 дн назад' },
+  { id: 'd1', type: 'booking_confirmed', get title() { return marketText('Бронь подтверждена') }, get message() { return marketText('Гид Айгерим подтвердила вашу бронь на Кок-Жайлау') }, isRead: false, get timeAgo() { return marketText('2 ч назад') } },
+  { id: 'd2', type: 'payment_received', get title() { return marketText('Оплата получена') }, get message() { return marketText('Оплата 15 000 тг за поездку на Бутаковский водопад') }, isRead: false, get timeAgo() { return marketText('5 ч назад') } },
+  { id: 'd3', type: 'challenge_completed', get title() { return marketText('Челлендж выполнен!') }, get message() { return marketText('Вы выполнили «Первое восхождение» и получили 15 эко-баллов') }, isRead: true, get timeAgo() { return marketText('1 дн назад') } },
+  { id: 'd4', type: 'new_achievement', get title() { return marketText('Новое достижение') }, get message() { return marketText('Разблокировано достижение «Первое восхождение!»') }, isRead: true, get timeAgo() { return marketText('1 дн назад') } },
 ]
 
 function NotificationItem({ notification, onRead }) {
@@ -97,16 +98,16 @@ export default function NotificationsPage() {
           </svg>
         </button>
         <div className="flex-1 min-w-0">
-          <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>Уведомления</h1>
+          <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>{marketText('Уведомления')}</h1>
           <p className="text-xs truncate" style={{ color: 'var(--color-text-secondary)' }}>
-            {unreadCount > 0 ? `${unreadCount} непрочитанных` : 'Всё прочитано'}
+            {unreadCount > 0 ? `${unreadCount} ${marketText('непрочитанных')}` : marketText('Всё прочитано')}
           </p>
         </div>
         {unreadCount > 0 && (
           <button onClick={handleReadAll}
             className="text-xs font-medium border-none bg-transparent cursor-pointer px-3 py-1.5 rounded-full"
             style={{ color: 'var(--color-info)', background: 'var(--color-legacy-007aff15)' }}>
-            Прочитать все
+            {marketText('Прочитать все')}
           </button>
         )}
       </div>
@@ -119,9 +120,9 @@ export default function NotificationsPage() {
               <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
               <path d="M13.73 21a2 2 0 01-3.46 0"/>
             </svg>
-            <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>Нет уведомлений</p>
+            <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>{marketText('Нет уведомлений')}</p>
             <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
-              Здесь появятся уведомления о бронированиях и достижениях
+              {marketText('Здесь появятся уведомления о бронированиях и достижениях')}
             </p>
           </div>
         ) : (

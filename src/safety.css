@@ -737,3 +737,35 @@ small,
 .preferences details:nth-of-type(2) svg {
   background: var(--trail-line);
 }
+
+.weekGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+  gap: 7px;
+}
+.weekGrid > div {
+  display: grid;
+  gap: 8px;
+  background: var(--color-bg-secondary);
+  border-radius: 14px;
+  padding: 9px 5px;
+  text-align: center;
+  border-bottom: 4px solid var(--signal);
+  font-size: 14px;
+}
+.weekGrid .recommended {
+  outline: 2px solid var(--forest);
+}
+
+.flyCanvas {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.storyImage {
+  width: min(100%, 300px);
+  align-self: center;
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+}

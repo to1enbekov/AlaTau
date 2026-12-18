@@ -1,3 +1,4 @@
+import { marketText, priceLocale } from '../marketText'
 import { locale, zone } from '../trail/format'
 import { useNavigate } from 'react-router-dom'
 
@@ -5,8 +6,8 @@ const DEMO_BOOKINGS = [
   {
     id: 1,
     type: 'guide',
-    title: 'Айгерим Турсын',
-    subtitle: 'Горный туризм',
+    get title() { return marketText('Айгерим Турсын') },
+    get subtitle() { return marketText('Горный туризм') },
     date: '2026-02-20',
     price: 15000,
     status: 'paid',
@@ -14,8 +15,8 @@ const DEMO_BOOKINGS = [
   {
     id: 2,
     type: 'equipment',
-    title: 'Треккинговые палки Black Diamond',
-    subtitle: 'Снаряжение',
+    get title() { return marketText('Треккинговые палки Black Diamond') },
+    get subtitle() { return marketText('Снаряжение') },
     date: '2026-02-18',
     price: 3500,
     status: 'paid',
@@ -23,8 +24,8 @@ const DEMO_BOOKINGS = [
   {
     id: 3,
     type: 'transfer',
-    title: 'Алматы → Большое Алматинское озеро',
-    subtitle: 'Трансфер',
+    get title() { return marketText('Алматы → Большое Алматинское озеро') },
+    get subtitle() { return marketText('Трансфер') },
     date: '2026-02-25',
     price: 8000,
     status: 'pending',
@@ -32,8 +33,8 @@ const DEMO_BOOKINGS = [
   {
     id: 4,
     type: 'housing',
-    title: 'Горный приют «Эдельвейс»',
-    subtitle: 'Жильё',
+    get title() { return marketText('Горный приют «Эдельвейс»') },
+    get subtitle() { return marketText('Жильё') },
     date: '2026-01-10',
     price: 12000,
     status: 'cancelled',
@@ -70,9 +71,9 @@ const TYPE_ICONS = {
 }
 
 const STATUS_CONFIG = {
-  paid: { label: 'Оплачено', bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
-  pending: { label: 'Ожидает', bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
-  cancelled: { label: 'Отменено', bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-999)' },
+  paid: { get label() { return marketText('Оплачено') }, bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
+  pending: { get label() { return marketText('Ожидает') }, bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
+  cancelled: { get label() { return marketText('Отменено') }, bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-999)' },
 }
 
 function BookingCard({ booking, onClick }) {
@@ -135,7 +136,7 @@ function BookingCard({ booking, onClick }) {
           </span>
         </div>
         <span className="text-sm font-bold" style={{ color: 'var(--color-text)' }}>
-          {booking.price.toLocaleString()} тг
+          {booking.price.toLocaleString(priceLocale())} {marketText('тг')}
         </span>
       </div>
     </div>
@@ -173,10 +174,10 @@ export default function BookingHistoryPage() {
         </button>
         <div className="min-w-0">
           <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>
-            История бронирований
+            {marketText('История бронирований')}
           </h1>
           <p className="text-xs truncate" style={{ color: 'var(--color-text-secondary)' }}>
-            {bookings.length > 0 ? `${bookings.length} записей` : 'Пока пусто'}
+            {bookings.length > 0 ? `${bookings.length} ${marketText('записей')}` : marketText('Пока пусто')}
           </p>
         </div>
       </div>
@@ -193,10 +194,10 @@ export default function BookingHistoryPage() {
               className="absolute top-0 right-0 w-24 h-24 rounded-full opacity-20"
               style={{ background: 'var(--color-white)', transform: 'translate(30%, -30%)' }}
             />
-            <p className="text-sm font-medium text-white/80">Потрачено всего</p>
-            <p className="text-2xl font-bold text-white mt-1">{totalPaid.toLocaleString()} тг</p>
+            <p className="text-sm font-medium text-white/80">{marketText('Потрачено всего')}</p>
+            <p className="text-2xl font-bold text-white mt-1">{totalPaid.toLocaleString(priceLocale())} {marketText('тг')}</p>
             <p className="text-xs text-white/60 mt-1">
-              {bookings.filter((b) => b.status === 'paid').length} оплаченных бронирований
+              {bookings.filter((b) => b.status === 'paid').length} {marketText('оплаченных бронирований')}
             </p>
           </div>
         )}
@@ -218,10 +219,10 @@ export default function BookingHistoryPage() {
               <polyline points="12 6 12 12 16 14" />
             </svg>
             <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>
-              Нет бронирований
+              {marketText('Нет бронирований')}
             </p>
             <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
-              Здесь появится история ваших аренд и покупок
+              {marketText('Здесь появится история ваших аренд и покупок')}
             </p>
           </div>
         ) : (

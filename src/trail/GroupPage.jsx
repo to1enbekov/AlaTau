@@ -1,3 +1,4 @@
+import { LeaderBoard } from './Community'
 import { Picker, Stepper } from './Widgets'
 import { people } from './pins'
 import { Avatar } from './Markers'
@@ -45,6 +46,9 @@ export default function GroupPage() {
     return (
       <main className="page stack">
         <h1>{t('group')}</h1>
+        <Link to="/trips" className="btn primary">
+          {t('findPeople')}
+        </Link>
         {!remote() && !token && (
           <button className="btn tint" onClick={() => demoMode(true, '/app/group')}>
             <UsersRound />
@@ -241,6 +245,7 @@ export default function GroupPage() {
         ))}
       </section>
       <Chat g={g} leader={leader} />
+      {leader && <LeaderBoard g={g} />}
       {leader && (
         <button
           className="btn primary"

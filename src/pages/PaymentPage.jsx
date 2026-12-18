@@ -1,10 +1,11 @@
+import { marketText, priceLocale } from '../marketText'
 import { locale, zone } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { getTripForPayment, payTrip } from '../services/tripBuilder'
 
-const SERVICE_LABELS = { guide: 'Гид', equipment: 'Снаряжение', transfer: 'Трансфер', housing: 'Жильё' }
+const SERVICE_LABELS = { get guide() { return marketText('Гид') }, get equipment() { return marketText('Снаряжение') }, get transfer() { return marketText('Трансфер') }, get housing() { return marketText('Жильё') } }
 
 const DEMO_TRIPS = {
   'demo-2': {
@@ -14,7 +15,7 @@ const DEMO_TRIPS = {
     persons_count: 1,
     total_price: 20000,
     routes: {
-      title: 'Пик Фурманова',
+      get title() { return marketText('Пик Фурманова') },
       images_json: ['https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80'],
     },
     trip_items: [{ service_type: 'guide', unit_price: 20000, quantity: 1, total_price: 20000 }],
@@ -102,15 +103,15 @@ export default function PaymentPage() {
           </svg>
         </div>
         <h1 className="text-2xl font-bold mb-2" style={{ color: 'var(--color-text)' }}>
-          Тестовая оплата завершена
+          {marketText('Тестовая оплата завершена')}
         </h1>
         <p className="text-sm mb-1" style={{ color: 'var(--color-text-secondary)' }}>
-          {isMarketplace ? 'Услуга успешно забронирована' : 'Поездка добавлена в «Мои поездки»'}
+          {isMarketplace ? marketText('Услуга успешно забронирована') : marketText('Поездка добавлена в «Мои поездки»')}
         </p>
         <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
           {isMarketplace
-            ? 'Продавец получит уведомление и подтвердит бронь'
-            : 'Продавцы получат уведомление и подтвердят бронь'}
+            ? marketText('Продавец получит уведомление и подтвердит бронь')
+            : marketText('Продавцы получат уведомление и подтвердят бронь')}
         </p>
         <div className="mt-6 flex items-center gap-2">
           <div
@@ -118,7 +119,7 @@ export default function PaymentPage() {
             style={{ background: 'var(--color-primary)' }}
           />
           <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-            {isMarketplace ? 'Переходим в маркетплейс...' : 'Переходим к поездкам...'}
+            {isMarketplace ? marketText('Переходим в маркетплейс...') : marketText('Переходим к поездкам...')}
           </span>
         </div>
       </div>
@@ -153,7 +154,7 @@ export default function PaymentPage() {
           </svg>
         </button>
         <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>
-          Оплата
+          {marketText('Оплата')}
         </h1>
       </div>
 
@@ -175,14 +176,14 @@ export default function PaymentPage() {
                         year: 'numeric',
                       })
                     : ''}
-                  {trip?.persons_count > 1 ? ` · ${trip.persons_count} чел.` : ''}
+                  {trip?.persons_count > 1 ? ` · ${trip.persons_count} ${marketText('чел.')}` : ''}
                 </p>
               </div>
             </div>
           )}
           <div className="p-4" style={{ background: 'var(--color-card)' }}>
             <p className="text-sm font-semibold mb-3" style={{ color: 'var(--color-text)' }}>
-              Состав поездки
+              {marketText('Состав поездки')}
             </p>
             <div className="space-y-2">
               {items.map((item, i) => (
@@ -192,7 +193,7 @@ export default function PaymentPage() {
                     {item.quantity > 1 ? ` × ${item.quantity}` : ''}
                   </span>
                   <span className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>
-                    {(item.total_price || item.unit_price * item.quantity).toLocaleString()} тг
+                    {(item.total_price || item.unit_price * item.quantity).toLocaleString(priceLocale())} {marketText('тг')}
                   </span>
                 </div>
               ))}
@@ -200,10 +201,10 @@ export default function PaymentPage() {
             <div className="mt-3 pt-3" style={{ borderTop: '1px solid var(--color-bg-secondary)' }}>
               <div className="flex items-center justify-between">
                 <span className="text-base font-bold" style={{ color: 'var(--color-text)' }}>
-                  Итого
+                  {marketText('Итого')}
                 </span>
                 <span className="text-xl font-bold" style={{ color: 'var(--color-text)' }}>
-                  {(trip?.total_price || 0).toLocaleString()} тг
+                  {(trip?.total_price || 0).toLocaleString(priceLocale())} {marketText('тг')}
                 </span>
               </div>
             </div>
@@ -216,7 +217,7 @@ export default function PaymentPage() {
           style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}
         >
           <p className="text-sm font-semibold mb-3" style={{ color: 'var(--color-text)' }}>
-            Способ оплаты
+            {marketText('Способ оплаты')}
           </p>
           <div
             className="flex items-center gap-3 p-3 rounded-xl"
@@ -236,7 +237,7 @@ export default function PaymentPage() {
                 Kaspi Pay
               </p>
               <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-                Демонстрация · без списания денег
+                {marketText('Демонстрация · без списания денег')}
               </p>
             </div>
             <div
@@ -266,7 +267,7 @@ export default function PaymentPage() {
             <line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
           <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-            Учебный сценарий. Подтверждение брони и оплата у поставщика выполняются отдельно.
+            {marketText('Учебный сценарий. Подтверждение брони и оплата у поставщика выполняются отдельно.')}
           </p>
         </div>
       </div>
@@ -289,10 +290,10 @@ export default function PaymentPage() {
           {paying ? (
             <span className="flex items-center justify-center gap-2">
               <span className="w-5 h-5 rounded-full border-2 border-white border-t-transparent animate-spin inline-block" />
-              Обрабатываем...
+              {marketText('Обрабатываем...')}
             </span>
           ) : (
-            `Оплатить ${(trip?.total_price || 0).toLocaleString()} тг`
+            `${marketText('Оплатить')} ${(trip?.total_price || 0).toLocaleString(priceLocale())} ${marketText('тг')}`
           )}
         </button>
       </div>

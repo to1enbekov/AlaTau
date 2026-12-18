@@ -1,3 +1,4 @@
+import { thumbnail } from './photos'
 import { updateLocal } from './local'
 import { drain, enqueue, pending, remove } from './outbox'
 import { get, set, remote, uid, unwrap, now } from './state'
@@ -15,7 +16,7 @@ function localChange(s, type, data, photo) {
     const report = {
       ...row,
       status,
-      photo: photo ? URL.createObjectURL(photo) : null,
+      photo: typeof photo === 'string' ? photo : photo ? URL.createObjectURL(photo) : null,
       trust: 50,
       expires_at: new Date(Date.parse(row.created_at) + ttl[row.kind] * 3600000).toISOString(),
     }
@@ -23,7 +24,7 @@ function localChange(s, type, data, photo) {
   }
   if (type === 'vote') {
     const r = s.reports.find((r) => r.id === data.rid)
-    if (r.user_id === uid() || r.voted) throw Error('Голос уже учтён')
+    if (r.user_id === uid() || r.voted) throw Error(i18n.t('alreadyVoted'))
     const votes = [...(r.votes || []), { present: data.yes, trust: 50 }]
     const status = assessment(votes, r.status)
     return {
@@ -97,7 +98,8 @@ export async function retry() {
 }
 export async function submit(type, data, photo) {
   if (!remote()) {
-    await updateLocal((s) => localChange(s, type, data, photo))
+    const image = photo ? await thumbnail(photo) : null
+    await updateLocal((s) => localChange(s, type, data, image))
     return get().demo ? 'demoOnly' : 'local'
   }
   if (!get().userId) throw Error(i18n.t('authRequired'))
@@ -111,8 +113,10 @@ export async function submit(type, data, photo) {
     }
   }
   const record = await enqueue(owner, type, data, photo)
-  if (!navigator.onLine || type === 'sos_events' || type === 'cancel')
-    await updateLocal((s) => localChange(s, type, data, photo))
+  if (!navigator.onLine || type === 'sos_events' || type === 'cancel') {
+    const image = photo ? await thumbnail(photo) : null
+    await updateLocal((s) => localChange(s, type, data, image))
+  }
   set({ queue: await pending(owner) })
   if (navigator.onLine) await retry()
   const left = (await pending(owner)).find((x) => x.key === record.key)

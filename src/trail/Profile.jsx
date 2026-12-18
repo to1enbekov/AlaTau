@@ -1,3 +1,4 @@
+import { Publish } from './Community'
 import { ProfileCards, GuestDetails, Preferences } from './ProfileCards'
 import { dateTime } from '../trail/format'
 import { appOrigin } from './links'
@@ -37,6 +38,11 @@ export default function Profile() {
         <Controls />
       </div>
       <ProfileCards user={user} />
+      {s.groups
+        .filter((g) => g.returned_at)
+        .map((g) => (
+          <Publish key={g.id} hike={g} />
+        ))}
       <button className="btn primary" onClick={() => demoMode(!s.demo)}>
         {t(s.demo ? 'exitDemo' : 'demo')}
       </button>

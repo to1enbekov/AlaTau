@@ -1,42 +1,43 @@
+import { marketText } from '../marketText'
 export const challenges = [
   {
     id: 1,
-    title: "Собери мусор на маршруте",
-    description: "Возьми с собой мешок и собери 1 кг мусора во время похода",
+    get title() { return marketText('Собери мусор на маршруте') },
+    get description() { return marketText('Возьми с собой мешок и собери 1 кг мусора во время похода') },
     points: 10,
-    category: "Экология",
+    get category() { return marketText('Экология') },
     completed: false
   },
   {
     id: 2,
-    title: "Первое восхождение",
-    description: "Заверши свой первый маршрут с гидом через приложение",
+    get title() { return marketText('Первое восхождение') },
+    get description() { return marketText('Заверши свой первый маршрут с гидом через приложение') },
     points: 15,
-    category: "Достижение",
+    get category() { return marketText('Достижение') },
     completed: true
   },
   {
     id: 3,
-    title: "Фотограф природы",
-    description: "Поделись 5 фотографиями с маршрута в нашем сообществе",
+    get title() { return marketText('Фотограф природы') },
+    get description() { return marketText('Поделись 5 фотографиями с маршрута в нашем сообществе') },
     points: 5,
-    category: "Сообщество",
+    get category() { return marketText('Сообщество') },
     completed: false
   },
   {
     id: 4,
-    title: "Эко-транспорт",
-    description: "Используй общий трансфер вместо личного автомобиля",
+    get title() { return marketText('Эко-транспорт') },
+    get description() { return marketText('Используй общий трансфер вместо личного автомобиля') },
     points: 8,
-    category: "Экология",
+    get category() { return marketText('Экология') },
     completed: true
   },
   {
     id: 5,
-    title: "Мастер походов",
-    description: "Заверши 5 разных маршрутов через приложение",
+    get title() { return marketText('Мастер походов') },
+    get description() { return marketText('Заверши 5 разных маршрутов через приложение') },
     points: 25,
-    category: "Достижение",
+    get category() { return marketText('Достижение') },
     completed: false
   }
 ]

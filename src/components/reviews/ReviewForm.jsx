@@ -1,3 +1,4 @@
+import { marketText } from '../../marketText'
 import { useState } from 'react'
 import { submitReview } from '../../services/reviews'
 
@@ -27,7 +28,7 @@ export default function ReviewForm({ userId, tripId, reviewableType, reviewableI
   const [done,    setDone]    = useState(false)
 
   async function handleSubmit() {
-    if (rating === 0) { setError('Выберите оценку'); return }
+    if (rating === 0) { setError(marketText('Выберите оценку')); return }
     setError('')
     setSaving(true)
     try {
@@ -35,7 +36,7 @@ export default function ReviewForm({ userId, tripId, reviewableType, reviewableI
       setDone(true)
       onSubmitted?.()
     } catch (err) {
-      setError(err.message || 'Ошибка отправки')
+      setError(err.message || marketText('Ошибка отправки'))
     } finally {
       setSaving(false)
     }
@@ -47,27 +48,27 @@ export default function ReviewForm({ userId, tripId, reviewableType, reviewableI
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" className="mx-auto mb-2">
           <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
         </svg>
-        <p className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>Спасибо за отзыв!</p>
-        <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>Ваша оценка учтена</p>
+        <p className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>{marketText('Спасибо за отзыв!')}</p>
+        <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>{marketText('Ваша оценка учтена')}</p>
       </div>
     )
   }
 
   return (
     <div className="rounded-2xl p-4 space-y-4" style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}>
-      <p className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>Оставить отзыв</p>
+      <p className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>{marketText('Оставить отзыв')}</p>
 
       <div className="flex flex-col items-center gap-1">
         <StarPicker value={rating} onChange={setRating} />
         <span className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-          {rating === 0 ? 'Нажмите на звезду' : `${rating} из 5`}
+          {rating === 0 ? marketText('Нажмите на звезду') : `${rating} ${marketText('из 5')}`}
         </span>
       </div>
 
       <textarea
         value={comment}
         onChange={e => setComment(e.target.value)}
-        placeholder="Расскажите о вашем опыте (необязательно)"
+        placeholder={marketText('Расскажите о вашем опыте (необязательно)')}
         rows={3}
         className="w-full px-4 py-3 rounded-xl text-sm border-none outline-none resize-none"
         style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text)' }}
@@ -82,13 +83,13 @@ export default function ReviewForm({ userId, tripId, reviewableType, reviewableI
           <button onClick={onCancel}
             className="flex-1 py-3 rounded-xl text-sm font-semibold border-none cursor-pointer"
             style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text-secondary)' }}>
-            Отмена
+            {marketText('Отмена')}
           </button>
         )}
         <button onClick={handleSubmit} disabled={saving}
           className="flex-1 py-3 rounded-xl text-sm font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
           style={{ background: saving ? 'var(--color-bg-secondary)' : 'var(--color-primary)', color: saving ? 'var(--color-text-secondary)' : 'var(--color-white)' }}>
-          {saving ? 'Отправка...' : 'Отправить'}
+          {saving ? marketText('Отправка...') : marketText('Отправить')}
         </button>
       </div>
     </div>

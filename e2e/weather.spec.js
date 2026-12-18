@@ -5,7 +5,7 @@ test('weather works without Supabase and the dated cache survives an outage', as
     const p = new URL(r.request().url()).searchParams
     expect(p.get('timezone')).toBe('Asia/Almaty')
     const date = Date.parse(p.get('start_date') + 'T00:00:00+05:00') / 1000
-    const time = Array.from({ length: 72 }, (_, i) => date + i * 3600)
+    const time = Array.from({ length: 168 }, (_, i) => date + i * 3600)
     const rows = [0, 1, 2].map((i) => ({
       hourly: {
         time,
@@ -16,12 +16,17 @@ test('weather works without Supabase and the dated cache survives an outage', as
             .map((k) => [k, time.map(() => (k === 'temperature_2m' ? 17 - i : 1))]),
         ),
       },
-      daily: { sunrise: [date + 18000], sunset: [date + 68000] },
+      daily: {
+        sunrise: Array.from({ length: 7 }, (_, i) => date + i * 86400 + 18000),
+        sunset: Array.from({ length: 7 }, (_, i) => date + i * 86400 + 68000),
+      },
     }))
     await r.fulfill({ json: rows })
   })
   await page.goto('/app/routes')
   await expect(page.getByText(/17 °C/).first()).toBeVisible()
+  await expect(page.locator('.weekGrid b')).toHaveCount(7)
+  await expect(page.locator('.weekGrid .recommended')).toHaveCount(1)
   await expect(page.locator('.riskBand')).toContainText(/\d+\/100/)
   await page.evaluate(async () => {
     const db = await new Promise((resolve) => {

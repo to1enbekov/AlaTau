@@ -1,3 +1,4 @@
+import { marketText, priceLocale } from '../marketText'
 import { useState, useEffect, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -5,7 +6,7 @@ import {
   getRoute, getGuidesForRoute, createTrip,
 } from '../services/tripBuilder'
 
-const difficultyLabels = { easy: 'Лёгкий', medium: 'Средний', hard: 'Сложный' }
+const difficultyLabels = { get easy() { return marketText('Лёгкий') }, get medium() { return marketText('Средний') }, get hard() { return marketText('Сложный') } }
 const difficultyColors = { easy: 'var(--color-primary)', medium: 'var(--color-warning)', hard: 'var(--color-danger)' }
 
 // ── Переиспользуемые UI-блоки ──────────────────────────────
@@ -17,7 +18,7 @@ function SectionHeader({ icon, title, count }) {
         <span style={{ color: 'var(--color-text-secondary)' }}>{icon}</span>
         <h3 className="text-base font-bold" style={{ color: 'var(--color-text)' }}>{title}</h3>
         <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text-secondary)' }}>
-          опционально
+          {marketText('опционально')}
         </span>
       </div>
       {count > 0 && (
@@ -78,9 +79,9 @@ function GuideSelectCard({ guide, selected, onToggle }) {
             <span className="text-xs font-bold" style={{ color: selected ? 'var(--color-star)' : 'var(--color-text)' }}>{guide.rating}</span>
           </div>
           <span className="text-sm font-bold" style={{ color: selected ? 'var(--color-white)' : 'var(--color-text)' }}>
-            {guide.price.toLocaleString()} тг
+            {guide.price.toLocaleString(priceLocale())} {marketText('тг')}
           </span>
-          <span className="text-[10px]" style={{ color: selected ? 'rgba(255,255,255,0.6)' : 'var(--color-text-secondary)' }}>/чел</span>
+          <span className="text-[10px]" style={{ color: selected ? 'rgba(255,255,255,0.6)' : 'var(--color-text-secondary)' }}>{marketText('/чел')}</span>
         </div>
       </div>
     </button>
@@ -119,8 +120,8 @@ export default function TripBuilderPage() {
   }, [selectedGuide, persons])
 
   async function handleCreate() {
-    if (!date) { setError('Выберите дату похода'); return }
-    if (!user) { setError('Авторизация через Telegram'); return }
+    if (!date) { setError(marketText('Выберите дату похода')); return }
+    if (!user) { setError(marketText('Авторизация через Telegram')); return }
     setError('')
     setCreating(true)
     try {
@@ -132,7 +133,7 @@ export default function TripBuilderPage() {
       navigate(`/payment/${trip.id}`)
     } catch (err) {
       console.error(err)
-      setError('Ошибка создания поездки')
+      setError(marketText('Ошибка создания поездки'))
     } finally {
       setCreating(false)
     }
@@ -149,7 +150,7 @@ export default function TripBuilderPage() {
     )
   }
 
-  if (!route) return <p className="page">Маршрут недоступен</p>
+  if (!route) return <p className="page">{marketText('Маршрут недоступен')}</p>
 
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--color-bg)' }}>
@@ -164,7 +165,7 @@ export default function TripBuilderPage() {
           </svg>
         </button>
         <div className="min-w-0">
-          <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>Собрать поездку</h1>
+          <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>{marketText('Собрать поездку')}</h1>
           <p className="text-xs truncate" style={{ color: 'var(--color-text-secondary)' }}>{route.title}</p>
         </div>
       </div>
@@ -187,8 +188,8 @@ export default function TripBuilderPage() {
             <div className="absolute bottom-3 left-3 right-3">
               <p className="text-white font-bold text-base">{route.title}</p>
               <div className="flex gap-3 mt-1">
-                {route.distance_km && <span className="text-white/70 text-xs">{route.distance_km} км</span>}
-                {route.elevation_m && <span className="text-white/70 text-xs">{route.elevation_m} м</span>}
+                {route.distance_km && <span className="text-white/70 text-xs">{route.distance_km} {marketText('км')}</span>}
+                {route.elevation_m && <span className="text-white/70 text-xs">{route.elevation_m} {marketText('м')}</span>}
               </div>
             </div>
           </div>
@@ -197,10 +198,10 @@ export default function TripBuilderPage() {
         {/* ── Дата и кол-во человек ── */}
         <div className="px-5 mt-5">
           <div className="rounded-2xl p-4" style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}>
-            <h3 className="text-base font-bold mb-3" style={{ color: 'var(--color-text)' }}>Когда и сколько</h3>
+            <h3 className="text-base font-bold mb-3" style={{ color: 'var(--color-text)' }}>{marketText('Когда и сколько')}</h3>
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-medium mb-1 block" style={{ color: 'var(--color-text-secondary)' }}>Дата похода</label>
+                <label className="text-xs font-medium mb-1 block" style={{ color: 'var(--color-text-secondary)' }}>{marketText('Дата похода')}</label>
                 <input
                   type="date"
                   value={date}
@@ -211,7 +212,7 @@ export default function TripBuilderPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium mb-1 block" style={{ color: 'var(--color-text-secondary)' }}>Количество человек</label>
+                <label className="text-xs font-medium mb-1 block" style={{ color: 'var(--color-text-secondary)' }}>{marketText('Количество человек')}</label>
                 <div className="flex items-center gap-3">
                   <button onClick={() => setPersons(p => Math.max(1, p - 1))}
                     className="w-10 h-10 rounded-xl flex items-center justify-center border-none cursor-pointer font-bold text-lg"
@@ -228,9 +229,9 @@ export default function TripBuilderPage() {
 
         {/* ── Гиды ── */}
         <div className="px-5 mt-5">
-          <SectionHeader icon="🧗" title="Гид" count={selectedGuide ? 1 : 0} />
+          <SectionHeader icon="🧗" title={marketText('Гид')} count={selectedGuide ? 1 : 0} />
           {guides.length === 0
-            ? <EmptySection text="Нет гидов для этого маршрута" />
+            ? <EmptySection text={marketText('Нет гидов для этого маршрута')} />
             : <div className="space-y-3">
                 {guides.map(g => (
                   <GuideSelectCard key={g.id} guide={g} selected={selectedGuide?.id === g.id}
@@ -249,9 +250,9 @@ export default function TripBuilderPage() {
           <p className="text-sm text-center mb-2" style={{ color: 'var(--color-danger)' }}>{error}</p>
         )}
         <div className="flex items-center justify-between mb-3">
-          <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Итого:</span>
+          <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{marketText('Итого:')}</span>
           <span className="text-xl font-bold" style={{ color: 'var(--color-text)' }}>
-            {total > 0 ? `${total.toLocaleString()} тг` : '—'}
+            {total > 0 ? `${total.toLocaleString(priceLocale())} ${marketText('тг')}` : '—'}
           </span>
         </div>
         <button
@@ -264,7 +265,7 @@ export default function TripBuilderPage() {
             opacity: creating ? 0.7 : 1,
           }}
         >
-          {creating ? 'Создаём поездку...' : total > 0 ? 'Перейти к оплате' : 'Добавьте хотя бы одну услугу'}
+          {creating ? marketText('Создаём поездку...') : total > 0 ? marketText('Перейти к оплате') : marketText('Добавьте хотя бы одну услугу')}
         </button>
       </div>
 

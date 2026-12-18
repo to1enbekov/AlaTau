@@ -1,7 +1,8 @@
+import { marketText, priceLocale } from '../marketText'
 import { locale, zone } from '../trail/format'
 import { useNavigate, useLocation } from 'react-router-dom'
 
-const TYPE_LABELS = { guide: 'Гид', equipment: 'Снаряжение', transfer: 'Трансфер', housing: 'Жильё' }
+const TYPE_LABELS = { get guide() { return marketText('Гид') }, get equipment() { return marketText('Снаряжение') }, get transfer() { return marketText('Трансфер') }, get housing() { return marketText('Жильё') } }
 const TYPE_ICONS = {
   guide: (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -32,9 +33,9 @@ const TYPE_ICONS = {
 }
 
 const STATUS_CONFIG = {
-  paid: { label: 'Оплачено', bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
-  pending: { label: 'Ожидает оплаты', bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
-  cancelled: { label: 'Отменено', bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-999)' },
+  paid: { get label() { return marketText('Оплачено') }, bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
+  pending: { get label() { return marketText('Ожидает оплаты') }, bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
+  cancelled: { get label() { return marketText('Отменено') }, bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-999)' },
 }
 
 export default function BookingDetailPage() {
@@ -49,14 +50,14 @@ export default function BookingDetailPage() {
         style={{ background: 'var(--color-bg)' }}
       >
         <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>
-          Бронирование не найдено
+          {marketText('Бронирование не найдено')}
         </p>
         <button
           onClick={() => navigate(-1)}
           className="mt-4 text-sm font-semibold border-none bg-transparent cursor-pointer"
           style={{ color: 'var(--color-primary)' }}
         >
-          Назад
+          {marketText('Назад')}
         </button>
       </div>
     )
@@ -95,7 +96,7 @@ export default function BookingDetailPage() {
         </button>
         <div className="min-w-0">
           <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>
-            Детали бронирования
+            {marketText('Детали бронирования')}
           </h1>
           <p className="text-xs truncate" style={{ color: 'var(--color-text-secondary)' }}>
             {booking.title}
@@ -147,7 +148,7 @@ export default function BookingDetailPage() {
           style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}
         >
           <p className="text-sm font-semibold mb-3" style={{ color: 'var(--color-text)' }}>
-            Информация
+            {marketText('Информация')}
           </p>
 
           <div className="space-y-3">
@@ -160,7 +161,7 @@ export default function BookingDetailPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>
-                  Тип услуги
+                  {marketText('Тип услуги')}
                 </p>
                 <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
                   {TYPE_LABELS[booking.type]}
@@ -189,7 +190,7 @@ export default function BookingDetailPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>
-                  Дата
+                  {marketText('Дата')}
                 </p>
                 <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
                   {dateStr}
@@ -216,10 +217,10 @@ export default function BookingDetailPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>
-                  Стоимость
+                  {marketText('Стоимость')}
                 </p>
                 <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-                  {booking.price.toLocaleString()} тг
+                  {booking.price.toLocaleString(priceLocale())} {marketText('тг')}
                 </p>
               </div>
             </div>
@@ -228,10 +229,10 @@ export default function BookingDetailPage() {
           <div className="pt-3 mt-3" style={{ borderTop: '1px solid var(--color-bg-secondary)' }}>
             <div className="flex items-center justify-between">
               <span className="text-base font-bold" style={{ color: 'var(--color-text)' }}>
-                Итого
+                {marketText('Итого')}
               </span>
               <span className="text-xl font-bold" style={{ color: 'var(--color-text)' }}>
-                {booking.price.toLocaleString()} тг
+                {booking.price.toLocaleString(priceLocale())} {marketText('тг')}
               </span>
             </div>
           </div>
@@ -253,7 +254,7 @@ export default function BookingDetailPage() {
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-              Бронирование оплачено и подтверждено.
+              {marketText('Бронирование оплачено и подтверждено.')}
             </p>
           </div>
         )}
@@ -272,7 +273,7 @@ export default function BookingDetailPage() {
               <polyline points="12 6 12 12 16 14" />
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-              Ожидает оплаты. После оплаты продавец подтвердит бронь в течение 24 часов.
+              {marketText('Ожидает оплаты. После оплаты продавец подтвердит бронь в течение 24 часов.')}
             </p>
           </div>
         )}
@@ -292,7 +293,7 @@ export default function BookingDetailPage() {
               <line x1="9" y1="9" x2="15" y2="15" />
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-              Бронирование было отменено.
+              {marketText('Бронирование было отменено.')}
             </p>
           </div>
         )}
@@ -330,7 +331,7 @@ export default function BookingDetailPage() {
             className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
             style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
           >
-            Оплатить {booking.price.toLocaleString()} тг
+            {marketText('Оплатить')} {booking.price.toLocaleString(priceLocale())} {marketText('тг')}
           </button>
         )}
         {booking.status === 'paid' && (
@@ -339,7 +340,7 @@ export default function BookingDetailPage() {
             className="w-full py-4 rounded-2xl text-base font-bold border-none"
             style={{ background: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' }}
           >
-            Оплачено
+            {marketText('Оплачено')}
           </button>
         )}
         {booking.status === 'cancelled' && (
@@ -348,7 +349,7 @@ export default function BookingDetailPage() {
             className="w-full py-4 rounded-2xl text-base font-bold border-none"
             style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text-secondary)' }}
           >
-            Отменено
+            {marketText('Отменено')}
           </button>
         )}
       </div>

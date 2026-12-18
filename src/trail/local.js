@@ -12,10 +12,27 @@ export function updateLocal(change) {
   const run = writes.then(async () => {
     if (uid() !== 'local') throw Error('Session changed')
     const patch = change(get())
-    const { groups, selected, points, members, checks, messages, sos, reports, contacts, medical, profile } =
-      { ...get(), ...patch }
+    const {
+      groups,
+      selected,
+      points,
+      members,
+      checks,
+      messages,
+      sos,
+      reports,
+      contacts,
+      medical,
+      profile,
+      listings,
+      returns,
+      requests,
+    } = { ...get(), ...patch }
     await saveSnapshot('local', {
       groups,
+      listings,
+      returns,
+      requests,
       contacts,
       medical,
       profile,
@@ -27,7 +44,10 @@ export function updateLocal(change) {
       sos,
       reports: reports
         .filter((r) => !r.example)
-        .map(({ gpsLon: _x, gpsLat: _y, ...r }) => ({ ...r, photo: null })),
+        .map(({ gpsLon: _x, gpsLat: _y, ...r }) => ({
+          ...r,
+          photo: r.photo?.startsWith('data:image/jpeg;') ? r.photo : null,
+        })),
     })
     if (uid() === 'local') set(patch)
   })

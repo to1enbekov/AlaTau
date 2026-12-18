@@ -1,3 +1,4 @@
+import { marketText, priceLocale } from '../../marketText'
 import { useFavorites } from '../../context/FavoritesContext'
 
 export default function EquipmentCard({ item, onClick }) {
@@ -37,11 +38,11 @@ export default function EquipmentCard({ item, onClick }) {
 
       <div className="flex items-center justify-between mt-4">
         <div>
-          <span className="text-lg font-bold" style={{ color: 'var(--color-text)' }}>{item.price.toLocaleString()} тг</span>
+          <span className="text-lg font-bold" style={{ color: 'var(--color-text)' }}>{item.price.toLocaleString(priceLocale())} {marketText('тг')}</span>
           <span className="text-xs" style={{ color: 'var(--color-text-secondary)' }}> /{item.priceUnit}</span>
         </div>
         <button className="text-[13px] font-semibold px-5 py-2.5 rounded-full border-none cursor-pointer active:scale-[0.97] transition-transform text-white" style={{ background: 'var(--color-primary)' }}>
-          Арендовать
+          {marketText('Арендовать')}
         </button>
       </div>
     </div>

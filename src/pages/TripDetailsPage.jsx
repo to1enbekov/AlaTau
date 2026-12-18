@@ -1,3 +1,4 @@
+import { marketText, priceLocale } from '../marketText'
 import { locale, zone } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
@@ -5,7 +6,7 @@ import { getTripForPayment } from '../services/tripBuilder'
 import { useAuth } from '../context/AuthContext'
 import ReviewForm from '../components/reviews/ReviewForm'
 
-const SERVICE_LABELS = { guide: 'Гид', equipment: 'Снаряжение', transfer: 'Трансфер', housing: 'Жильё' }
+const SERVICE_LABELS = { get guide() { return marketText('Гид') }, get equipment() { return marketText('Снаряжение') }, get transfer() { return marketText('Трансфер') }, get housing() { return marketText('Жильё') } }
 const SERVICE_ICONS = {
   guide: (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -36,10 +37,10 @@ const SERVICE_ICONS = {
 }
 
 const statusLabels = {
-  draft: 'Черновик',
-  pending: 'Ожидает оплаты',
-  confirmed: 'Подтверждено',
-  completed: 'Завершено',
+  get draft() { return marketText('Черновик') },
+  get pending() { return marketText('Ожидает оплаты') },
+  get confirmed() { return marketText('Подтверждено') },
+  get completed() { return marketText('Завершено') },
 }
 const statusColors = {
   draft: 'var(--color-text-secondary)',
@@ -57,7 +58,7 @@ const DEMO_TRIPS = {
     persons_count: 1,
     total_price: 15000,
     routes: {
-      title: 'Бутаковский водопад',
+      get title() { return marketText('Бутаковский водопад') },
       images_json: ['https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80'],
       difficulty: 'medium',
       distance_km: 14,
@@ -72,7 +73,7 @@ const DEMO_TRIPS = {
     persons_count: 1,
     total_price: 20000,
     routes: {
-      title: 'Пик Фурманова',
+      get title() { return marketText('Пик Фурманова') },
       images_json: ['https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80'],
       difficulty: 'hard',
       distance_km: 18,
@@ -88,7 +89,7 @@ const DEMO_TRIPS = {
     persons_count: 1,
     total_price: 15000,
     routes: {
-      title: 'Большое Алматинское озеро',
+      get title() { return marketText('Большое Алматинское озеро') },
       images_json: ['https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=800&q=80'],
       difficulty: 'easy',
       distance_km: 10,
@@ -172,7 +173,7 @@ export default function TripDetailsPage() {
         </button>
         <div className="min-w-0">
           <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>
-            Детали поездки
+            {marketText('Детали поездки')}
           </h1>
           <p className="text-xs truncate" style={{ color: 'var(--color-text-secondary)' }}>
             {trip.routes?.title}
@@ -222,7 +223,7 @@ export default function TripDetailsPage() {
                       <path d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2" />
                       <circle cx="12" cy="7" r="4" />
                     </svg>
-                    <span className="text-white/80 text-xs">{trip.persons_count} чел.</span>
+                    <span className="text-white/80 text-xs">{trip.persons_count} {marketText('чел.')}</span>
                   </div>
                 )}
               </div>
@@ -236,7 +237,7 @@ export default function TripDetailsPage() {
           style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}
         >
           <p className="text-sm font-semibold mb-3" style={{ color: 'var(--color-text)' }}>
-            Маршрут
+            {marketText('Маршрут')}
           </p>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
@@ -259,12 +260,12 @@ export default function TripDetailsPage() {
             <div className="flex items-center gap-4 mt-2">
               {trip.routes?.distance_km && (
                 <span className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-                  {trip.routes.distance_km} км
+                  {trip.routes.distance_km} {marketText('км')}
                 </span>
               )}
               {trip.routes?.elevation_m && (
                 <span className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-                  {trip.routes.elevation_m} м
+                  {trip.routes.elevation_m} {marketText('м')}
                 </span>
               )}
             </div>
@@ -277,11 +278,11 @@ export default function TripDetailsPage() {
           style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}
         >
           <p className="text-sm font-semibold mb-3" style={{ color: 'var(--color-text)' }}>
-            Состав поездки
+            {marketText('Состав поездки')}
           </p>
           {items.length === 0 ? (
             <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-              Нет добавленных услуг
+              {marketText('Нет добавленных услуг')}
             </p>
           ) : (
             <div className="space-y-3">
@@ -304,17 +305,17 @@ export default function TripDetailsPage() {
                     )}
                   </div>
                   <span className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>
-                    {(item.total_price || item.unit_price * item.quantity).toLocaleString()} тг
+                    {(item.total_price || item.unit_price * item.quantity).toLocaleString(priceLocale())} {marketText('тг')}
                   </span>
                 </div>
               ))}
               <div className="pt-3 mt-1" style={{ borderTop: '1px solid var(--color-bg-secondary)' }}>
                 <div className="flex items-center justify-between">
                   <span className="text-base font-bold" style={{ color: 'var(--color-text)' }}>
-                    Итого
+                    {marketText('Итого')}
                   </span>
                   <span className="text-xl font-bold" style={{ color: 'var(--color-text)' }}>
-                    {(trip.total_price || 0).toLocaleString()} тг
+                    {(trip.total_price || 0).toLocaleString(priceLocale())} {marketText('тг')}
                   </span>
                 </div>
               </div>
@@ -338,7 +339,7 @@ export default function TripDetailsPage() {
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-              Бронирование подтверждено. Приятного путешествия!
+              {marketText('Бронирование подтверждено. Приятного путешествия!')}
             </p>
           </div>
         )}
@@ -357,7 +358,7 @@ export default function TripDetailsPage() {
               <polyline points="12 6 12 12 16 14" />
             </svg>
             <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-              Ожидает оплаты. После оплаты продавцы подтвердят бронь в течение 24 часов.
+              {marketText('Ожидает оплаты. После оплаты продавцы подтвердят бронь в течение 24 часов.')}
             </p>
           </div>
         )}
@@ -389,7 +390,7 @@ export default function TripDetailsPage() {
             className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
             style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
           >
-            Оплатить {(trip.total_price || 0).toLocaleString()} тг
+            {marketText('Оплатить')} {(trip.total_price || 0).toLocaleString(priceLocale())} {marketText('тг')}
           </button>
         )}
         {trip.status === 'confirmed' && (
@@ -398,7 +399,7 @@ export default function TripDetailsPage() {
             className="w-full py-4 rounded-2xl text-base font-bold border-none"
             style={{ background: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' }}
           >
-            ✓ Поездка подтверждена
+            {marketText('✓ Поездка подтверждена')}
           </button>
         )}
         {trip.status === 'completed' && !reviewSent && (
@@ -410,7 +411,7 @@ export default function TripDetailsPage() {
               color: showReview ? 'var(--color-text-secondary)' : 'var(--color-white)',
             }}
           >
-            {showReview ? 'Скрыть' : 'Оставить отзыв'}
+            {showReview ? marketText('Скрыть') : marketText('Оставить отзыв')}
           </button>
         )}
         {trip.status === 'completed' && reviewSent && (
@@ -419,7 +420,7 @@ export default function TripDetailsPage() {
             className="w-full py-4 rounded-2xl text-base font-bold border-none"
             style={{ background: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' }}
           >
-            Отзыв отправлен
+            {marketText('Отзыв отправлен')}
           </button>
         )}
       </div>

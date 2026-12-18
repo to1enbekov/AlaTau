@@ -1,3 +1,4 @@
+import { marketText } from '../marketText'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -47,15 +48,15 @@ export default function SettingsPage() {
               <path d="m15 18-6-6 6-6"/>
             </svg>
           </button>
-          <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>Настройки</h1>
+          <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>{marketText('Настройки')}</h1>
         </div>
         <div className="flex-1 flex flex-col items-center justify-center px-5 text-center">
           <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" strokeWidth="1.2" className="mb-4" style={{ opacity: 0.4 }}>
             <path d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2" /><circle cx="12" cy="7" r="4" />
           </svg>
-          <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>Авторизуйтесь</p>
+          <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>{marketText('Авторизуйтесь')}</p>
           <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
-            Откройте приложение через Telegram
+            {marketText('Откройте приложение через Telegram')}
           </p>
         </div>
       </div>
@@ -68,11 +69,11 @@ export default function SettingsPage() {
     setError('')
 
     if (username && !/^[a-zA-Z0-9_]+$/.test(username)) {
-      setError('Username: только латиница, цифры и _')
+      setError(marketText('Username: только латиница, цифры и _'))
       return
     }
     if (phone && !/^\+?[0-9]*$/.test(phone)) {
-      setError('Телефон: только цифры и +')
+      setError(marketText('Телефон: только цифры и +'))
       return
     }
 
@@ -86,10 +87,10 @@ export default function SettingsPage() {
         avatar_url: avatarUrl.trim() || null,
       })
       setUser(updated)
-      setToast('Сохранено')
+      setToast(marketText('Сохранено'))
       setTimeout(() => setToast(''), 2000)
     } catch (err) {
-      setError(err.message || 'Ошибка сохранения')
+      setError(err.message || marketText('Ошибка сохранения'))
     } finally {
       setSaving(false)
     }
@@ -108,7 +109,7 @@ export default function SettingsPage() {
             <path d="m15 18-6-6 6-6"/>
           </svg>
         </button>
-        <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>Настройки</h1>
+        <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>{marketText('Настройки')}</h1>
       </div>
 
       {/* Контент */}
@@ -118,7 +119,7 @@ export default function SettingsPage() {
         <div className="flex flex-col items-center">
           <button onClick={() => setShowAvatar(!showAvatar)}
             className="relative border-none cursor-pointer bg-transparent p-0">
-            <img src={avatar} alt="Аватар"
+            <img src={avatar} alt={marketText('Аватар')}
               className="w-24 h-24 rounded-full object-cover"
               style={{ border: '3px solid var(--color-bg-secondary)' }} />
             <div className="absolute bottom-0 right-0 w-8 h-8 rounded-full flex items-center justify-center"
@@ -128,12 +129,12 @@ export default function SettingsPage() {
               </svg>
             </div>
           </button>
-          <p className="text-xs mt-2" style={{ color: 'var(--color-text-secondary)' }}>Нажмите чтобы изменить</p>
+          <p className="text-xs mt-2" style={{ color: 'var(--color-text-secondary)' }}>{marketText('Нажмите чтобы изменить')}</p>
         </div>
 
         {showAvatar && (
           <Field
-            label="URL аватара"
+            label={marketText('URL аватара')}
             value={avatarUrl}
             onChange={setAvatarUrl}
             placeholder="https://example.com/photo.jpg"
@@ -142,10 +143,10 @@ export default function SettingsPage() {
 
         {/* Поля */}
         <div className="rounded-2xl p-4 space-y-4" style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}>
-          <Field label="Имя" value={firstName} onChange={setFirstName} placeholder="Введите имя" />
-          <Field label="Фамилия" value={lastName} onChange={setLastName} placeholder="Введите фамилию" />
+          <Field label={marketText('Имя')} value={firstName} onChange={setFirstName} placeholder={marketText('Введите имя')} />
+          <Field label={marketText('Фамилия')} value={lastName} onChange={setLastName} placeholder={marketText('Введите фамилию')} />
           <Field label="Username" value={username} onChange={setUsername} placeholder="username" />
-          <Field label="Телефон" value={phone} onChange={setPhone} placeholder="+7 777 123 4567" type="tel" />
+          <Field label={marketText('Телефон')} value={phone} onChange={setPhone} placeholder="+7 777 123 4567" type="tel" />
         </div>
 
         {/* Ошибка */}
@@ -171,7 +172,7 @@ export default function SettingsPage() {
           disabled={saving}
           className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
           style={{ background: saving ? 'var(--color-bg-secondary)' : 'var(--color-primary)', color: saving ? 'var(--color-text-secondary)' : 'var(--color-white)' }}>
-          {saving ? 'Сохранение...' : 'Сохранить'}
+          {saving ? marketText('Сохранение...') : marketText('Сохранить')}
         </button>
       </div>
     </div>

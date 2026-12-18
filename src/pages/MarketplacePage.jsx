@@ -1,3 +1,4 @@
+import { marketText } from '../marketText'
 import { useEffect, useState } from 'react'
 import Guide from '../components/marketplace/GuideCard'
 import Equipment from '../components/marketplace/EquipmentCard'
@@ -11,13 +12,15 @@ import { transfers } from '../data/transfers'
 import { housing } from '../data/housing'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-const catalog = {
-  guides: ['Гиды', Guide, 'guide', getGuides, guides],
-  equipment: ['Снаряжение', Equipment, 'item', getEquipment, equipment],
-  transfers: ['Трансферы', Transfer, 'transfer', getTransfers, transfers],
-  housing: ['Жильё', Housing, 'housing', getHousing, housing],
+function getCatalog() { return {
+  get guides() { return [marketText('Гиды'), Guide, 'guide', getGuides, guides] },
+  get equipment() { return [marketText('Снаряжение'), Equipment, 'item', getEquipment, equipment] },
+  get transfers() { return [marketText('Трансферы'), Transfer, 'transfer', getTransfers, transfers] },
+  get housing() { return [marketText('Жильё'), Housing, 'housing', getHousing, housing] },
+}
 }
 export default function MarketplacePage() {
+  const catalog = getCatalog()
   const { user } = useAuth()
   const [category, choose] = useState('guides'),
     [item, select] = useState(),
@@ -32,7 +35,7 @@ export default function MarketplacePage() {
   }, [load, category])
   return (
     <main className="page stack">
-      <h1>Услуги</h1>
+      <h1>{marketText('Услуги')}</h1>
       <div className="chips">
         {Object.entries(catalog).map(([k, [label]]) => (
           <button key={k} className={'btn ' + (k === category ? 'tint' : '')} onClick={() => choose(k)}>
@@ -40,7 +43,7 @@ export default function MarketplacePage() {
           </button>
         ))}
       </div>
-      <small>Учебный каталог · оплата имитируется. Проверьте наличие услуг у организатора.</small>
+      <small>{marketText('Учебный каталог · оплата имитируется. Проверьте наличие услуг у организатора.')}</small>
       {(rows[category] || examples).map((row) => (
         <Card key={row.id} {...{ [prop]: row }} onClick={() => select(row)} />
       ))}
@@ -54,7 +57,7 @@ export default function MarketplacePage() {
             mark(true)
           }}
         >
-          {lead ? 'Интерес отмечен' : 'Сообщить о запуске'}
+          {lead ? marketText('Интерес отмечен') : marketText('Сообщить о запуске')}
         </button>
       )}
     </main>

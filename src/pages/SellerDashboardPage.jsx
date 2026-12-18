@@ -1,3 +1,4 @@
+import { marketText, priceLocale } from '../marketText'
 import { locale, zone } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -11,19 +12,19 @@ import {
   updateOrderStatus,
 } from '../services/seller'
 
-const SERVICE_LABELS = { guide: 'Гид', equipment: 'Снаряжение', transfer: 'Трансфер', housing: 'Жильё' }
+const SERVICE_LABELS = { get guide() { return marketText('Гид') }, get equipment() { return marketText('Снаряжение') }, get transfer() { return marketText('Трансфер') }, get housing() { return marketText('Жильё') } }
 const STATUS_CONFIG = {
-  pending: { label: 'Ожидает', bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
-  confirmed: { label: 'Подтверждён', bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
-  rejected: { label: 'Отклонён', bg: 'var(--color-legacy-ffebee)', color: 'var(--color-danger)' },
-  cancelled: { label: 'Отменён', bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-999)' },
-  completed: { label: 'Завершён', bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-666)' },
+  pending: { get label() { return marketText('Ожидает') }, bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
+  confirmed: { get label() { return marketText('Подтверждён') }, bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
+  rejected: { get label() { return marketText('Отклонён') }, bg: 'var(--color-legacy-ffebee)', color: 'var(--color-danger)' },
+  cancelled: { get label() { return marketText('Отменён') }, bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-999)' },
+  completed: { get label() { return marketText('Завершён') }, bg: 'var(--color-legacy-f5f5f5)', color: 'var(--color-legacy-666)' },
 }
 
 const statusFilters = [
-  { label: 'Все', value: 'all' },
-  { label: 'Ожидают', value: 'pending' },
-  { label: 'Подтверждены', value: 'confirmed' },
+  { get label() { return marketText('Все') }, value: 'all' },
+  { get label() { return marketText('Ожидают') }, value: 'pending' },
+  { get label() { return marketText('Подтверждены') }, value: 'confirmed' },
 ]
 
 function StatCard({ label, value, color }) {
@@ -70,13 +71,13 @@ function OrderCard({ order, onConfirm, onReject }) {
           </span>
         </div>
         <span className="text-sm font-bold" style={{ color: 'var(--color-text)' }}>
-          {(order.totalPrice || 0).toLocaleString()} тг
+          {(order.totalPrice || 0).toLocaleString(priceLocale())} {marketText('тг')}
         </span>
       </div>
       <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
         {order.clientName}
         {order.clientUsername ? ` (@${order.clientUsername})` : ''} · {dateStr}
-        {order.personsCount > 1 ? ` · ${order.personsCount} чел.` : ''}
+        {order.personsCount > 1 ? ` · ${order.personsCount} ${marketText('чел.')}` : ''}
       </p>
       <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>
         {order.tripTitle}
@@ -89,14 +90,14 @@ function OrderCard({ order, onConfirm, onReject }) {
             className="flex-1 py-2 rounded-xl text-xs font-semibold border-none cursor-pointer"
             style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
           >
-            Подтвердить
+            {marketText('Подтвердить')}
           </button>
           <button
             onClick={() => onReject(order.id)}
             className="flex-1 py-2 rounded-xl text-xs font-semibold border-none cursor-pointer"
             style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text-secondary)' }}
           >
-            Отклонить
+            {marketText('Отклонить')}
           </button>
         </div>
       )}
@@ -124,7 +125,7 @@ function ListingItem({ listing }) {
           {listing.name}
         </p>
         <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-          {(listing.price || 0).toLocaleString()} тг/{listing.priceUnit} ·{' '}
+          {(listing.price || 0).toLocaleString(priceLocale())} {marketText('тг/')}{listing.priceUnit} ·{' '}
           {listing.rating > 0 ? `★ ${listing.rating}` : '—'}
         </p>
       </div>
@@ -234,7 +235,7 @@ export default function SellerDashboardPage() {
             </svg>
           </button>
           <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>
-            Кабинет продавца
+            {marketText('Кабинет продавца')}
           </h1>
         </div>
         <div className="flex-1 flex flex-col items-center justify-center px-8 text-center">
@@ -252,10 +253,10 @@ export default function SellerDashboardPage() {
             <circle cx="12" cy="7" r="4" />
           </svg>
           <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>
-            Авторизуйтесь через Telegram
+            {marketText('Авторизуйтесь через Telegram')}
           </p>
           <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
-            Для доступа к кабинету продавца нужна авторизация
+            {marketText('Для доступа к кабинету продавца нужна авторизация')}
           </p>
         </div>
       </div>
@@ -287,7 +288,7 @@ export default function SellerDashboardPage() {
             </svg>
           </button>
           <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>
-            Кабинет продавца
+            {marketText('Кабинет продавца')}
           </h1>
         </div>
         <div className="flex-1 flex flex-col items-center justify-center px-8 text-center">
@@ -305,10 +306,10 @@ export default function SellerDashboardPage() {
             <line x1="3" y1="6" x2="21" y2="6" />
           </svg>
           <p className="text-base font-medium" style={{ color: 'var(--color-text)' }}>
-            Вы не зарегистрированы как продавец
+            {marketText('Вы не зарегистрированы как продавец')}
           </p>
           <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
-            Чтобы стать продавцом, свяжитесь с администрацией AlaTau
+            {marketText('Чтобы стать продавцом, свяжитесь с администрацией AlaTau')}
           </p>
         </div>
       </div>
@@ -340,10 +341,10 @@ export default function SellerDashboardPage() {
         </button>
         <div className="min-w-0">
           <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>
-            Кабинет продавца
+            {marketText('Кабинет продавца')}
           </h1>
           <p className="text-xs truncate" style={{ color: 'var(--color-text-secondary)' }}>
-            {seller?.is_verified ? 'Верифицирован' : 'Не верифицирован'}
+            {seller?.is_verified ? marketText('Верифицирован') : marketText('Не верифицирован')}
           </p>
         </div>
       </div>
@@ -351,21 +352,21 @@ export default function SellerDashboardPage() {
       <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
         {/* Статистика */}
         <div className="flex gap-3">
-          <StatCard label="Ожидают" value={stats.pending} color="var(--color-warning)" />
-          <StatCard label="Заказов" value={stats.totalOrders} color="var(--color-primary)" />
-          <StatCard label="Доход" value={`${(stats.totalRevenue / 1000).toFixed(0)}K`} />
+          <StatCard label={marketText('Ожидают')} value={stats.pending} color="var(--color-warning)" />
+          <StatCard label={marketText('Заказов')} value={stats.totalOrders} color="var(--color-primary)" />
+          <StatCard label={marketText('Доход')} value={`${(stats.totalRevenue / 1000).toFixed(0)}K`} />
         </div>
 
         {/* Заказы */}
         <div>
           <p className="text-sm font-semibold mb-3 px-1" style={{ color: 'var(--color-text)' }}>
-            Заказы
+            {marketText('Заказы')}
           </p>
           <FilterTabs tabs={statusFilters} activeTab={filter} onTabChange={setFilter} />
           <div className="mt-3 space-y-3">
             {filteredOrders.length === 0 ? (
               <p className="text-sm text-center py-6" style={{ color: 'var(--color-text-secondary)' }}>
-                Нет заказов{filter !== 'all' ? ' с таким статусом' : ''}
+                {marketText('Нет заказов')}{filter !== 'all' ? marketText('с таким статусом') : ''}
               </p>
             ) : (
               filteredOrders.map((o) => (
@@ -378,7 +379,7 @@ export default function SellerDashboardPage() {
         {/* Мои услуги */}
         <div>
           <p className="text-sm font-semibold mb-2 px-1" style={{ color: 'var(--color-text)' }}>
-            Мои услуги
+            {marketText('Мои услуги')}
           </p>
           <div
             className="rounded-2xl px-4"
@@ -386,7 +387,7 @@ export default function SellerDashboardPage() {
           >
             {listings.length === 0 ? (
               <p className="text-sm text-center py-6" style={{ color: 'var(--color-text-secondary)' }}>
-                Нет добавленных услуг
+                {marketText('Нет добавленных услуг')}
               </p>
             ) : (
               listings.map((l) => <ListingItem key={`${l.type}-${l.id}`} listing={l} />)

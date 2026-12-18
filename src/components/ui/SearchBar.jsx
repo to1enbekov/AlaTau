@@ -1,4 +1,5 @@
-export default function SearchBar({ value, onChange, placeholder = 'Поиск...' }) {
+import { marketText } from '../../marketText'
+export default function SearchBar({ value, onChange, placeholder = marketText('Поиск...') }) {
   return (
     <div className="relative px-5">
       <svg

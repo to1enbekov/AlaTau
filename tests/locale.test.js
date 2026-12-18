@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest'
-import { clock, measure, ago, parseWall } from '../src/trail/format'
+import { day, clock, measure, ago, parseWall } from '../src/trail/format'
 import { planTime } from '../src/trail/timing'
 import { tracks } from '../src/trail/tracks'
 import { ttl, label } from '../src/trail/hazards'
@@ -9,6 +9,7 @@ test('Almaty time, distance and direction-independent translations', () => {
     expect(clock('2026-12-18T12:32Z', l)).toBe('17:32')
     expect(measure(7.8, 'km', 1, l)).toBe(l === 'en' ? '7.8 km' : '7,8 км')
   }
+  expect(day('2026-12-18T20:00Z', 'kk')).toBe('19 жел')
   expect(ago(0, 120000)).toBe('2 мин назад')
   for (const key of Object.keys(ttl)) expect(phrases[label(key)]).toHaveLength(3)
 })

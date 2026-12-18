@@ -1,6 +1,7 @@
+import { marketText, priceLocale } from '../../marketText'
 import { useNavigate } from 'react-router-dom'
 
-const statusLabels = { confirmed: 'Подтверждено', pending: 'Ожидает', completed: 'Завершено' }
+const statusLabels = { get confirmed() { return marketText('Подтверждено') }, get pending() { return marketText('Ожидает') }, get completed() { return marketText('Завершено') } }
 const statusColors = {
   confirmed: 'var(--color-primary)',
   pending: 'var(--color-warning)',
@@ -57,26 +58,26 @@ export default function TripCard({ trip }) {
         )}
 
         <div className="flex items-center justify-between mt-3">
-          <span className="text-white text-lg font-bold">{trip.totalPrice.toLocaleString()} тг</span>
+          <span className="text-white text-lg font-bold">{trip.totalPrice.toLocaleString(priceLocale())} {marketText('тг')}</span>
           {trip.status === 'pending' && (
             <button
               onClick={(e) => { e.stopPropagation(); navigate(`/payment/${trip.id}`) }}
               className="text-[13px] font-semibold px-5 py-2 rounded-full border-none cursor-pointer active:scale-[0.97] transition-transform"
               style={{ background: 'var(--color-warning)', color: 'var(--color-white)' }}
             >
-              Оплатить
+              {marketText('Оплатить')}
             </button>
           )}
           {trip.status === 'confirmed' && (
             <span className="text-[13px] font-semibold px-5 py-2 rounded-full"
               style={{ background: 'rgba(52,199,89,0.25)', color: 'var(--color-primary)' }}>
-              Оплачено
+              {marketText('Оплачено')}
             </span>
           )}
           {trip.status === 'completed' && (
             <span className="text-[13px] font-semibold px-5 py-2 rounded-full"
               style={{ background: 'rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.7)' }}>
-              Оплачено
+              {marketText('Оплачено')}
             </span>
           )}
         </div>

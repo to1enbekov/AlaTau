@@ -9,3 +9,20 @@ it('has a nonempty RU, KK and EN translation for each phrase', () => {
     ).toBe(true)
   }
 })
+
+it('translates every literal UI key including aria labels', () => {
+  const files = import.meta.glob(
+    [
+      '../src/trail/*.{js,jsx}',
+      '../src/pages/LandingPage.jsx',
+      '../src/pages/RoutesPage.jsx',
+      '../src/components/layout/TabBar.jsx',
+    ],
+    { eager: true, query: '?raw', import: 'default' },
+  )
+  expect(Object.keys(files).length).toBeGreaterThan(20)
+  for (const [file, content] of Object.entries(files)) {
+    for (const [, key] of content.matchAll(/\bt\(\s*['"]([A-Za-z0-9_]+)['"]\s*[,)]/g))
+      expect(phrases[key], file + ' ' + key).toHaveLength(3)
+  }
+})

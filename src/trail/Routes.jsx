@@ -1,4 +1,5 @@
 import { dateTime, measure, number } from '../trail/format'
+import Week from './Week'
 import Recorder from './Recorder.jsx'
 import { downloadGPX } from './recorder'
 import Offline from './Offline'
@@ -12,7 +13,8 @@ import { tracks } from './tracks'
 import { usePlan } from './usePlan'
 import { trailDistance } from './geo'
 import { label, active } from './hazards'
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
+const Flyover = lazy(() => import('./Flyover'))
 function Elevation({ track }) {
   const { t } = useTranslation(),
     [tilt, toggle] = useState(false)
@@ -55,7 +57,8 @@ function Elevation({ track }) {
 export default function RoutesPage() {
   const { t } = useTranslation(),
     s = useTrail(),
-    { track, forecasts, result } = usePlan()
+    { track, forecasts, result, members } = usePlan()
+  const [fly, show] = useState(false)
   const along = s.reports.filter((r) => active(r) && trailDistance(r, track.line) < 300)
   return (
     <main className="page stack">
@@ -65,6 +68,9 @@ export default function RoutesPage() {
           {t('catalog')}
         </Link>
       </div>
+      <Link className="btn tint" to="/trips">
+        {t('findPeople')} · {t('feedTitle')}
+      </Link>
       <div className="rail">
         {tracks.map((r) => (
           <button
@@ -98,6 +104,14 @@ export default function RoutesPage() {
         <small>
           {t('roundTrip')} · ≈ {measure(track.hours, 'h')}
         </small>
+        <button className="btn tint" aria-expanded={fly} onClick={() => show(!fly)}>
+          {t('fly')}
+        </button>
+        {fly && (
+          <Suspense fallback={<small>{t('videoLoading')}</small>}>
+            <Flyover key={track.id} track={track} />
+          </Suspense>
+        )}
         <Elevation track={track} />
         <Offline />
         <button
@@ -198,6 +212,7 @@ export default function RoutesPage() {
           <p>{t('noReports')}</p>
         )}
       </section>
+      <Week track={track} members={members} />
       <section className="panel">
         <Guide mode="analysis" />
       </section>

@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { get as read, set as save } from './weatherCache'
 import { onTrack } from './tracks'
-const fields =
+export const fields =
   'temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation,snowfall,freezing_level_height,weather_code'
 const dateKey = (time) => new Date(time + 18000000).toISOString().slice(0, 10)
-export function summarize(row, alt, start, end) {
+export function summarize(row, alt, start, end, day = 0) {
   const h = row.hourly
   const indices = h.time
     .map((n, i) => (n * 1000 >= start - 3599999 && n * 1000 <= end ? i : -1))
@@ -21,8 +21,8 @@ export function summarize(row, alt, start, end) {
     snow: extreme('snowfall'),
     zero: extreme('freezing_level_height', Math.min),
     code: extreme('weather_code'),
-    sunrise: row.daily.sunrise[0] * 1000,
-    sunset: row.daily.sunset[0] * 1000,
+    sunrise: row.daily.sunrise[day] * 1000,
+    sunset: row.daily.sunset[day] * 1000,
   }
 }
 const pending = new Map()
