@@ -10,6 +10,7 @@ import { initTheme } from './theme'
 import { captureInstall } from './install'
 captureInstall()
 if (!window.Capacitor?.isNativePlatform?.()) registerSW({ immediate: true })
+if (window.Capacitor?.isNativePlatform?.()) import('./lib/android-auth').then((m) => m.listen())
 function start() {
   const tg = window.Telegram?.WebApp
   if (tg?.initData) {

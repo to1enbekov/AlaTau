@@ -10,12 +10,14 @@
     "preview": "vite preview",
     "test": "vitest run",
     "e2e": "playwright test",
+    "test:e2e:live": "npm run build && node scripts/live.mjs",
     "screens": "node scripts/v2.mjs P5",
     "demo:video": "node scripts/demo-video.mjs"
   },
   "dependencies": {
     "@capacitor-community/background-geolocation": "^1.2.26",
     "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.7.1",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/local-notifications": "^8.3.1",

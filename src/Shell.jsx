@@ -61,6 +61,7 @@ function Content() {
             <Route path="/app" element={<MapPage />} />
             <Route path="/app/routes" element={<TrailRoutes />} />
             <Route path="/app/profile" element={<Profile />} />
+            <Route path="/app/profile/native" element={<Profile />} />
             <Route path="/app/group" element={<GroupPage />} />
             <Route path="/app/sos" element={<SosPage />} />
             <Route path="/admin" element={<Admin />} />

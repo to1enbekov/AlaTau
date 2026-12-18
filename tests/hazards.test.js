@@ -10,6 +10,9 @@ it('weights votes and credits only a transition', () => {
     { present: true, trust: 80 },
     { present: true, trust: 20 },
   ]
+  expect(assessment([{ present: true, trust: 50 }])).toBe('confirmed')
+  expect(assessment([{ present: true, trust: 30 }])).toBe('new')
+  expect(assessment([{ present: false, trust: 50 }])).toBe('new')
   expect(assessment(votes)).toBe('confirmed')
   expect(assessment(votes.map((v) => ({ ...v, present: false })))).toBe('closed')
   expect(reputation(99, 'new', 'confirmed')).toBe(100)

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kz.alatau.diploma",
+      "sha256_cert_fingerprints": [
+        "0F:1B:04:57:D2:62:0D:FD:6A:31:02:89:BD:B4:34:DF:F9:36:00:ED:A9:A1:1A:88:63:CC:2A:51:84:3C:F1:C8"
+      ]
+    }
+  }
+]

@@ -26,7 +26,12 @@ export default function Profile() {
     await unwrap(
       db.auth.signInWithOtp({
         email: e.target.email.value,
-        options: { emailRedirectTo: appOrigin + '/app/profile' + location.search },
+        options: {
+          emailRedirectTo:
+            appOrigin +
+            '/app/profile' +
+            (window.Capacitor?.isNativePlatform?.() ? '/native' : location.search),
+        },
       }),
     )
     change(t('signed'))
@@ -38,6 +43,9 @@ export default function Profile() {
         <Controls />
       </div>
       <ProfileCards user={user} />
+      {(params.get('auth') === 'expired' || location.pathname.endsWith('/native')) && !user && (
+        <p role="alert">{t('authRetry')}</p>
+      )}
       {s.groups
         .filter((g) => g.returned_at)
         .map((g) => (

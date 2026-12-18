@@ -133,7 +133,7 @@ export default function GroupPage() {
             lead = s.positions.find((x) => x.user_id === g.leader),
             alarm = s.sos.some((x) => x.user_id === m.user_id && !x.cancelled_at)
           return (
-            <div className="member" key={m.user_id}>
+            <div className="member" data-position={p ? 'known' : 'waiting'} key={m.user_id}>
               <Avatar index={i + 1} name={m.name} status={alarm ? 'alarm' : issue ? 'lag' : 'ok'} />
               <div className="grow">
                 <div className="row spread">

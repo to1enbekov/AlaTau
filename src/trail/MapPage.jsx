@@ -88,6 +88,7 @@ export default function MapPage() {
             <ChevronDown size={18} />
           </button>
           <span
+            data-realtime={s.realtime}
             className="glass rounded-full p-2"
             role="img"
             aria-label={t(s.network ? 'online' : 'offline')}

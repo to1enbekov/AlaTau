@@ -18,7 +18,7 @@ export default defineConfig({
     { name: 'Pixel 8', use: { ...devices['Pixel 8'], browserName: 'chromium' } },
   ],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4191 --strictPort',
+    command: 'node scripts/offline-server.mjs',
     url: 'http://127.0.0.1:4191',
     reuseExistingServer: false,
   },

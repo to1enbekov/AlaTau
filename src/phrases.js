@@ -1,4 +1,10 @@
 export const phrases = {
+  authRetry: [
+    'Откройте ссылку в приложении на том же телефоне или запросите новую.',
+    'Сілтемені сол телефондағы қолданбада ашыңыз немесе жаңасын сұраңыз.',
+    'Open the link in the app on the same phone or request a new link.',
+  ],
+
   alreadyVoted: ['Голос уже учтён', 'Дауыс есепке алынды', 'Vote already counted'],
   needPermission: [
     'Нужно разрешение на уведомления',

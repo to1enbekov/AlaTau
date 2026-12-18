@@ -28,6 +28,7 @@ const initial = {
   toast: '',
   network: navigator.onLine,
   updated: null,
+  realtime: false,
 }
 let state = { ...initial, demo: sessionStorage.getItem('demo') === '1' }
 export const get = () => state

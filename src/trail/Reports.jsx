@@ -185,7 +185,7 @@ export default function Reports({ sheet, show, focus, reports }) {
         </div>
         {!list.length && <p>{t('noReports')}</p>}
         {list.map((p) => (
-          <button className="btn spread" key={p.id} onClick={() => show(p)}>
+          <button className="btn spread" data-report={p.id} key={p.id} onClick={() => show(p)}>
             {t(label(p.kind))}
             <small>
               {p.example && t('example') + ' · '}
@@ -197,7 +197,7 @@ export default function Reports({ sheet, show, focus, reports }) {
     )
   }
   if (!sheet?.kind) return null
-  const p = sheet
+  const p = s.reports.find((r) => r.id === sheet.id) || sheet
   return (
     <Sheet title={t(label(p.kind))} close={close}>
       <b>

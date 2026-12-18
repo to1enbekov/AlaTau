@@ -18,7 +18,7 @@ export const label = (k) => (k === 'offline' ? 'offlinePin' : k)
 export function assessment(votes, previous = 'new') {
   if (['closed', 'expired', 'hidden'].includes(previous)) return previous
   const sum = votes.reduce((sum, v) => sum + (v.present ? 1 : -1) * (0.5 + v.trust / 100), 0)
-  return sum >= 2 ? 'confirmed' : sum <= -2 ? 'closed' : previous
+  return sum >= 1 ? 'confirmed' : sum <= -2 ? 'closed' : previous
 }
 export function reputation(score, from, to) {
   return Math.max(
