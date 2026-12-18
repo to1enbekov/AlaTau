@@ -61,7 +61,7 @@ export default function TripsPage() {
 
   return (
     <div className="pb-6">
-      <PageHeader title="Афиша походов" subtitle="Сборные группы с опытными гидами" />
+      <PageHeader title="Афиша походов" subtitle="Архивные примеры · уточните даты у организатора" />
       <FilterTabs tabs={filters} activeTab={filter} onTabChange={setFilter} />
       
       <div className="px-5 mt-5 space-y-4">
@@ -96,7 +96,7 @@ export default function TripsPage() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] uppercase font-bold" style={{ color: trip.spotsLeft < 5 ? '#FF9500' : 'var(--color-text-secondary)' }}>
+                  <span className="text-[10px] uppercase font-bold" style={{ color: trip.spotsLeft < 5 ? 'var(--color-warning)' : 'var(--color-text-secondary)' }}>
                     Осталось мест: {trip.spotsLeft}
                   </span>
                 </div>

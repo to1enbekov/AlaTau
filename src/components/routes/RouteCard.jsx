@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useFavorites } from '../../context/FavoritesContext'
 
 const difficultyLabels = { easy: 'Лёгкий', medium: 'Средний', hard: 'Сложный' }
-const difficultyColors = { easy: '#34C759', medium: '#FF9500', hard: '#FF3B30' }
+const difficultyColors = { easy: 'var(--color-primary)', medium: 'var(--color-warning)', hard: 'var(--color-danger)' }
 
 export default function RouteCard({ route, onClick }) {
   const navigate = useNavigate()
@@ -17,7 +17,7 @@ export default function RouteCard({ route, onClick }) {
       {/* Top-left: rating + difficulty */}
       <div className="absolute top-4 left-4 flex gap-2">
         <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg" style={{ background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(10px)' }}>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="#F0C14B" stroke="none">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--color-star)" stroke="none">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
           </svg>
           <span className="text-white text-xs font-bold">{route.rating}</span>
@@ -33,7 +33,7 @@ export default function RouteCard({ route, onClick }) {
         className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center border-none cursor-pointer active:scale-90 transition-transform"
         style={{ background: 'rgba(255,255,255,0.3)', backdropFilter: 'blur(10px)' }}
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill={fav ? '#FF3B30' : 'none'} stroke={fav ? '#FF3B30' : 'white'} strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" /></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill={fav ? 'var(--color-danger)' : 'none'} stroke={fav ? 'var(--color-danger)' : 'white'} strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" /></svg>
       </button>
 
       {/* Bottom info */}
@@ -60,7 +60,7 @@ export default function RouteCard({ route, onClick }) {
         <button
           onClick={(e) => { e.stopPropagation(); navigate(`/trips`) }}
           className="mt-3 w-full py-2.5 rounded-2xl text-sm font-bold border-none cursor-pointer active:scale-[0.97] transition-transform"
-          style={{ background: 'rgba(255,255,255,0.92)', color: '#1A1A1A' }}
+          style={{ background: 'rgba(255,255,255,0.92)', color: 'var(--color-text)' }}
         >
           Афиша походов
         </button>

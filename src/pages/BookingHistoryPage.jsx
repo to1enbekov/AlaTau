@@ -47,9 +47,9 @@ const TYPE_ICONS = {
 }
 
 const STATUS_CONFIG = {
-  paid:      { label: 'Оплачено', bg: '#E8F5E9', color: '#34C759' },
-  pending:   { label: 'Ожидает',  bg: '#FFF3E0', color: '#FF9500' },
-  cancelled: { label: 'Отменено', bg: '#F5F5F5',  color: '#999'    },
+  paid:      { label: 'Оплачено', bg: 'var(--color-legacy-e8f5e9)', color: 'var(--color-primary)' },
+  pending:   { label: 'Ожидает',  bg: 'var(--color-legacy-fff3e0)', color: 'var(--color-warning)' },
+  cancelled: { label: 'Отменено', bg: 'var(--color-legacy-f5f5f5)',  color: 'var(--color-legacy-999)'    },
 }
 
 function BookingCard({ booking, onClick }) {
@@ -120,7 +120,7 @@ export default function BookingHistoryPage() {
         {/* Сводка */}
         {bookings.length > 0 && (
           <div className="rounded-2xl p-4 relative overflow-hidden" style={{ background: 'var(--color-primary)' }}>
-            <div className="absolute top-0 right-0 w-24 h-24 rounded-full opacity-20" style={{ background: '#fff', transform: 'translate(30%, -30%)' }} />
+            <div className="absolute top-0 right-0 w-24 h-24 rounded-full opacity-20" style={{ background: 'var(--color-white)', transform: 'translate(30%, -30%)' }} />
             <p className="text-sm font-medium text-white/80">Потрачено всего</p>
             <p className="text-2xl font-bold text-white mt-1">{totalPaid.toLocaleString()} тг</p>
             <p className="text-xs text-white/60 mt-1">{bookings.filter(b => b.status === 'paid').length} оплаченных бронирований</p>

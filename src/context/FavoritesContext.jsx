@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 
 const STORAGE_KEY = 'alatau_favorites'
 
@@ -15,7 +15,7 @@ function saveFavorites(set) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]))
 }
 
-const FavoritesContext = createContext(null)
+import { FavoritesContext } from './FavoritesContext.js'
 
 export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useState(loadFavorites)
@@ -37,10 +37,4 @@ export function FavoritesProvider({ children }) {
       {children}
     </FavoritesContext.Provider>
   )
-}
-
-export function useFavorites() {
-  const ctx = useContext(FavoritesContext)
-  if (!ctx) throw new Error('useFavorites must be inside FavoritesProvider')
-  return ctx
 }

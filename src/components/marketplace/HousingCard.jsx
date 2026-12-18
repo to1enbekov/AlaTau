@@ -13,7 +13,7 @@ export default function HousingCard({ housing, onClick }) {
         {/* Рейтинг */}
         <div className="absolute top-3 left-3 flex items-center gap-1 px-2 py-1 rounded-lg"
           style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)' }}>
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="#F0C14B" stroke="none">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="var(--color-star)" stroke="none">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
           </svg>
           <span className="text-white text-xs font-bold">{housing.rating}</span>
@@ -25,7 +25,7 @@ export default function HousingCard({ housing, onClick }) {
           className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center border-none cursor-pointer active:scale-90 transition-transform"
           style={{ background: 'rgba(255,255,255,0.35)', backdropFilter: 'blur(8px)' }}>
           <svg width="16" height="16" viewBox="0 0 24 24"
-            fill={fav ? '#FF3B30' : 'none'} stroke={fav ? '#FF3B30' : 'white'} strokeWidth="2">
+            fill={fav ? 'var(--color-danger)' : 'none'} stroke={fav ? 'var(--color-danger)' : 'white'} strokeWidth="2">
             <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
           </svg>
         </button>
@@ -72,7 +72,7 @@ export default function HousingCard({ housing, onClick }) {
             <span className="text-xs" style={{ color: 'var(--color-text-secondary)' }}> /{housing.priceUnit}</span>
           </div>
           <button className="text-[13px] font-semibold px-5 py-2 rounded-full border-none cursor-pointer active:scale-[0.97] transition-transform text-white"
-            style={{ background: '#34C759' }}>
+            style={{ background: 'var(--color-primary)' }}>
             Забронировать
           </button>
         </div>

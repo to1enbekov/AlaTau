@@ -5,17 +5,12 @@ import { useAuth } from '../../context/AuthContext'
 
 export default function ReviewsList({ reviewableType, reviewableId }) {
   const { user } = useAuth()
-  const [reviews, setReviews] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [rows, setReviews] = useState([])
+  const reviews = !reviewableId ? [] : user ? rows : DEMO_REVIEWS
+  const [loading, setLoading] = useState(!!user && !!reviewableId)
 
   useEffect(() => {
-    if (!reviewableId) { setLoading(false); return }
-
-    if (!user) {
-      setReviews(DEMO_REVIEWS)
-      setLoading(false)
-      return
-    }
+    if (!reviewableId || !user) return
 
     getReviews(reviewableType, reviewableId)
       .then(setReviews)
@@ -33,7 +28,7 @@ export default function ReviewsList({ reviewableType, reviewableId }) {
         <p className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>Отзывы</p>
         {reviews.length > 0 && (
           <div className="flex items-center gap-1.5">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="#F0C14B" stroke="none">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--color-star)" stroke="none">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
             </svg>
             <span className="text-sm font-bold" style={{ color: 'var(--color-text)' }}>{avgRating}</span>

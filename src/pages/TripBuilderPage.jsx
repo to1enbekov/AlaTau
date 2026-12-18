@@ -6,7 +6,7 @@ import {
 } from '../services/tripBuilder'
 
 const difficultyLabels = { easy: 'Лёгкий', medium: 'Средний', hard: 'Сложный' }
-const difficultyColors = { easy: '#34C759', medium: '#FF9500', hard: '#FF3B30' }
+const difficultyColors = { easy: 'var(--color-primary)', medium: 'var(--color-warning)', hard: 'var(--color-danger)' }
 
 // ── Переиспользуемые UI-блоки ──────────────────────────────
 
@@ -21,7 +21,7 @@ function SectionHeader({ icon, title, count }) {
         </span>
       </div>
       {count > 0 && (
-        <span className="text-xs font-bold px-2 py-1 rounded-full text-white" style={{ background: '#34C759' }}>
+        <span className="text-xs font-bold px-2 py-1 rounded-full text-white" style={{ background: 'var(--color-primary)' }}>
           +{count}
         </span>
       )}
@@ -37,7 +37,7 @@ function EmptySection({ text }) {
 
 function StarIcon() {
   return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="#F0C14B" stroke="none">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="var(--color-star)" stroke="none">
       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
     </svg>
   )
@@ -59,14 +59,14 @@ function GuideSelectCard({ guide, selected, onToggle }) {
       <div className="flex gap-3 items-center">
         <img src={guide.avatar} alt={guide.name} className="w-11 h-11 rounded-full object-cover flex-shrink-0" />
         <div className="flex-1 min-w-0">
-          <p className="font-bold text-[14px]" style={{ color: selected ? '#fff' : 'var(--color-text)' }}>{guide.name}</p>
+          <p className="font-bold text-[14px]" style={{ color: selected ? 'var(--color-white)' : 'var(--color-text)' }}>{guide.name}</p>
           <p className="text-xs mt-0.5" style={{ color: selected ? 'rgba(255,255,255,0.7)' : 'var(--color-text-secondary)' }}>
             {guide.specialization} · {guide.experience}
           </p>
           <div className="flex items-center gap-1 mt-1">
             {guide.languages.slice(0, 2).map(l => (
               <span key={l} className="text-[10px] px-1.5 py-0.5 rounded-full"
-                style={{ background: selected ? 'rgba(255,255,255,0.2)' : 'var(--color-bg-secondary)', color: selected ? '#fff' : 'var(--color-text-secondary)' }}>
+                style={{ background: selected ? 'rgba(255,255,255,0.2)' : 'var(--color-bg-secondary)', color: selected ? 'var(--color-white)' : 'var(--color-text-secondary)' }}>
                 {l}
               </span>
             ))}
@@ -75,9 +75,9 @@ function GuideSelectCard({ guide, selected, onToggle }) {
         <div className="flex flex-col items-end gap-1">
           <div className="flex items-center gap-1">
             <StarIcon />
-            <span className="text-xs font-bold" style={{ color: selected ? '#F0C14B' : 'var(--color-text)' }}>{guide.rating}</span>
+            <span className="text-xs font-bold" style={{ color: selected ? 'var(--color-star)' : 'var(--color-text)' }}>{guide.rating}</span>
           </div>
-          <span className="text-sm font-bold" style={{ color: selected ? '#fff' : 'var(--color-text)' }}>
+          <span className="text-sm font-bold" style={{ color: selected ? 'var(--color-white)' : 'var(--color-text)' }}>
             {guide.price.toLocaleString()} тг
           </span>
           <span className="text-[10px]" style={{ color: selected ? 'rgba(255,255,255,0.6)' : 'var(--color-text-secondary)' }}>/чел</span>
@@ -149,7 +149,7 @@ export default function TripBuilderPage() {
     )
   }
 
-  if (!route) return null
+  if (!route) return <p className="page">Маршрут недоступен</p>
 
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--color-bg)' }}>
@@ -246,7 +246,7 @@ export default function TripBuilderPage() {
       <div className="flex-shrink-0 px-5 pb-6 pt-4"
         style={{ background: 'var(--color-bg)', borderTop: '1px solid var(--color-bg-secondary)' }}>
         {error && (
-          <p className="text-sm text-center mb-2" style={{ color: '#FF3B30' }}>{error}</p>
+          <p className="text-sm text-center mb-2" style={{ color: 'var(--color-danger)' }}>{error}</p>
         )}
         <div className="flex items-center justify-between mb-3">
           <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Итого:</span>
@@ -260,7 +260,7 @@ export default function TripBuilderPage() {
           className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer transition-opacity active:scale-[0.98]"
           style={{
             background: total > 0 ? 'var(--color-primary)' : 'var(--color-bg-secondary)',
-            color: total > 0 ? '#fff' : 'var(--color-text-secondary)',
+            color: total > 0 ? 'var(--color-white)' : 'var(--color-text-secondary)',
             opacity: creating ? 0.7 : 1,
           }}
         >

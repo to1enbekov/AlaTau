@@ -1,52 +1,62 @@
-import { useState } from 'react'
-import PageHeader from '../components/layout/PageHeader'
+import { useEffect, useState } from 'react'
+import Guide from '../components/marketplace/GuideCard'
+import Equipment from '../components/marketplace/EquipmentCard'
+import Transfer from '../components/marketplace/TransferCard'
+import Housing from '../components/marketplace/HousingCard'
+import Detail from '../components/marketplace/MarketplaceDetailModal'
+import { getGuides, getEquipment, getTransfers, getHousing, recordMarketLead } from '../services/marketplace'
+import { guides } from '../data/guides'
+import { equipment } from '../data/equipment'
+import { transfers } from '../data/transfers'
+import { housing } from '../data/housing'
+import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-import { recordMarketLead } from '../services/marketplace'
-
+const catalog = {
+  guides: ['Гиды', Guide, 'guide', getGuides, guides],
+  equipment: ['Снаряжение', Equipment, 'item', getEquipment, equipment],
+  transfers: ['Трансферы', Transfer, 'transfer', getTransfers, transfers],
+  housing: ['Жильё', Housing, 'housing', getHousing, housing],
+}
 export default function MarketplacePage() {
-  const [clicked, setClicked] = useState(false)
   const { user } = useAuth()
-
-  const handleClick = async () => {
-    setClicked(true)
-    await recordMarketLead(user?.id)
-    setTimeout(() => {
-      alert("Спасибо за интерес! Мы свяжемся с вами в Telegram, как только раздел заработает.")
-    }, 300)
-  }
-
+  const [category, choose] = useState('guides'),
+    [item, select] = useState(),
+    [rows, set] = useState({}),
+    [lead, mark] = useState(false)
+  const [, Card, prop, load, examples] = catalog[category]
+  useEffect(() => {
+    if (supabase)
+      load()
+        .then((items) => set((old) => ({ ...old, [category]: items })))
+        .catch(console.error)
+  }, [load, category])
   return (
-    <div className="h-full flex flex-col pt-4">
-      <PageHeader title="Маркет" subtitle="Аренда экипировки и жилья" />
-      
-      <div className="flex-1 px-5 flex flex-col items-center justify-center pb-20">
-        <div className="w-24 h-24 mb-6 relative">
-          <div className="absolute inset-0 bg-green-500 rounded-full blur-xl opacity-20"></div>
-          <div className="relative w-full h-full rounded-full flex items-center justify-center" style={{ background: 'var(--color-bg-secondary)' }}>
-            <span className="text-4xl">🏕️</span>
-          </div>
-        </div>
-
-        <h2 className="text-2xl font-bold text-center mb-3" style={{ color: 'var(--color-text)' }}>
-          Скоро запуск!
-        </h2>
-        <p className="text-center text-sm mb-8 max-w-xs leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-          Мы готовим для вас удобный маркетплейс палаток, рюкзаков, трансферов и глэмпингов.
-        </p>
-
+    <main className="page stack">
+      <h1>Услуги</h1>
+      <div className="chips">
+        {Object.entries(catalog).map(([k, [label]]) => (
+          <button key={k} className={'btn ' + (k === category ? 'tint' : '')} onClick={() => choose(k)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <small>Учебный каталог · оплата имитируется. Проверьте наличие услуг у организатора.</small>
+      {(rows[category] || examples).map((row) => (
+        <Card key={row.id} {...{ [prop]: row }} onClick={() => select(row)} />
+      ))}
+      {item && <Detail item={item} category={category} onClose={() => select(null)} />}
+      {user && (
         <button
-          onClick={handleClick}
-          disabled={clicked}
-          className="w-full max-w-xs py-4 rounded-2xl text-base font-bold text-white border-none cursor-pointer transition-all active:scale-95"
-          style={{
-            background: clicked ? 'var(--color-bg-secondary)' : '#34C759',
-            color: clicked ? 'var(--color-text-secondary)' : '#fff',
-            boxShadow: clicked ? 'none' : '0 8px 16px rgba(52, 199, 89, 0.25)'
+          className="btn"
+          disabled={lead}
+          onClick={async () => {
+            await recordMarketLead(user.id)
+            mark(true)
           }}
         >
-          {clicked ? 'Вы в списке ожидания!' : 'Сообщить мне о запуске'}
+          {lead ? 'Интерес отмечен' : 'Сообщить о запуске'}
         </button>
-      </div>
-    </div>
+      )}
+    </main>
   )
 }

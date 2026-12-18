@@ -38,8 +38,8 @@ export default function ChallengesPage() {
               </div>
               <div className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>очков получено</div>
             </div>
-            <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: '#E8F5E9' }}>
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34C759" strokeWidth="2">
+            <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: 'var(--color-legacy-e8f5e9)' }}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2">
                 <path d="M6 9H4.5a2.5 2.5 0 010-5H6" />
                 <path d="M18 9h1.5a2.5 2.5 0 000-5H18" />
                 <path d="M4 22h16" />
@@ -50,13 +50,13 @@ export default function ChallengesPage() {
             </div>
           </div>
           <div className="w-full rounded-full overflow-hidden" style={{ height: '10px', background: 'var(--color-bg-secondary)' }}>
-            <div className="h-full rounded-full transition-all duration-500" style={{ width: `${percent}%`, background: '#34C759' }} />
+            <div className="h-full rounded-full transition-all duration-500" style={{ width: `${percent}%`, background: 'var(--color-primary)' }} />
           </div>
           <div className="flex justify-between mt-3">
             <span className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
               {user?.level_name || 'Новичок'}
             </span>
-            <span className="text-xs font-medium" style={{ color: '#34C759' }}>{percent}%</span>
+            <span className="text-xs font-medium" style={{ color: 'var(--color-primary)' }}>{percent}%</span>
           </div>
         </div>
       </div>

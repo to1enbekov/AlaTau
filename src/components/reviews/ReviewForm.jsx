@@ -8,8 +8,8 @@ function StarPicker({ value, onChange }) {
         <button key={i} onClick={() => onChange(i)}
           className="border-none bg-transparent cursor-pointer p-1 active:scale-110 transition-transform">
           <svg width="28" height="28" viewBox="0 0 24 24"
-            fill={i <= value ? '#F0C14B' : 'none'}
-            stroke={i <= value ? '#F0C14B' : 'var(--color-text-secondary)'}
+            fill={i <= value ? 'var(--color-star)' : 'none'}
+            stroke={i <= value ? 'var(--color-star)' : 'var(--color-text-secondary)'}
             strokeWidth="1.5">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
           </svg>
@@ -44,7 +44,7 @@ export default function ReviewForm({ userId, tripId, reviewableType, reviewableI
   if (done) {
     return (
       <div className="rounded-2xl p-5 text-center" style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}>
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#34C759" strokeWidth="2" className="mx-auto mb-2">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" className="mx-auto mb-2">
           <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
         </svg>
         <p className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>Спасибо за отзыв!</p>
@@ -74,7 +74,7 @@ export default function ReviewForm({ userId, tripId, reviewableType, reviewableI
       />
 
       {error && (
-        <p className="text-xs font-medium" style={{ color: '#FF3B30' }}>{error}</p>
+        <p className="text-xs font-medium" style={{ color: 'var(--color-danger)' }}>{error}</p>
       )}
 
       <div className="flex gap-3">
@@ -87,7 +87,7 @@ export default function ReviewForm({ userId, tripId, reviewableType, reviewableI
         )}
         <button onClick={handleSubmit} disabled={saving}
           className="flex-1 py-3 rounded-xl text-sm font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
-          style={{ background: saving ? 'var(--color-bg-secondary)' : '#34C759', color: saving ? 'var(--color-text-secondary)' : '#fff' }}>
+          style={{ background: saving ? 'var(--color-bg-secondary)' : 'var(--color-primary)', color: saving ? 'var(--color-text-secondary)' : 'var(--color-white)' }}>
           {saving ? 'Отправка...' : 'Отправить'}
         </button>
       </div>

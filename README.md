@@ -1,16 +1,58 @@
-# React + Vite
+# AlaTau · Горы Алматы
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Сайт](https://alatau-diploma-nurdos.vercel.app/) · [Открыть карту](https://alatau-diploma-nurdos.vercel.app/app) · [Android APK и SHA-256](https://github.com/to1enbekov/AlaTau/releases/latest) · [История работы](PROGRESS.md)
 
-Currently, two official plugins are available:
+**RU** · Мобильная платформа для безопасности горного туризма в окрестностях Алматы. Туристы отмечают опасности и сверяют наблюдения, группа видит участников и контролирует время возвращения. При происшествии можно продиктовать координаты, открыть набор 112 или подготовить SMS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Қазақша** · Алматы тауларындағы қауіпсіздікке арналған мобильді платформа. Туристер қауіп туралы хабарлап, басқа адамдардың мәліметтерін тексереді. Топ мүшелері бір-бірінің орнын және қайту уақытын бақылайды. Төтенше жағдайда координаттарды оқып беруге, 112 нөмірін теруге немесе SMS дайындауға болады.
 
-## React Compiler
+**English** · A mobile platform for mountain tourism safety near Almaty. Hikers report hazards, check observations and coordinate their return. The SOS screen displays coordinates and opens the phone dialler or an SMS draft.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> **Учебная версия.** В опубликованной сборке нет подключения к Supabase. Данные на одном устройстве не видны другим людям. Сигнал SOS не уходит спасателям и контактам. При угрозе жизни звоните [112](https://www.gov.kz/memleket/entities/emer/press/news/details/438709?lang=ru). Демо изолировано от вызовов, SMS и отправки событий.
+> **Демо нұсқа.** Бұл нұсқада SOS жіберілмейді. Қауіп төнсе, 112 нөміріне қоңырау шалыңыз.
+> **Training build.** No remote SOS delivery. In an emergency in Kazakhstan call 112 directly.
 
-## Expanding the ESLint configuration
+<img width="29%" alt="Карта с учебным камнепадом" src="docs/screenshots/light/rockfall.webp"> <img width="29%" alt="Группа и предупреждение об отставании" src="docs/screenshots/dark/group-split.webp"> <img width="29%" alt="Учебная тревога" src="docs/screenshots/light/sos-event.webp">
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Показ за минуту
+
+1. Откройте сайт при наличии сети, дождитесь первой загрузки. Для автономного показа заранее перезагрузите страницу без сети. В APK ресурсы входят в сборку.
+2. Нажмите **Демо** на лендинге или в профиле. На карте четыре участника. Нажмите паузу для ручного показа и используйте кнопку перехода вперёд.
+3. На втором этапе откройте **Группу**. Дана отстаёт. На третьем и четвёртом этапах вернитесь на карту, откройте отметку камнепада и оценку в **Маршрутах**.
+4. На пятом этапе откройте **SOS**. На шестом проверьте журнал в чате группы. Седьмой завершает поход. Повтор запускается круговой стрелкой. Выход из демо возвращает обычный режим.
+
+## Состав
+
+- Карта с рельефом и локальная схема, 13 типов отметок, голосование, сроки актуальности, репутация и модерация. Источники треков и ограничения описаны в [DATA](docs/DATA.md).
+- Походы, приглашения, контрольные точки, чеклист, чат, сбор и предупреждения. Для совместной работы требуются Supabase, участники с аккаунтами и согласие на передачу GPS.
+- SOS с удержанием три секунды, отмена, DD и DMS, шесть памяток. Доставка в группу, Web Push и Telegram требуют отдельной настройки.
+- Прогноз по высотам, [объяснимый индекс риска](docs/RISK_MODEL.md), помощник с локальными правилами и опциональной моделью. Запись собственного пути и выгрузка GPX.
+- Каталог, гиды, снаряжение, транспорт, жильё, афиша, челленджи, отзывы и кабинет продавца доступны через маршруты и профиль. Исходные примеры услуг и оплаты демонстрационные. Основные новые экраны поддерживают русский, казахский и английский. Унаследованные разделы преимущественно на русском.
+
+## Запуск · Іске қосу · Quick start
+
+Node.js 22, npm. Для локального показа ключи не нужны. Кілтсіз іске қосуға болады. No credentials required for the demo.
+
+```sh
+npm ci
+npm run dev
+```
+
+Для проверки установки и работы без сети используйте production-сборку.
+
+```sh
+npm run lint
+npm test
+npm run build
+npx playwright install chromium webkit
+npm run e2e
+npm run preview -- --host 127.0.0.1 --port 4175
+```
+
+## Технологии и материалы
+
+React 19, Vite, Tailwind, Motion, i18next, MapLibre, Three.js, React Three Fiber, Workbox, IndexedDB, Capacitor, Supabase Auth, PostGIS, Storage, Realtime, Deno, GitHub Actions и Vercel. Геоданные © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), OpenFreeMap, Mapzen Terrain Tiles. Прогноз [Open-Meteo](https://open-meteo.com/).
+
+[Установка и облако](docs/SETUP.md) · [Архитектура](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Что проверить](docs/TO_VERIFY.md) · [Развитие](docs/FUTURE.md) · [Аудит](docs/AUDIT.md) · [План](docs/PLAN.md) · [Lighthouse](docs/lighthouse/README.md) · [Светлая тема](docs/screenshots/light) · [Тёмная тема](docs/screenshots/dark)
+
+Основано на [Suleimen05/AlaTau](https://github.com/Suleimen05/AlaTau), исходная ревизия 5275f7f. Разработка ведётся в публичном форке.

@@ -1,0 +1,224 @@
+import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Camera, MapPin, LocateFixed } from 'lucide-react'
+import Sheet from './Sheet'
+import { attempt, useTrail, locate, uid, remote, notify, now } from './state'
+import { levels, ttl, label, compress } from './hazards'
+import { submit } from './dispatch'
+import { distance, trailDistance } from './geo'
+import { byId } from './tracks'
+function Form({ draft, update, close, pick }) {
+  const { t } = useTranslation(),
+    [busy, wait] = useState(false)
+  const { kind, severity, description, point, file } = draft
+  const change = (v) => update({ ...draft, ...v })
+  async function send() {
+    wait(true)
+    try {
+      const gps = await locate(),
+        p = point || gps
+      if (distance(gps, p) > 500) throw Error(t('range'))
+      const data = {
+        photoAI: !!file && !!draft.photoAI,
+        id: crypto.randomUUID(),
+        kind,
+        severity,
+        description,
+        lon: p.lon,
+        lat: p.lat,
+        gpsLon: gps.lon,
+        gpsLat: gps.lat,
+        altitude: p.altitude ?? gps.altitude,
+        created_at: now(),
+      }
+      const result = await submit('report', data, await compress(file))
+      close()
+      notify(t(result))
+    } finally {
+      wait(false)
+    }
+  }
+  return (
+    <Sheet title={t('reportTitle')} close={close}>
+      <div className="chips">
+        {Object.keys(ttl).map((k) => (
+          <button
+            className={'btn ' + (k === kind ? 'tint' : '')}
+            key={k}
+            onClick={() => change({ kind: k, severity: ['spring', 'signal', 'shelter'].includes(k) ? 1 : 3 })}
+          >
+            {t(label(k))}
+          </button>
+        ))}
+      </div>
+      <div className="row">
+        <button className={'btn grow ' + (!point ? 'tint' : '')} onClick={() => change({ point: null })}>
+          <LocateFixed size={18} /> GPS
+        </button>
+        <button className={'btn grow ' + (point ? 'tint' : '')} onClick={pick}>
+          <MapPin size={18} />
+          {point ? point.lat.toFixed(4) + ', ' + point.lon.toFixed(4) : t('point')}
+        </button>
+      </div>
+      <label>
+        {t('severity')}
+        <select
+          className="w-full mt-2"
+          value={severity}
+          onChange={(e) => change({ severity: +e.target.value })}
+        >
+          {levels.map((k, i) => (
+            <option key={k} value={i + 1}>
+              {t(k)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <textarea
+        maxLength={600}
+        aria-label={t('description')}
+        placeholder={t('description')}
+        value={description}
+        onChange={(e) => change({ description: e.target.value })}
+      />
+      <label className="btn">
+        <Camera />
+        {file?.name || t('photo')}
+        <input
+          type="file"
+          className="sr-only"
+          accept="image/*"
+          onChange={(e) => {
+            change({ photoAI: false, file: e.target.files[0] })
+          }}
+        />
+      </label>
+      {file && remote() && (
+        <label className="row">
+          <input
+            type="checkbox"
+            checked={!!draft.photoAI}
+            onChange={(e) => change({ photoAI: e.target.checked })}
+          />
+          {t('photoConsent')}
+        </label>
+      )}
+      <small>
+        {t('range')} · {t('photo')} → {t('review')}
+      </small>
+      <button className="btn primary" disabled={!kind || busy} onClick={() => attempt(send)}>
+        {busy ? '…' : t('send')}
+      </button>
+    </Sheet>
+  )
+}
+export function Photo({ photo }) {
+  const [url, setURL] = useState('')
+  useEffect(() => {
+    if (photo && remote())
+      remote()
+        .storage.from('hazards')
+        .createSignedUrl(photo, 120)
+        .then(({ data }) => setURL(data?.signedUrl))
+  }, [photo])
+  const src = remote() ? url : photo
+  return src ? <img src={src} alt="" className="w-full rounded-xl" /> : null
+}
+export default function Reports({ sheet, show, focus, reports }) {
+  const s = useTrail(),
+    { t } = useTranslation(),
+    [along, filter] = useState(true)
+  const initial = { kind: '', severity: 3, point: null, description: '' }
+  const [draft, update] = useState(initial)
+  const close = () => {
+    update(initial)
+    show('')
+  }
+  if (sheet === 'pick')
+    return (
+      <button className="btn glass pick" onClick={close}>
+        {t('selectPoint')} · {t('cancel')}
+      </button>
+    )
+  if (sheet === 'report')
+    return <Form draft={draft} update={update} close={close} pick={() => show('pick')} />
+  if (sheet === 'placed')
+    return (
+      <Form
+        draft={{ ...draft, point: focus }}
+        update={(v) => {
+          update(v)
+          show('report')
+        }}
+        close={close}
+        pick={() => show('pick')}
+      />
+    )
+  if (sheet === 'near') {
+    const list = reports.filter((r) =>
+      along ? trailDistance(r, byId(s.trackId).line) < 300 : !s.gps || distance(r, s.gps) < 5000,
+    )
+    return (
+      <Sheet title={t('hazards')} close={close}>
+        <div className="row">
+          <button className={'btn grow ' + (along ? 'tint' : '')} onClick={() => filter(true)}>
+            {t('along')}
+          </button>
+          <button
+            className={'btn grow ' + (!along ? 'tint' : '')}
+            onClick={() =>
+              attempt(async () => {
+                await locate()
+                filter(false)
+              })
+            }
+          >
+            {t('near')} · 5 km
+          </button>
+        </div>
+        {!list.length && <p>{t('noReports')}</p>}
+        {list.map((p) => (
+          <button className="btn spread" key={p.id} onClick={() => show(p)}>
+            {t(label(p.kind))}
+            <small>{t(p.status)}</small>
+          </button>
+        ))}
+      </Sheet>
+    )
+  }
+  if (!sheet?.kind) return null
+  const p = sheet
+  return (
+    <Sheet title={t(label(p.kind))} close={close}>
+      <b>
+        {t(levels[p.severity - 1])} · {t(p.status)}
+      </b>
+      <p>{p.description}</p>
+      <Photo photo={p.photo} />
+      <small>
+        {new Date(p.created_at).toLocaleString()} · {p.lat.toFixed(5)}, {p.lon.toFixed(5)} ·{' '}
+        {p.altitude ?? '—'} m
+      </small>
+      {uid() !== p.user_id &&
+        !p.voted &&
+        !p.moderated &&
+        [true, false].map((yes) => (
+          <button
+            className="btn"
+            key={String(yes)}
+            onClick={() =>
+              attempt(async () => {
+                const gps = await locate()
+                if (distance(p, gps) > 500) throw Error(t('range'))
+                const msg = await submit('vote', { rid: p.id, yes, x: gps.lon, y: gps.lat })
+                close()
+                notify(t(msg))
+              })
+            }
+          >
+            {t(yes ? 'present' : 'gone')}
+          </button>
+        ))}
+    </Sheet>
+  )
+}

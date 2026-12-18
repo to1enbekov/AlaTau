@@ -1,0 +1,33 @@
+import 'fake-indexeddb/auto'
+import { it, expect } from 'vitest'
+import { pending, drain, enqueue } from '../src/trail/outbox'
+it('isolates accounts, retries with backoff and never duplicates a successful send', async () => {
+  await enqueue('a', 'checkins', { id: 'a' })
+  await enqueue('b', 'group_messages', { id: 'b' })
+  const time = Date.now()
+  await drain(
+    'a',
+    async () => {
+      throw Error('offline')
+    },
+    time,
+  )
+  let sent = 0
+  await drain('a', async () => sent++, time + 500)
+  expect(sent).toBe(0)
+  await drain('a', async () => sent++, time + 6000)
+  await drain('a', async () => sent++, time + 7000)
+  expect(sent).toBe(1)
+  expect(await pending('b')).toHaveLength(1)
+})
+it('retains server rejections and orders cancellation after SOS', async () => {
+  await enqueue('c', 'sos_events', { id: '1' })
+  await enqueue('c', 'cancel', { id: '1' })
+  const calls = []
+  await drain('c', async (row) => {
+    calls.push(row.type)
+    throw { code: '42501', message: 'denied' }
+  })
+  expect(calls).toEqual(['sos_events'])
+  expect((await pending('c'))[0].failed).toBe('denied')
+})

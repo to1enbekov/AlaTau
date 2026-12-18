@@ -1,6 +1,12 @@
+import { routes } from '../data/routes'
+import { guides } from '../data/guides'
 import { supabase } from '../lib/supabase'
 
 export async function getRoute(routeId) {
+  if(!supabase){
+    const route=routes.find(r=>String(r.id)===routeId)
+    return route?{...route,images_json:[route.image]}:null
+  }
   const { data, error } = await supabase
     .from('routes').select('*').eq('id', routeId).single()
   if (error) throw error
@@ -8,6 +14,7 @@ export async function getRoute(routeId) {
 }
 
 export async function getGuidesForRoute(routeId) {
+  if(!supabase)return guides
   const { data, error } = await supabase
     .from('guides')
     .select('*')
