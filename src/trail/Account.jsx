@@ -1,3 +1,4 @@
+import { Segments } from './Widgets'
 import i18n from '../i18n'
 import { appOrigin } from './links'
 import { useEffect, useRef, useState } from 'react'
@@ -110,23 +111,17 @@ export function Personal() {
         </h2>
         <label>
           {t('experience')}{' '}
-          <select
+          <Segments
+            title={t('experience')}
+            items={['low', 'medium', 'high'].map((k, i) => [i, t(k)])}
             value={s.profile.experience ?? 1}
-            onChange={(e) =>
+            onChange={(experience) =>
               attempt(async () => {
-                await unwrap(
-                  db.from('hiking_preferences').upsert({ user_id: uid(), experience: +e.target.value }),
-                )
+                await unwrap(db.from('hiking_preferences').upsert({ user_id: uid(), experience }))
                 await refresh()
               })
             }
-          >
-            {['low', 'medium', 'high'].map((k, i) => (
-              <option key={k} value={i}>
-                {t(k)}
-              </option>
-            ))}
-          </select>
+          />
         </label>
         <button className="btn" onClick={() => attempt(push)}>
           {t('push')}

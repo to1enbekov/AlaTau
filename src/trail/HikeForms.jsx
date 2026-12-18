@@ -1,3 +1,5 @@
+import { Picker, Stepper } from './Widgets'
+import { Bell } from 'lucide-react'
 import TimePicker from './TimePicker'
 import { clock, dateTime } from '../trail/format'
 import { appOrigin } from './links'
@@ -63,23 +65,16 @@ export function Setup({ token, done }) {
             {t('groupName')}
             <input name="title" required maxLength={90} placeholder="AlaTau" />
           </label>
-          <label className="stack">
-            {t('track')}
-            <select
-              name="track"
-              value={track}
-              onChange={(e) => {
-                pick(e.target.value)
-                change(planTime(byId(e.target.value), starts))
-              }}
-            >
-              {tracks.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.title}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Picker
+            name="track"
+            title={t('track')}
+            value={track}
+            items={tracks.map((r) => [r.id, r.title])}
+            onChange={(v) => {
+              pick(v)
+              change(planTime(byId(v), starts))
+            }}
+          />
           {['starts', 'deadline'].map((k, i) => (
             <TimePicker
               key={k}
@@ -97,21 +92,8 @@ export function Setup({ token, done }) {
               {t(parseWall(deadline) > sunset ? 'overSun' : 'sunWarning')}
             </p>
           )}
-          <div className="row">
-            {['threshold', 'buffer'].map((k, i) => (
-              <label key={k} className="grow">
-                {t(k)}
-                <input
-                  name={k}
-                  required
-                  type="number"
-                  min={i ? 0 : 50}
-                  max={i ? 180 : 5000}
-                  defaultValue={i ? 15 : 300}
-                />
-              </label>
-            ))}
-          </div>
+          <Stepper name="threshold" title={t('threshold')} initial={300} />
+          <Stepper name="buffer" title={t('buffer')} initial={15} min={0} max={180} step={5} />
         </>
       )}
       {(!remote() || !s.userId) && <small>{t(!remote() ? 'guest' : 'authRequired')}</small>}
@@ -134,14 +116,21 @@ export function Chat({ g, leader }) {
   return (
     <section className="panel stack">
       <h2>{t('chat')}</h2>
-      {s.messages.slice(-18).map((m) => (
-        <div key={m.id} className={m.rally ? 'alert' : ''}>
-          <small>
-            {s.members.find((x) => x.user_id === m.user_id)?.name} · {clock(m.created_at)}
-          </small>
-          <p>{m.event ? t(m.event) : m.body}</p>
-        </div>
-      ))}
+      {s.messages.slice(-18).map((m) =>
+        m.event ? (
+          <div key={m.id} className="systemEvent">
+            <Bell size={15} />
+            {t(m.event)} · {clock(m.created_at)}
+          </div>
+        ) : (
+          <div key={m.id} className={m.rally ? 'alert' : ''}>
+            <small>
+              {s.members.find((x) => x.user_id === m.user_id)?.name} · {clock(m.created_at)}
+            </small>
+            <p>{m.body}</p>
+          </div>
+        ),
+      )}
       <div className="chips">
         {['ok', 'rest', 'help', 'slow'].map((k) => (
           <button className="btn" key={k} onClick={() => attempt(() => post(t(k)))}>

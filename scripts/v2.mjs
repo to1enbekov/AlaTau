@@ -20,7 +20,8 @@ try {
       serviceWorkers: 'block',
       baseURL: process.env.SCREEN_URL || 'http://127.0.0.1:5173',
     })
-    p.setDefaultTimeout(12000)
+    p.setDefaultTimeout(15000)
+    await p.addInitScript(() => Object.defineProperty(window, 'WebGL2RenderingContext', { value: undefined }))
     p.on('pageerror', (e) => errors.push(e.message))
     const btn = (name) => p.getByRole('button', { name, exact: true })
     async function open(path, demo = false) {
@@ -47,7 +48,7 @@ try {
       await sharp(img)
         .webp({ quality: 87 })
         .toFile(root + '/' + theme + '-' + id + '.webp')
-      panels.push(await sharp(img).resize(210, 454).png().toBuffer())
+      panels.push(await sharp(img).resize(145, 313).png().toBuffer())
     }
     if (phase === 'P0') {
       await open('/app/routes')
@@ -89,6 +90,54 @@ try {
       await btn('Дальше').click()
       await shot('lag', '.panel:nth-of-type(2)')
     }
+    if (phase === 'P3' || phase === 'P5' || phase === 'preview') {
+      await open('/app', true)
+      await p.waitForTimeout(300)
+      await btn('Дальше').click()
+      await shot('map')
+      await btn('Дальше').click()
+      await shot('rockfall')
+      await btn('Сообщить').click()
+      await p.getByRole('dialog').getByRole('button', { name: 'Камнепад', exact: true }).click()
+      await shot('report')
+      await btn('Закрыть').click()
+
+      const tab = (name) => p.locator('.tabs').getByText(name, { exact: true }).click()
+      await tab('Группа')
+      await p.locator('.member').first().waitFor()
+      await shot('group')
+      await shot('members', '.member:nth-child(4)')
+      await shot('chat', '.systemEvent')
+      await tab('Профиль')
+      await p.locator('.statsGrid').waitFor()
+      await shot('profile')
+      await shot('settings', '.preferences')
+      await open('/app/group')
+      await shot('create')
+      if (phase === 'P5') {
+        await open('/admin', true)
+        await shot('moderation')
+        await open('/app/routes', true)
+        await shot('risk', '.riskBand')
+        await open('/app/sos', true)
+        await shot('sos')
+        await open('/catalog')
+        await shot('catalog')
+      }
+      if (phase === 'preview') {
+        await open('/app/sos', true)
+        await shot('sos')
+        await p.close()
+        continue
+      }
+      await open('/')
+      await shot('hero')
+      await shot('devices', '.pillars')
+      await p.locator('#faq').scrollIntoViewIfNeeded()
+      await p.locator('.explore').waitFor()
+      await p.locator('#faq summary').first().click()
+      await shot('faq', '#faq')
+    }
     // scenes
     await p.close()
   }
@@ -98,13 +147,13 @@ try {
 const cols = Math.min(6, panels.length / 2)
 await sharp({
   create: {
-    width: cols * 214,
-    height: Math.ceil(panels.length / cols) * 458,
+    width: cols * 148,
+    height: Math.ceil(panels.length / cols) * 316,
     channels: 3,
     background: '#a8b3b1',
   },
 })
-  .composite(panels.map((input, i) => ({ input, left: (i % cols) * 214, top: Math.floor(i / cols) * 458 })))
+  .composite(panels.map((input, i) => ({ input, left: (i % cols) * 148, top: Math.floor(i / cols) * 316 })))
   .png()
   .toFile('../' + phase + '.png')
 if (errors.length) throw Error(JSON.stringify(errors))

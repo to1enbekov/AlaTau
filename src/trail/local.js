@@ -12,9 +12,13 @@ export function updateLocal(change) {
   const run = writes.then(async () => {
     if (uid() !== 'local') throw Error('Session changed')
     const patch = change(get())
-    const { groups, selected, points, members, checks, messages, sos, reports } = { ...get(), ...patch }
+    const { groups, selected, points, members, checks, messages, sos, reports, contacts, medical, profile } =
+      { ...get(), ...patch }
     await saveSnapshot('local', {
       groups,
+      contacts,
+      medical,
+      profile,
       selected,
       points,
       members,

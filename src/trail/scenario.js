@@ -35,6 +35,12 @@ export function setup(base) {
     reports: [],
     alerts: [],
     sos: [],
+    profile: { score: 78, experience: 2 },
+    history: tracks.slice(1, 3).map((track, i) => ({
+      track: track.id,
+      id: 'past' + i,
+      returned_at: time(base, -86400 * (7 + i * 5)),
+    })),
     trackId: 'furmanov',
     queue: [],
     sharing: false,
@@ -46,8 +52,11 @@ export function setup(base) {
 export function frame(t, base, previous) {
   const stage = Math.min(6, Math.floor(t / 10))
   const positions = ids.map((user_id, i) => {
-    const progress = 0.19 + Math.min(45, t) * 0.012 - (i === 3 && stage >= 1 && stage < 5 ? 0.135 : i * 0.006)
+    const lead = 0.19 + Math.min(t, 40) * 0.013
+    const progress =
+      i === 3 ? Math.min(lead - 0.018, 0.189 + Math.max(0, Math.min(40, t) - 10) * 0.012) : lead - i * 0.004
     return {
+      progress,
       user_id,
       ...onTrack(tracks[0], progress),
       battery: 91 - i * 9,
@@ -60,10 +69,11 @@ export function frame(t, base, previous) {
   const event = {
     id: 'stone',
     user_id: 'timur',
-    ...onTrack(tracks[0], 0.47),
+    ...onTrack(tracks[0], 0.57),
     kind: 'rockfall',
     severity: 3,
-    description: 'Камни на тропе · DEMO',
+    note: 'demoRocks',
+    description: '',
     status: 'new',
     created_at: time(base, 20),
     expires_at: time(base, 172820),
@@ -98,7 +108,7 @@ export function frame(t, base, previous) {
     for (let i = previous.stage + 1; i <= stage; i++)
       messages.push({
         id: 'step' + i,
-        user_id: i === 4 ? 'dana' : 'me',
+        system: true,
         event: scenes[i],
         created_at: time(base, i * 10),
       })

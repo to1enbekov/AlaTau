@@ -13,6 +13,8 @@ import {
 import { useTranslation } from 'react-i18next'
 import { useTrail, selectTrack, locate, attempt } from './state'
 import { byId, tracks, onTrack } from './tracks'
+import { trailDistance } from './geo'
+import { people } from './pins'
 import Reports from './Reports'
 import Topo from './Topo'
 import Sheet from './Sheet'
@@ -38,7 +40,8 @@ export default function MapPage() {
   const [sheet, show] = useState(''),
     [focus, center] = useState(null)
   const [layers, change] = useState({
-    terrain: !s.demo && !!window.WebGL2RenderingContext,
+    terrain: !!window.WebGL2RenderingContext,
+    tilt: false,
     routes: true,
     hazards: true,
     heat: false,
@@ -48,11 +51,7 @@ export default function MapPage() {
   const pins = [
     { ...onTrack(track, 0), label: t('startPin') },
     { ...onTrack(track, 1), label: track.title },
-    ...s.positions.map((p) => ({
-      ...p,
-      label: s.members.find((m) => m.user_id === p.user_id)?.name || '•',
-      index: s.positions.indexOf(p) + 1,
-    })),
+    ...people(s),
     ...(s.gps && !s.demo ? [{ ...s.gps, label: 'GPS' }] : []),
   ]
   const reports = s.reports.filter(
@@ -62,7 +61,7 @@ export default function MapPage() {
     track,
     layers,
     pins,
-    reports,
+    reports: reports.map((r) => ({ ...r, focused: r.id === 'stone' && [2, 3].includes(s.stage) })),
     focus,
     pick: (p) => {
       center(p)
@@ -116,18 +115,30 @@ export default function MapPage() {
           <button className="btn glass" onClick={() => show('digest')}>
             ✦ {t('digest')}
           </button>
-          <button
-            aria-label={t('GPS')}
-            className="icon glass self-end"
-            onClick={() => attempt(async () => center(await locate()))}
-          >
-            <LocateFixed />
-          </button>
+          <div className="row">
+            {s.network && (
+              <button
+                aria-label={t('tilt')}
+                aria-pressed={layers.tilt}
+                className="icon glass"
+                onClick={() => change({ ...layers, terrain: true, tilt: !layers.tilt })}
+              >
+                {layers.tilt ? '2D' : '3D'}
+              </button>
+            )}
+            <button
+              aria-label={t('GPS')}
+              className="icon glass self-end"
+              onClick={() => attempt(async () => center(await locate()))}
+            >
+              <LocateFixed />
+            </button>
+          </div>
         </div>
         <div className="row">
           <button className="btn glass grow" onClick={() => show('near')}>
             <TriangleAlert size={19} />
-            {t('near')} · {reports.length}
+            {t('near')} · {reports.filter((r) => trailDistance(r, track.line) < 300).length}
           </button>
           <button className="btn primary grow" onClick={() => show('report')}>
             <MapPin size={19} />

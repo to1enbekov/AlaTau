@@ -502,3 +502,238 @@ small,
 .timeWheel {
   position: relative;
 }
+.segments,
+.stepper {
+  display: flex;
+  padding: 3px;
+  background: var(--color-bg-secondary);
+  border-radius: 15px;
+  flex-shrink: 0;
+  gap: 1px;
+}
+.segments button,
+.stepper button {
+  min-height: 44px;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 12px;
+  padding: 2px;
+}
+.segments button[aria-pressed='true'] {
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+  color: var(--forest);
+}
+.stepper button {
+  width: 44px;
+  color: var(--forest);
+}
+.stepper b {
+  width: 48px;
+  text-align: center;
+}
+.hazardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.hazardGrid button {
+  padding: 8px 2px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--color-bg-secondary);
+  font-size: 12px;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+.hazardGrid button[aria-pressed='true'] {
+  outline: 2px solid var(--color-primary);
+  background: var(--mint);
+}
+.hazardGrid .hazardShape {
+  box-shadow: none;
+  width: 29px;
+  height: 29px;
+}
+.sheet header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--panel);
+}
+.sheet .stickySend {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  box-shadow: 0 0 0 6px var(--panel);
+}
+.member {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid var(--edge);
+  padding-block: 8px;
+}
+.member .face {
+  width: 42px;
+  height: 42px;
+}
+.member small {
+  font-size: 12px;
+}
+.member .row {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.statTag {
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+  background: var(--mint);
+  color: var(--forest);
+  border-radius: 12px;
+  padding: 4px 9px;
+}
+.statTag.warn {
+  background: var(--color-yellow);
+  color: var(--ink);
+}
+.systemEvent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 4px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+.checkRail {
+  display: flex;
+  overflow: auto;
+  gap: 8px;
+}
+.checkRail > div {
+  flex: 1;
+  min-width: 96px;
+  text-align: center;
+}
+.checkRail button {
+  display: flex;
+  flex-direction: column;
+  border-top: 4px solid var(--edge);
+  font-size: 13px;
+}
+.checkRail .passed {
+  border-top-color: var(--color-primary);
+}
+.checkRail small {
+  font-size: 11px;
+}
+
+.demoBar {
+  height: calc(100px + env(safe-area-inset-top));
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.demoBar button,
+.demoBar select {
+  color: var(--color-text);
+}
+.demoControls b {
+  color: var(--forest);
+}
+.shell:has(.demoBar) .viewport {
+  height: calc(100% - var(--bar) - 100px - env(safe-area-inset-top));
+}
+.pushStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-card);
+  margin: 1px auto;
+  max-width: 550px;
+  border-radius: 17px;
+  min-height: 46px;
+  font-size: 14px;
+  box-shadow: var(--shadow-card);
+  border-left: 5px solid var(--color-primary);
+  animation: tapIn 0.46s cubic-bezier(0.15, 0.8, 0.2, 1.24);
+}
+.pushStage.stage1,
+.pushStage.stage2,
+.pushStage.stage3 {
+  border-color: var(--color-warning);
+}
+.pushStage.stage4,
+.pushStage.stage5 {
+  border-color: var(--color-danger);
+  color: var(--red);
+}
+@keyframes tapIn {
+  from {
+    opacity: 0.4;
+    transform: translateY(-16px) scale(0.96);
+  }
+}
+
+.person .face {
+  width: 58px;
+  height: 58px;
+  font-size: 21px;
+}
+.person h2,
+.member b {
+  overflow-wrap: anywhere;
+}
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+.statsGrid div {
+  padding: 12px;
+  background: var(--color-bg-secondary);
+  border-radius: 15px;
+  display: grid;
+  gap: 4px;
+}
+.statsGrid b {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.preferences summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.preferences summary::after {
+  content: '›';
+  margin-left: auto;
+  font-size: 25px;
+  color: var(--muted);
+}
+.preferences summary > svg,
+.preferences .row > svg:not(.btn svg) {
+  padding: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--snow);
+  background: var(--color-info);
+}
+.preferences details:first-of-type svg {
+  background: var(--color-danger);
+}
+.preferences details:nth-of-type(2) svg {
+  background: var(--trail-line);
+}

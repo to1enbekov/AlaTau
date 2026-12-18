@@ -1,4 +1,73 @@
 export const phrases = {
+  crowdsourcing: ['Краудсорсинг', 'Краудсорсинг', 'Crowdsourcing'],
+  coordination: ['Координация групп', 'Топтарды үйлестіру', 'Group coordination'],
+  difference: ['Чем AlaTau отличается', 'AlaTau ерекшелігі', 'What makes AlaTau different'],
+  differenceText: [
+    'Отметка на тропе меняет оценку маршрута. Если группа разделилась, лидер видит расстояние до отставшего. Контрольное время напоминает, когда пора подтвердить возвращение.',
+    'Соқпақтағы белгі бағыттың тәуекел бағасына әсер етеді. Топ бөлінсе, жетекші артта қалған адамға дейінгі қашықтықты көреді. Бақылау уақыты оралғаныңызды растауды еске салады.',
+    'Trail reports inform the risk score. When a group separates, the leader sees the gap. A return deadline reminds everyone to check in.',
+  ],
+  faq: ['Частые вопросы', 'Жиі қойылатын сұрақтар', 'Frequently asked questions'],
+  faqQ1: [
+    'Нужно ли устанавливать приложение?',
+    'Қолданбаны орнату міндетті ме?',
+    'Do I need to install anything?',
+  ],
+  faqA1: [
+    'Откройте сайт в браузере или Telegram. Для быстрого доступа добавьте PWA на экран «Домой» или скачайте APK для Android.',
+    'Сайтты браузерде немесе Telegram арқылы ашыңыз. Жылдам ашу үшін PWA-ны басты экранға қосыңыз немесе Android үшін APK жүктеңіз.',
+    'Use a browser or Telegram. You can also add the PWA to your home screen or download the Android APK.',
+  ],
+  faqQ2: ['Что доступно без интернета?', 'Интернетсіз не жұмыс істейді?', 'What works offline?'],
+  faqA2: [
+    'Заранее откройте приложение и сохраните маршрут. Схема, трек, памятки и демо останутся на устройстве. Для обмена с группой нужна связь.',
+    'Қолданбаны алдын ала ашып, бағытты сақтаңыз. Сызба, трек, нұсқаулық пен демо құрылғыда қалады. Топпен дерек алмасу үшін желі қажет.',
+    'Open the app and save the route beforehand. The sketch map, track, guides and demo stay on your device. Group updates require a connection.',
+  ],
+  faqQ3: ['SOS вызывает спасателей?', 'SOS құтқарушыларды шақыра ма?', 'Does SOS call rescuers?'],
+  faqA3: [
+    'Нет. При опасности звоните 112 самостоятельно. В демо уведомления имитируются, а в гостевом режиме координаты можно передать по SMS.',
+    'Жоқ. Қауіп төнсе, 112 нөміріне өзіңіз қоңырау шалыңыз. Демода хабарламалар үлгі ретінде көрсетіледі. Қонақ режимінде координаттарды SMS арқылы жібере аласыз.',
+    'No. Call 112 yourself in an emergency. Demo alerts are simulated. As a guest you can send coordinates by SMS.',
+  ],
+  withoutInstall: [
+    'Работает без установки · Браузер и Telegram',
+    'Орнатусыз жұмыс істейді · Браузер және Telegram',
+    'No installation needed · Browser and Telegram',
+  ],
+  simulate: ['Поход за минуту', 'Бір минуттық жорық', 'A hike in one minute'],
+
+  tilt: ['Наклон карты', 'Картаны еңкейту', 'Map tilt'],
+  linkFresh: ['На связи', 'Байланыста', 'Last seen'],
+  leaderDistance: ['До лидера', 'Жетекшіге дейін', 'From leader'],
+  together: ['Вместе', 'Бірге', 'Together'],
+  trainingEvent: ['Событие похода', 'Жорық оқиғасы', 'Hike event'],
+  demoRocks: ['Камни на тропе', 'Соқпақта тастар бар', 'Rocks on the trail'],
+  sampleName: ['Гость', 'Қонақ', 'Guest'],
+  personalData: [
+    'Данные только на этом устройстве. Не вводите сведения на чужом телефоне.',
+    'Деректер тек осы құрылғыда сақталады. Өзгенің телефонына жеке мәлімет енгізбеңіз.',
+    'Stored on this device only. Use your own phone.',
+  ],
+  hikesCount: ['Походы', 'Жорықтар', 'Hikes'],
+  uphill: ['Набор', 'Өрлеу', 'Ascent'],
+  newcomer: ['Новичок', 'Жаңадан бастаушы', 'Newcomer'],
+  explorer: ['Исследователь', 'Зерттеуші', 'Explorer'],
+  expert: ['Знаток троп', 'Жол білгірі', 'Trail expert'],
+  guestAuth: [
+    'Вход временно недоступен. Продолжайте без аккаунта.',
+    'Кіру уақытша қолжетімсіз. Тіркелгісіз жалғастырыңыз.',
+    'Sign-in is temporarily unavailable. Continue as a guest.',
+  ],
+  goodReturn: ['Вернулись благополучно', 'Аман оралды', 'Returned safely'],
+  firstHike: ['Первый поход', 'Алғашқы жорық', 'First hike'],
+  reportBadge: ['Наблюдатель', 'Бақылаушы', 'Observer'],
+  noHistory: [
+    'Здесь появятся завершённые походы.',
+    'Аяқталған жорықтар осы жерде көрінеді.',
+    'Completed hikes will appear here.',
+  ],
+
   sunset: ['Закат', 'Күннің батуы', 'Sunset'],
   sunWarning: [
     'До заката не хватает времени с запасом. Перенесите старт или выберите более короткий маршрут.',

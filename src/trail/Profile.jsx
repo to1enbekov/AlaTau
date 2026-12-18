@@ -1,4 +1,5 @@
-import { dateTime, dateOnly, measure } from '../trail/format'
+import { ProfileCards, GuestDetails, Preferences } from './ProfileCards'
+import { dateTime } from '../trail/format'
 import { appOrigin } from './links'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -8,7 +9,7 @@ import Controls from '../Controls'
 import { useTrail, remote, attempt, unwrap, uid, demoMode } from './state'
 import { useAuth } from '../context/AuthContext'
 import { Telegram, Personal } from './Account'
-import { byId } from './tracks'
+
 export default function Profile() {
   const { t } = useTranslation(),
     { user } = useAuth(),
@@ -35,11 +36,12 @@ export default function Profile() {
         <h1>{t('profile')}</h1>
         <Controls />
       </div>
+      <ProfileCards user={user} />
       <button className="btn primary" onClick={() => demoMode(!s.demo)}>
         {t(s.demo ? 'exitDemo' : 'demo')}
       </button>
       {!db ? (
-        <small>{t(s.demo ? 'demoOnly' : 'guest')}</small>
+        <GuestDetails />
       ) : (
         <>
           {user && join && (
@@ -62,43 +64,12 @@ export default function Profile() {
           </details>
         </>
       )}
-      <section className="panel stack">
-        <h2>{t('settings')}</h2>
-        <label className="row spread">
-          {t('theme')}
-          <select
-            defaultValue={localStorage.getItem('theme') || 'auto'}
-            onChange={(e) => {
-              localStorage.setItem('theme', e.target.value)
-              window.dispatchEvent(new Event('theme'))
-            }}
-          >
-            {['auto', 'light', 'dark'].map((k) => (
-              <option value={k} key={k}>
-                {t(k)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="row spread">
-          GPS
-          <select
-            defaultValue={localStorage.getItem('gpsInterval') || 15}
-            onChange={(e) => localStorage.setItem('gpsInterval', e.target.value)}
-          >
-            {[15, 30, 60, 120].map((n) => (
-              <option key={n} value={n}>
-                {measure(n, 's')}
-              </option>
-            ))}
-          </select>
-        </label>
-        {s.updated && (
-          <small>
-            {t('sync')} · {dateTime(s.updated)}
-          </small>
-        )}
-      </section>
+      <Preferences />
+      {s.updated && (
+        <small>
+          {t('sync')} · {dateTime(s.updated)}
+        </small>
+      )}
       {s.queue.map((q) => (
         <button
           key={q.key}
@@ -126,14 +97,6 @@ export default function Profile() {
           · {q.failed || q.attempts} · {t('remove')}
         </button>
       ))}
-      <details className="panel">
-        <summary>{t('history')}</summary>
-        {s.groups.map((g) => (
-          <p key={g.id}>
-            {g.title} · {byId(g.track).title} · {dateOnly(g.starts_at)}
-          </p>
-        ))}
-      </details>
       <Link className="btn" to="/profile">
         {t('profile')} · {t('settings')}
       </Link>

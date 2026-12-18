@@ -1,6 +1,9 @@
 import Map, { Source, Layer, Marker, NavigationControl } from 'react-map-gl/maplibre'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { useEffect, useRef } from 'react'
+import { tracks } from './tracks'
+import { Point } from './Markers'
+import { cluster } from './pins'
+import { useEffect, useRef, useState } from 'react'
 import { xy } from './geo'
 const theme = getComputedStyle(document.documentElement)
 const color = (key) => theme.getPropertyValue('--' + key).trim()
@@ -15,6 +18,10 @@ const dem = {
 const geo = (geometry, properties = {}) => ({ type: 'Feature', geometry, properties })
 export default function Map3D({ track, layers, pins, reports, pick, focus, onReport, fallback }) {
   const map = useRef()
+  const [camera, update] = useState({ zoom: 12, pitch: 0 })
+  useEffect(() => {
+    map.current?.easeTo({ pitch: layers.tilt ? 55 : 0, duration: 450 })
+  }, [layers.tilt])
   useEffect(() => {
     if (focus) map.current?.easeTo({ center: xy(focus), duration: 500 })
   }, [focus])
@@ -31,30 +38,25 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
           [Math.min(...track.line.map((p) => p[0])), Math.min(...track.line.map((p) => p[1]))],
           [Math.max(...track.line.map((p) => p[0])), Math.max(...track.line.map((p) => p[1]))],
         ],
-        fitBoundsOptions: { padding: 66, maxZoom: 15 },
-        pitch: 36,
+        fitBoundsOptions: { padding: 84, maxZoom: 15 },
+        pitch: layers.tilt ? 55 : 0,
       }}
       mapStyle="https://tiles.openfreemap.org/styles/liberty"
+      attributionControl={{ compact: true }}
       maxPitch={75}
       onError={(e) => {
         if (!map.current?.getStyle()?.layers?.length && e.error) fallback()
       }}
-      onClick={async (e) => {
-        const feature = e.features?.[0]
-        if (!feature)
-          return pick?.({
-            lon: e.lngLat.lng,
-            lat: e.lngLat.lat,
-            altitude: map.current.getMap().queryTerrainElevation(e.lngLat),
-          })
-        if (feature.properties.cluster) {
-          const zoom = await map.current
-            .getSource('reports')
-            .getClusterExpansionZoom(feature.properties.cluster_id)
-          map.current.easeTo({ center: feature.geometry.coordinates, zoom })
-        } else onReport?.(dots.find((p) => p.id === feature.properties.id))
+      onMoveEnd={(e) => update(e.viewState)}
+      onLoad={(e) => update({ zoom: e.target.getZoom(), pitch: e.target.getPitch() })}
+      onClick={(e) => {
+        if (e.originalEvent.target.closest('.point')) return
+        pick?.({
+          lon: e.lngLat.lng,
+          lat: e.lngLat.lat,
+          altitude: map.current.getMap().queryTerrainElevation(e.lngLat),
+        })
       }}
-      interactiveLayerIds={layers.hazards ? ['dots'] : []}
       terrain={{ source: 'relief', exaggeration: 1.15 }}
     >
       <NavigationControl position="top-right" visualizePitch />
@@ -69,6 +71,21 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
           paint={{ 'line-color': color('footpath'), 'line-dasharray': [2, 2], 'line-width': 1.4 }}
         />
       </Source>
+      <Source
+        id="all-tracks"
+        type="geojson"
+        data={{
+          type: 'FeatureCollection',
+          features: tracks.map((r) => geo({ type: 'LineString', coordinates: r.line })),
+        }}
+      >
+        <Layer
+          id="other-trails"
+          type="line"
+          layout={{ visibility: layers.routes ? 'visible' : 'none' }}
+          paint={{ 'line-color': color('color-info'), 'line-width': 3, 'line-opacity': 0.65 }}
+        />
+      </Source>
       <Source type="geojson" data={geo({ type: 'LineString', coordinates: track.line })}>
         <Layer
           id="route"
@@ -77,37 +94,31 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
           paint={{ 'line-color': color('trail-line'), 'line-width': 5 }}
         />
       </Source>
-      <Source id="reports" type="geojson" data={data} cluster clusterRadius={40} clusterMaxZoom={14}>
-        <Layer
-          id="dots"
-          type="circle"
-          layout={{ visibility: layers.hazards ? 'visible' : 'none' }}
-          paint={{
-            'circle-color': [
-              'case',
-              ['in', ['get', 'kind'], ['literal', ['signal', 'offline']]],
-              color('color-info'),
-              color('report-pin'),
-            ],
-            'circle-radius': ['case', ['has', 'point_count'], 17, 10],
-            'circle-stroke-width': 3,
-            'circle-stroke-color': color('snow'),
-          }}
-        />
-        <Layer
-          id="counts"
-          type="symbol"
-          filter={['has', 'point_count']}
-          layout={{ 'text-field': '{point_count}', visibility: layers.hazards ? 'visible' : 'none' }}
-          paint={{ 'text-color': color('snow') }}
-        />
-      </Source>
       <Source type="geojson" data={data}>
         <Layer id="heat" type="heatmap" layout={{ visibility: layers.heat ? 'visible' : 'none' }} />
       </Source>
-      {[...pins, ...(focus ? [{ ...focus, label: '+' }] : [])].map((p, i) => (
-        <Marker key={i} longitude={p.lon} latitude={p.lat}>
-          <span className="pin">{p.label}</span>
+      {cluster(
+        [...(layers.hazards ? dots : []), ...pins, ...(focus ? [{ ...focus, label: '+' }] : [])],
+        (p) => {
+          const scale = (512 * 2 ** camera.zoom) / 360
+          return [p.lon * scale, (p.lat * scale * Math.cos((camera.pitch * Math.PI) / 180)) / 0.73]
+        },
+      ).map((p) => (
+        <Marker
+          key={p.index ? p.user_id : p.id || p.label}
+          longitude={p.lon}
+          latitude={p.lat}
+          style={{ zIndex: p.focused ? 5 : p.index ? 4 : p.kind ? 3 : 1 }}
+        >
+          <Point
+            p={p}
+            activate={(v) => {
+              if (v.count > 1 && camera.zoom < 17)
+                map.current.easeTo({ center: xy(v), zoom: camera.zoom + 2 })
+              else if (v.kind) onReport(v)
+              else pick?.(v)
+            }}
+          />
         </Marker>
       ))}
     </Map>

@@ -1,3 +1,5 @@
+import { Segments } from './Widgets'
+import { HazardIcon } from './Markers'
 import { dateTime, measure, ago } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -41,13 +43,25 @@ function Form({ draft, update, close, pick }) {
   }
   return (
     <Sheet title={t('reportTitle')} close={close}>
-      <div className="chips">
+      <div className="hazardGrid">
         {Object.keys(ttl).map((k) => (
           <button
-            className={'btn ' + (k === kind ? 'tint' : '')}
+            aria-pressed={k === kind}
             key={k}
             onClick={() => change({ kind: k, severity: ['spring', 'signal', 'shelter'].includes(k) ? 1 : 3 })}
           >
+            <span
+              className={
+                'hazardShape lvl' +
+                (['spring', 'signal', 'shelter'].includes(k)
+                  ? 1
+                  : ['animals', 'damage', 'offline'].includes(k)
+                    ? 2
+                    : 3)
+              }
+            >
+              <HazardIcon kind={k} />
+            </span>
             {t(label(k))}
           </button>
         ))}
@@ -61,20 +75,12 @@ function Form({ draft, update, close, pick }) {
           {point ? point.lat.toFixed(4) + ', ' + point.lon.toFixed(4) : t('point')}
         </button>
       </div>
-      <label>
-        {t('severity')}
-        <select
-          className="w-full mt-2"
-          value={severity}
-          onChange={(e) => change({ severity: +e.target.value })}
-        >
-          {levels.map((k, i) => (
-            <option key={k} value={i + 1}>
-              {t(k)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Segments
+        title={t('severity')}
+        items={levels.map((k, i) => [i + 1, t(k)])}
+        value={severity}
+        onChange={(severity) => change({ severity })}
+      />
       <textarea
         maxLength={600}
         aria-label={t('description')}
@@ -107,7 +113,7 @@ function Form({ draft, update, close, pick }) {
       <small>
         {t('range')} · {t('photo')} → {t('review')}
       </small>
-      <button className="btn primary" disabled={!kind || busy} onClick={() => attempt(send)}>
+      <button className="btn primary stickySend" disabled={!kind || busy} onClick={() => attempt(send)}>
         {busy ? '…' : t('send')}
       </button>
     </Sheet>
