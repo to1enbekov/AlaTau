@@ -1,3 +1,4 @@
+import { dateTime, measure, day as shortDay } from '../trail/format'
 import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { useTrail, remote, unwrap, attempt, now, set, demoMode } from './state'
@@ -59,8 +60,7 @@ export default function Admin() {
     verified.length
   const days = {},
     types = {}
-  const day = (time) =>
-    new Date(time).toLocaleDateString('ru', { timeZone: 'Asia/Almaty', day: 'numeric', month: 'short' })
+  const day = (time) => shortDay(time)
   for (let i = 6; i >= 0; i--) days[day(date - i * 86400000)] = 0
   for (const p of reports) {
     const key = t(label(p.kind))
@@ -151,7 +151,7 @@ export default function Admin() {
               {t(label(p.kind))} · {t(p.status)}
             </b>
             <small>
-              {dd(p)} · {new Date(p.created_at).toLocaleString()}
+              {dd(p)} · {dateTime(p.created_at)}
             </small>
             <p>{p.note ? t(p.note) : p.description}</p>
             <Photo photo={p.photo} />
@@ -176,7 +176,7 @@ export default function Admin() {
         {t('activeUsers')} · {new Set(reports.map((r) => r.user_id)).size}
       </p>
       <p>
-        {t('confirmTime')} · {isFinite(mean) ? Math.round(mean / 60000) + ' min' : '—'}
+        {t('confirmTime')} · {isFinite(mean) ? measure(Math.round(mean / 60000), 'min') : '—'}
       </p>
       <Chart name={t('byType')} values={types} />
       <Chart name={t('byDay')} values={days} />

@@ -1,3 +1,4 @@
+import { dateTime, measure, number } from '../trail/format'
 import Recorder from './Recorder.jsx'
 import { downloadGPX } from './recorder'
 import Offline from './Offline'
@@ -44,9 +45,9 @@ function Elevation({ track }) {
         </g>
       </svg>
       <div className="row spread">
-        <small>{low} m</small>
-        <b>↕ {high - low} m</b>
-        <small>{high} m</small>
+        <small>{measure(low, 'm')}</small>
+        <b>↕ {measure(high - low, 'm')}</b>
+        <small>{measure(high, 'm')}</small>
       </div>
     </div>
   )
@@ -89,13 +90,13 @@ export default function RoutesPage() {
         <p>{track.description}</p>
         {track.road && <small>{t('roadPart')}</small>}
         <small>
-          {(track.meters / 1000).toFixed(1)} km · {t('oneWay')} · {t('difficult')} {track.difficulty}/3
+          {measure(track.meters / 1000, 'km')} · {t('oneWay')} · {t('difficult')} {track.difficulty}/3
         </small>
         <b>
-          ↑ {track.ascent} m · ↓ {track.descent} m
+          ↑ {measure(track.ascent, 'm')} · ↓ {measure(track.descent, 'm')}
         </b>
         <small>
-          {t('roundTrip')} · ≈ {track.hours} h
+          {t('roundTrip')} · ≈ {measure(track.hours, 'h')}
         </small>
         <Elevation track={track} />
         <Offline />
@@ -163,23 +164,22 @@ export default function RoutesPage() {
       <section className="panel stack">
         <h2>{t('forecast')}</h2>
         <small>
-          {s.demo ? t('demoOnly') : 'Open-Meteo'} ·{' '}
-          {new Date(forecasts.period || result.end).toLocaleString()}
+          {s.demo ? t('demoOnly') : 'Open-Meteo'} · {dateTime(forecasts.period || result.end)}
         </small>
         {forecasts.stale && (
           <b>
-            {t('cachedWeather')} {new Date(forecasts.saved).toLocaleString()}
+            {t('cachedWeather')} {dateTime(forecasts.saved)}
           </b>
         )}
         {forecasts.length ? (
           forecasts.map((r, i) => (
             <div key={i}>
               <b>
-                {r.alt} m · {r.temp} °C {r.code >= 95 && ' · ⚡ ' + t('storm')}
+                {measure(r.alt, 'm')} · {number(r.temp)} °C {r.code >= 95 && ' · ⚡ ' + t('storm')}
               </b>
               <p className="muted">
-                {t('wind')} {r.wind} km/h · {t('gusts')} {r.gust} km/h · {r.rain} mm · {t('snow')} {r.snow} cm
-                · 0 °C ↑ {r.zero} m
+                {t('wind')} {measure(r.wind, 'speed')} · {t('gusts')} {measure(r.gust, 'speed')} ·{' '}
+                {measure(r.rain, 'mm')} · {t('snow')} {measure(r.snow, 'cm')}· 0 °C ↑ {measure(r.zero, 'm')}
               </p>
             </div>
           ))
@@ -191,7 +191,7 @@ export default function RoutesPage() {
           along.map((p) => (
             <p key={p.id}>
               {p.example && t('example') + ' · '}
-              {t(label(p.kind))} · {t(p.status)} · {new Date(p.created_at).toLocaleString()}
+              {t(label(p.kind))} · {t(p.status)} · {dateTime(p.created_at)}
             </p>
           ))
         ) : (

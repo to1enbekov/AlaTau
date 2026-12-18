@@ -1,3 +1,4 @@
+import { clock } from '../trail/format'
 import { useEffect } from 'react'
 import { set, useTrail, get, remote, resetSession } from './state'
 import { useAuth } from '../context/AuthContext'
@@ -112,7 +113,7 @@ export default function Sync() {
           {!s.network ? t('offline') : ''}{' '}
           {s.queue.length > 0 &&
             t(s.queue.some((q) => q.failed) ? 'failed' : 'pending') + ' ' + s.queue.length}{' '}
-          {s.updated && new Date(s.updated).toLocaleTimeString()}
+          {s.updated && clock(s.updated)}
         </div>
       )}
     </>

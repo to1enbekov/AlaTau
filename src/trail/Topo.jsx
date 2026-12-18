@@ -8,6 +8,7 @@ const coords = (line, project) =>
     .join(' ')
 import { projection as fixedProject, unproject as fixedUnproject, xy } from './geo'
 import { useEffect, useState, useMemo, useRef } from 'react'
+import { label } from './hazards'
 import { useTranslation } from 'react-i18next'
 export default function Topo({ track, layers, pins = [], reports = [], pick, focus, onReport }) {
   const { t } = useTranslation()
@@ -125,7 +126,7 @@ export default function Topo({ track, layers, pins = [], reports = [], pick, foc
               <button
                 className={'pin ' + (p.kind ? 'riskPin' : '')}
                 style={{ left: offset, top: shift }}
-                aria-label={p.label || p.kind}
+                aria-label={p.label || t(label(p.kind))}
                 onClick={() => (p.kind ? onReport?.(p) : pick?.(p))}
               >
                 {p.label || '!'}

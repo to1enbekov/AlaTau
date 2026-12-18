@@ -1,3 +1,4 @@
+import { measure, number } from '../trail/format'
 import { lazy, Suspense, useState } from 'react'
 import {
   Wifi,
@@ -23,7 +24,7 @@ function Weather() {
   return (
     <div className="alert">
       {forecasts.length && !forecasts.stale
-        ? forecasts.map((f) => f.alt + ' m · ' + f.temp + '°').join(' / ')
+        ? forecasts.map((f) => measure(f.alt) + ' · ' + number(f.temp) + '°').join(' / ')
         : t('noWeather')}
     </div>
   )
@@ -156,7 +157,7 @@ export default function MapPage() {
                 center(null)
               }}
             >
-              {r.title} · {(r.meters / 1000).toFixed(1)} км
+              {r.title} · {measure(r.meters / 1000, 'km')}
             </button>
           ))}
         </Sheet>

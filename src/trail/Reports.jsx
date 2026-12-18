@@ -1,3 +1,4 @@
+import { dateTime, measure, ago } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, MapPin, LocateFixed } from 'lucide-react'
@@ -173,7 +174,7 @@ export default function Reports({ sheet, show, focus, reports }) {
               })
             }
           >
-            {t('near')} · 5 km
+            {t('near')} · {measure(5, 'km')}
           </button>
         </div>
         {!list.length && <p>{t('noReports')}</p>}
@@ -182,7 +183,7 @@ export default function Reports({ sheet, show, focus, reports }) {
             {t(label(p.kind))}
             <small>
               {p.example && t('example') + ' · '}
-              {t(p.status)}
+              {t(p.status)} · {ago(p.created_at)}
             </small>
           </button>
         ))}
@@ -204,8 +205,8 @@ export default function Reports({ sheet, show, focus, reports }) {
       <p>{p.note ? t(p.note) : p.description}</p>
       <Photo photo={p.photo} />
       <small>
-        {new Date(p.created_at).toLocaleString()} · {p.lat.toFixed(5)}, {p.lon.toFixed(5)} ·{' '}
-        {p.altitude ?? '—'} m
+        {dateTime(p.created_at)} · {p.lat.toFixed(5)}, {p.lon.toFixed(5)} ·{' '}
+        {p.altitude != null ? measure(p.altitude) : ''}
       </small>
       {(!p.example || s.demo) &&
         uid() !== p.user_id &&

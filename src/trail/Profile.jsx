@@ -1,3 +1,4 @@
+import { dateTime, dateOnly, measure } from '../trail/format'
 import { appOrigin } from './links'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -87,14 +88,14 @@ export default function Profile() {
           >
             {[15, 30, 60, 120].map((n) => (
               <option key={n} value={n}>
-                {n} s
+                {measure(n, 's')}
               </option>
             ))}
           </select>
         </label>
         {s.updated && (
           <small>
-            {t('sync')} · {new Date(s.updated).toLocaleString()}
+            {t('sync')} · {dateTime(s.updated)}
           </small>
         )}
       </section>
@@ -111,14 +112,25 @@ export default function Profile() {
             })
           }
         >
-          {t(q.failed ? 'failed' : 'pending')} · {q.type} · {q.failed || q.attempts} · {t('remove')}
+          {t(q.failed ? 'failed' : 'pending')} ·{' '}
+          {t(
+            {
+              report: 'report',
+              checkins: 'checks',
+              group_messages: 'chat',
+              sos_events: 'sos',
+              cancel: 'cancel',
+              vote: 'confirmed',
+            }[q.type] || 'savedQueue',
+          )}{' '}
+          · {q.failed || q.attempts} · {t('remove')}
         </button>
       ))}
       <details className="panel">
         <summary>{t('history')}</summary>
         {s.groups.map((g) => (
           <p key={g.id}>
-            {g.title} · {byId(g.track).title} · {new Date(g.starts_at).toLocaleDateString()}
+            {g.title} · {byId(g.track).title} · {dateOnly(g.starts_at)}
           </p>
         ))}
       </details>

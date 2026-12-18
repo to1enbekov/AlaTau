@@ -1,4 +1,15 @@
 export const phrases = {
+  sunset: ['Закат', 'Күннің батуы', 'Sunset'],
+  sunWarning: [
+    'До заката не хватает времени с запасом. Перенесите старт или выберите более короткий маршрут.',
+    'Күн батқанға дейін қосымша уақыт жетпейді. Ертерек шығыңыз немесе қысқа бағытты таңдаңыз.',
+    'Not enough daylight with a safety margin. Start earlier or pick a shorter route.',
+  ],
+  overSun: ['Возвращение после заката', 'Күн батқаннан кейін оралу', 'Return after sunset'],
+  finishPin: ['Финиш', 'Мәре', 'Finish'],
+  tooFar: ['Отстаёт на', 'Артта қалды', 'Behind by'],
+  savedQueue: ['Ожидает отправки', 'Жіберуді күтуде', 'Waiting to send'],
+
   roundTrip: ['Туда и обратно', 'Барып қайту', 'Round trip'],
   chooseGuide: ['Выбрать гида', 'Гид таңдау', 'Choose a guide'],
   searchTrail: ['Найти маршрут', 'Бағытты іздеу', 'Search routes'],
@@ -333,7 +344,7 @@ export const phrases = {
     'During a hike while the app is open',
   ],
   late: ['Истекло контрольное время', 'Бақылау уақыты өтті', 'Overdue'],
-  split: ['Отстал от группы', 'Топтан артта қалды', 'Separated'],
+  split: ['Отстаёт от группы', 'Топтан артта қалды', 'Behind the group'],
   offTrail: ['Вне маршрута', 'Бағыттан тыс', 'Off route'],
   gear: ['Снаряжение', 'Жабдық', 'Equipment'],
   aid: ['Аптечка', 'Дәрі қобдишасы', 'First aid kit'],

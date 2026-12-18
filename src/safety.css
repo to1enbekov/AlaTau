@@ -470,3 +470,35 @@ small,
     var(--color-bg-secondary) 20px
   );
 }
+
+.pickerColumns {
+  display: grid;
+  grid-template-columns: 2.4fr 1fr 1fr;
+  gap: 6px;
+}
+.timeWheel {
+  height: 220px;
+  overflow: auto;
+  scroll-snap-type: y proximity;
+  scrollbar-width: none;
+  border-radius: 16px;
+  background: var(--color-bg-secondary);
+  overscroll-behavior: contain;
+}
+.timeWheel button {
+  min-height: 44px;
+  display: block;
+  width: 100%;
+  scroll-snap-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.timeWheel button[aria-pressed='true'] {
+  background: var(--mint);
+  color: var(--forest);
+  font-weight: 700;
+  border-radius: 14px;
+}
+
+.timeWheel {
+  position: relative;
+}

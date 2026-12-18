@@ -77,6 +77,18 @@ try {
       await btn('Пик Фурманова').click()
       await shot('furmanov')
     }
+    if (phase === 'P2') {
+      await open('/app/group')
+      await shot('timing')
+      await btn('Начало похода').click()
+      await shot('picker')
+      await btn('Закрыть').click()
+      await open('/app/routes')
+      await shot('units')
+      await open('/app/group', true)
+      await btn('Дальше').click()
+      await shot('lag', '.panel:nth-of-type(2)')
+    }
     // scenes
     await p.close()
   }

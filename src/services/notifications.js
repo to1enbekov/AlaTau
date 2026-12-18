@@ -1,3 +1,4 @@
+import { locale, zone } from '../trail/format'
 import { supabase } from '../lib/supabase'
 
 function formatTimeAgo(dateStr) {
@@ -10,7 +11,7 @@ function formatTimeAgo(dateStr) {
   if (diffH < 24) return `${diffH} ч назад`
   const diffD = Math.floor(diffH / 24)
   if (diffD < 7) return `${diffD} дн назад`
-  return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
+  return date.toLocaleDateString(locale(), { timeZone: zone, day: 'numeric', month: 'short' })
 }
 
 function mapNotification(n) {
@@ -48,10 +49,7 @@ export async function getUnreadCount(userId) {
 }
 
 export async function markAsRead(notificationId) {
-  const { error } = await supabase
-    .from('notifications')
-    .update({ is_read: true })
-    .eq('id', notificationId)
+  const { error } = await supabase.from('notifications').update({ is_read: true }).eq('id', notificationId)
   if (error) throw error
 }
 

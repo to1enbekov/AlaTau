@@ -1,3 +1,4 @@
+import { clock, dateTime, measure, lengthLabel } from '../trail/format'
 import { Setup, Chat, HikeSheet } from './HikeForms'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -87,12 +88,12 @@ export default function GroupPage() {
         </select>
       )}
       <div className="panel stack">
-        <h2>{byId(g.track).title}</h2>
+        {g.title !== byId(g.track).title && <h2>{byId(g.track).title}</h2>}
         <small>
-          {t('start')} · {new Date(g.starts_at).toLocaleString()}
+          {t('start')} · {dateTime(g.starts_at)}
         </small>
         <b>
-          {t('returnTime')} · {new Date(g.deadline).toLocaleString()} (+{g.buffer_minutes} min)
+          {t('returnTime')} · {dateTime(g.deadline)} (+{measure(g.buffer_minutes, 'min')})
         </b>
         {new Date(g.deadline) < new Date() && <p className="danger">{t('late')}</p>}
         {!remote() && <small>{t(s.demo ? 'demoOnly' : 'guest')}</small>}
@@ -123,7 +124,7 @@ export default function GroupPage() {
               <p className="muted">
                 {p
                   ? [
-                      new Date(p.updated_at).toLocaleTimeString(),
+                      clock(p.updated_at),
                       p.battery != null ? p.battery + '%' : '',
                       p.heading != null ? Math.round(p.heading) + '°' : '',
                     ]
@@ -133,7 +134,7 @@ export default function GroupPage() {
               </p>
               {issue && (
                 <strong className="danger">
-                  {t(issue.why)} · {issue.meters} m
+                  {t(issue.why === 'split' ? 'tooFar' : issue.why)} {lengthLabel(issue.meters)}
                 </strong>
               )}
             </div>
@@ -185,7 +186,7 @@ export default function GroupPage() {
                 }
               >
                 <Check />
-                {p.title} · {list.length}/{s.members.length}
+                {p.title === 'Финиш' ? t('finishPin') : p.title} · {list.length}/{s.members.length}
               </button>
               <small>
                 {list.map((c) => s.members.find((m) => m.user_id === c.user_id)?.name).join(', ')}

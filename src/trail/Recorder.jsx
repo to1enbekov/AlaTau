@@ -1,3 +1,4 @@
+import { measure } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigation } from 'lucide-react'
@@ -83,7 +84,7 @@ export default function Recorder({ deteriorating }) {
           </button>
         </div>
         <b>
-          {(stats.meters / 1000).toFixed(2)} km · ↑{Math.round(stats.climb)} m
+          {measure(stats.meters / 1000, 'km', 2)} · ↑{measure(Math.round(stats.climb), 'm')}
         </b>
         {points.length > 1 && (
           <>
@@ -117,8 +118,8 @@ export default function Recorder({ deteriorating }) {
         </button>
         {dest && (
           <p>
-            {t(target ? 'rally' : 'nearest')} · {Math.round(dest.meters)} m · {Math.round(degrees)}° N{' '}
-            {heading === null ? '· ' + t('noHeading') : ''}
+            {t(target ? 'rally' : 'nearest')} · {measure(Math.round(dest.meters), 'm')} ·{' '}
+            {Math.round(degrees)}° N {heading === null ? '· ' + t('noHeading') : ''}
           </p>
         )}
         <small>{t('directionHint')}</small>

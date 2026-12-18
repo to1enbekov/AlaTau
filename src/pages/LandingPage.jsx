@@ -212,7 +212,7 @@ export default function LandingPage() {
         </section>
         <div ref={section}>
           {visible && (
-            <Suspense fallback={<div className="skeleton">AlaTau</div>}>
+            <Suspense fallback={<div className="skeleton" aria-hidden="true" />}>
               <Explore />
             </Suspense>
           )}

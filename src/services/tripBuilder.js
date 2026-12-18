@@ -1,3 +1,4 @@
+import { locale, zone } from '../trail/format'
 import { routes } from '../data/routes'
 import { guides } from '../data/guides'
 import { supabase } from '../lib/supabase'
@@ -105,7 +106,7 @@ export async function createTrip({
     .insert({
       user_id: userId,
       route_id: routeId,
-      title: `${routeTitle} — ${new Date(date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}`,
+      title: `${routeTitle} — ${new Date(date).toLocaleDateString(locale(), { timeZone: zone, day: 'numeric', month: 'long' })}`,
       date_start: date,
       date_end: date,
       persons_count: persons,

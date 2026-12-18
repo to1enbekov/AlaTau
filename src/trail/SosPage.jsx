@@ -1,3 +1,4 @@
+import { clock } from '../trail/format'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Copy, Phone, MessageSquare, LocateFixed, BookOpen } from 'lucide-react'
@@ -187,7 +188,7 @@ export default function SosPage() {
               {dms(p.lat, true)} · {dms(p.lon, false)}
             </p>
             <small>
-              {accuracy(p)} · {new Date(p.updated_at).toLocaleTimeString()}
+              {accuracy(p)} · {clock(p.updated_at)}
             </small>
             <button
               className="btn"

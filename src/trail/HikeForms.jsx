@@ -1,3 +1,5 @@
+import TimePicker from './TimePicker'
+import { clock, dateTime } from '../trail/format'
 import { appOrigin } from './links'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -9,14 +11,15 @@ import { activeGroup, changeGroup, createHike } from './groups'
 import { submit } from './dispatch'
 import { tracks, byId } from './tracks'
 import Sheet from './Sheet'
-function localTime(hours) {
-  const d = new Date(Date.now() + hours * 3600000)
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
-}
+import { planTime } from './timing'
+import { clock as sunClock, parseWall } from './format'
 export function Setup({ token, done }) {
   const { t } = useTranslation(),
     s = useTrail()
   const [busy, wait] = useState(false)
+  const [track, pick] = useState(s.trackId)
+  const [timing, change] = useState(() => planTime(byId(track)))
+  const { starts, deadline, sunset, short } = timing
   async function save(e) {
     e.preventDefault()
     const d = Object.fromEntries(new FormData(e.target))
@@ -31,8 +34,8 @@ export function Setup({ token, done }) {
       } else
         await createHike({
           ...d,
-          starts: new Date(d.starts).toISOString(),
-          deadline: new Date(d.deadline).toISOString(),
+          starts: new Date(parseWall(d.starts)).toISOString(),
+          deadline: new Date(parseWall(d.deadline)).toISOString(),
           threshold: +d.threshold,
           buffer: +d.buffer,
         })
@@ -62,7 +65,14 @@ export function Setup({ token, done }) {
           </label>
           <label className="stack">
             {t('track')}
-            <select name="track" defaultValue={s.trackId}>
+            <select
+              name="track"
+              value={track}
+              onChange={(e) => {
+                pick(e.target.value)
+                change(planTime(byId(e.target.value), starts))
+              }}
+            >
               {tracks.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.title}
@@ -71,11 +81,22 @@ export function Setup({ token, done }) {
             </select>
           </label>
           {['starts', 'deadline'].map((k, i) => (
-            <label key={k} className="stack">
-              {t(i ? 'returnTime' : 'start')}
-              <input required type="datetime-local" name={k} defaultValue={localTime(i ? 10 : 0)} />
-            </label>
+            <TimePicker
+              key={k}
+              name={k}
+              title={t(i ? 'returnTime' : 'start')}
+              value={timing[k]}
+              onChange={(v) => change(i ? { ...timing, deadline: v } : planTime(byId(track), v))}
+            />
           ))}
+          <small>
+            {t('sunset')} · {sunClock(sunset)} · Алматы
+          </small>
+          {(short || parseWall(deadline) > sunset) && (
+            <p role="status" className="danger">
+              {t(parseWall(deadline) > sunset ? 'overSun' : 'sunWarning')}
+            </p>
+          )}
           <div className="row">
             {['threshold', 'buffer'].map((k, i) => (
               <label key={k} className="grow">
@@ -116,8 +137,7 @@ export function Chat({ g, leader }) {
       {s.messages.slice(-18).map((m) => (
         <div key={m.id} className={m.rally ? 'alert' : ''}>
           <small>
-            {s.members.find((x) => x.user_id === m.user_id)?.name} ·{' '}
-            {new Date(m.created_at).toLocaleTimeString()}
+            {s.members.find((x) => x.user_id === m.user_id)?.name} · {clock(m.created_at)}
           </small>
           <p>{m.event ? t(m.event) : m.body}</p>
         </div>
@@ -172,7 +192,7 @@ export function HikeSheet({ g, mode, close }) {
   const text = [
     g.title,
     byId(g.track).title,
-    new Date(g.starts_at).toLocaleString() + ' — ' + new Date(g.deadline).toLocaleString(),
+    dateTime(g.starts_at) + ' — ' + dateTime(g.deadline),
     ...s.members.map((m) => m.name + ' · ' + (m.gear || []).map((k) => t(k)).join(', ')),
     ...s.contacts.map((c) => c.name + ' ' + c.phone),
     t('tripOnly'),

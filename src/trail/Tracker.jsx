@@ -1,3 +1,4 @@
+import { lengthLabel } from '../trail/format'
 import { native, watchAndroid, nativeAlert } from './native'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -76,7 +77,7 @@ export default function Tracker() {
   const text = emergency
     ? 'SOS · ' + t(emergency.kind)
     : issue
-      ? issue.name + ' · ' + t(issue.why) + ' · ' + issue.meters + ' m'
+      ? issue.name + ' · ' + t(issue.why) + ' · ' + lengthLabel(issue.meters)
       : last?.rally
         ? last.body
         : null

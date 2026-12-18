@@ -8,7 +8,7 @@ export function setup(base) {
     id: 'hike',
     leader: 'me',
     track: 'furmanov',
-    title: 'Кимасар',
+    title: tracks[0].title,
     threshold: 300,
     starts_at: time(base, -1800),
     deadline: time(base, 30000),

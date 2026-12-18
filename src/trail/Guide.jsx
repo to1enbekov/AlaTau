@@ -1,3 +1,4 @@
+import { dateTime, measure, number } from '../trail/format'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Sparkles, ArrowUp } from 'lucide-react'
@@ -30,14 +31,12 @@ export default function Guide({ mode = 'guide', preview = false }) {
       ? Math.min(start + track.hours * 3600000 + 3600000, forecasts[0].sunset - 3600000)
       : 0
   const deadline =
-    time >= start + track.hours * 3600000
-      ? t('returnTime') + ' · ' + new Date(time).toLocaleString()
-      : t('noTime')
+    time >= start + track.hours * 3600000 ? t('returnTime') + ' · ' + dateTime(time) : t('noTime')
   const intro =
     track.title +
     ' · ' +
-    (track.meters / 1000).toFixed(1) +
-    ' km. ' +
+    measure(track.meters / 1000, 'km') +
+    '. ' +
     t(r.level) +
     '. ' +
     t('reportCount') +
@@ -51,7 +50,16 @@ export default function Guide({ mode = 'guide', preview = false }) {
   const conditions =
     forecasts.length && !forecasts.stale
       ? forecasts
-          .map((f) => f.alt + ' m · ' + f.temp + ' °C · ' + t('gusts') + ' ' + f.gust + ' km/h')
+          .map(
+            (f) =>
+              measure(f.alt) +
+              ' · ' +
+              number(f.temp) +
+              ' °C · ' +
+              t('gusts') +
+              ' ' +
+              measure(f.gust, 'speed'),
+          )
           .join(' / ')
       : t('noWeather')
   const check = t('checklist') + ' · ' + (missing.join(', ') || '✓') + '. ' + deadline

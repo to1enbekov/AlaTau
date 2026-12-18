@@ -1,3 +1,4 @@
+import { measure } from '../trail/format'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -53,7 +54,8 @@ export default function RoutesPage() {
               <div>
                 <h2>{r.title}</h2>
                 <span>
-                  {(r.meters / 1000).toFixed(1)} km · ↑ {r.ascent} m · ↓ {r.descent} m · {r.hours} h
+                  {measure(r.meters / 1000, 'km')} · ↑ {measure(r.ascent, 'm')} · ↓ {measure(r.descent, 'm')}{' '}
+                  · {measure(r.hours, 'h')}
                 </span>
               </div>
             </Link>

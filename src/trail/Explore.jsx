@@ -1,3 +1,4 @@
+import { dateTime } from '../trail/format'
 import { useTranslation } from 'react-i18next'
 import { useEffect } from 'react'
 import { useTrail, remote } from './state'
@@ -30,7 +31,7 @@ export default function Explore() {
             ? t('examples')
             : !reports.length
               ? t('noReports')
-              : s.updated && new Date(s.updated).toLocaleString()}
+              : s.updated && dateTime(s.updated)}
         </small>
       </article>
       <article className="panel">
