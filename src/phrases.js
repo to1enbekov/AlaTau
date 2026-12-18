@@ -1,4 +1,30 @@
 export const phrases = {
+  example: ['Пример', 'Үлгі', 'Example'],
+  examples: [
+    'Учебные отметки · не сводка с местности',
+    'Оқу белгілері · нақты жағдайды көрсетпейді',
+    'Examples only · not live reports',
+  ],
+  cachedWeather: ['Сохранённый прогноз от', 'Сақталған болжам күні', 'Forecast saved on'],
+  noWeather: [
+    'Прогноз пока недоступен. Перед выходом проверьте погоду.',
+    'Болжам әзірше қолжетімсіз. Жолға шығарда ауа райын тексеріңіз.',
+    'Forecast unavailable. Check conditions before leaving.',
+  ],
+  partial: [
+    'Предварительно. Пропуски учтены с запасом. Проверьте условия перед выходом.',
+    'Алдын ала баға. Дерек жетіспесе, қауіп жоғарырақ есептеледі. Жағдайды тексеріңіз.',
+    'Provisional. Unknowns are scored conservatively. Check actual conditions.',
+  ],
+  estimate: ['Допущение', 'Болжамды мән', 'Assumed'],
+  online: ['В сети', 'Желіде', 'Online'],
+  sampleHike: ['Посмотреть пример похода', 'Жорық үлгісін көру', 'Explore a sample hike'],
+  queueTitle: ['На проверке', 'Тексерілуде', 'Review queue'],
+  guest: ['Только на этом устройстве', 'Тек осы құрылғыда', 'On this device only'],
+  dryTrail: ['Участок перед поворотом', 'Бұрылыс алдындағы бөлік', 'Before the bend'],
+  ridgeNote: ['У развилки на гребне', 'Жотадағы жол айрығында', 'At the ridge junction'],
+  slopeNote: ['На открытом склоне', 'Ашық беткейде', 'On the open slope'],
+
   retracing: ['Обратный трек по моей записи', 'Өз жазбам бойынша қайту жолы', 'Reverse my recording'],
   retracingHint: [
     'Сначала проверьте, можно ли вернуться этим путём. Пропуски GPS и новые опасности не учтены.',
@@ -52,9 +78,9 @@ export const phrases = {
   failed: ['Не отправлено', 'Жіберілмеді', 'Not sent'],
   inbox: ['Уведомления', 'Хабарламалар', 'Notifications'],
   localOnly: [
-    'Без сервера SOS не отправляется. Сведения о группе остаются на устройстве.',
-    'Серверсіз SOS жіберілмейді. Топ деректері құрылғыда сақталады.',
-    'Without a server SOS is not sent. Group data stays on this device.',
+    'Помощь не вызвана. Позвоните 112 или отправьте SMS близким сами.',
+    'Көмек шақырылған жоқ. 112-ге қоңырау шалыңыз немесе жақындарыңызға SMS жіберіңіз.',
+    'Help has not been called. Dial 112 or send a text to a contact.',
   ],
 
   simulation: ['Учебный поход', 'Оқу жорығы', 'Practice hike'],
@@ -151,7 +177,6 @@ export const phrases = {
   apk: ['Скачать APK для Android', 'Android үшін APK жүктеу', 'Download Android APK'],
   rotate: ['Повернуть рельеф', 'Бедерді бұру', 'Rotate terrain'],
   openBot: ['Открыть бота', 'Ботты ашу', 'Open bot'],
-  noFeed: ['Нет подключения к ленте сообщений', 'Хабарлар арнасы қосылмаған', 'Reports feed unavailable'],
 
   ask: ['Задайте вопрос', 'Сұрақ қойыңыз', 'Ask a question'],
   rules: ['Локальные правила', 'Жергілікті ережелер', 'Local rules'],
@@ -305,9 +330,9 @@ export const phrases = {
   noGPS: ['Нет позиции', 'Орын жоқ', 'No position'],
   history: ['История походов', 'Жорықтар тарихы', 'Hike history'],
   localInvite: [
-    'Приглашения доступны после входа и подключения сервера.',
-    'Шақыру үшін серверге кіріңіз.',
-    'Invitations require a connected account.',
+    'Для приглашения нужна общая группа с аккаунтами участников.',
+    'Шақыру үшін қатысушылардың тіркелгілері бар ортақ топ қажет.',
+    'Invitations require a shared group with signed-in members.',
   ],
   tripOnly: [
     'Карточка не регистрирует поход в ДЧС.',
@@ -368,9 +393,9 @@ export const phrases = {
     'Tap to place a pin',
   ],
   noReports: [
-    'Нет свежих сообщений. Опасности возможны.',
-    'Жаңа хабар жоқ. Қауіп болуы мүмкін.',
-    'No recent reports. Hazards may still exist.',
+    'Сообщений на этом маршруте пока нет. Поделитесь наблюдением.',
+    'Бұл бағытта әзірге хабар жоқ. Байқағаныңызды жазыңыз.',
+    'No reports here yet. Share your observations.',
   ],
   pending: ['Ожидает отправки', 'Жіберуді күтуде', 'Pending'],
   demoOnly: ['Демо · без отправки', 'Демо · жіберілмейді', 'Demo · no delivery'],
@@ -399,7 +424,7 @@ export const phrases = {
   send: ['Отправить', 'Жіберу', 'Send'],
   cancel: ['Отмена', 'Бас тарту', 'Cancel'],
   login: ['Войти по почте', 'Поштамен кіру', 'Email sign-in'],
-  local: ['Локальный режим · сервер не подключён', 'Жергілікті режим · сервер жоқ', 'Local only · no server'],
+  local: ['Сохранено на устройстве', 'Құрылғыға сақталды', 'Saved on device'],
   services: ['Услуги', 'Қызметтер', 'Services'],
   events: ['Афиша', 'Афиша', 'Trips'],
   achieve: ['Челленджи', 'Сынақтар', 'Challenges'],

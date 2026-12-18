@@ -21,14 +21,16 @@ export default function Explore() {
   return (
     <section className="explore">
       <article className="panel stack">
-        <h2>
-          {t('confirmed')} · {reports.length}
-        </h2>
+        <h2>{reports.length ? t('confirmed') + ' · ' + reports.length : t('hazards')}</h2>
         <div className="mini">
           <Topo track={tracks[0]} reports={reports} layers={{ hazards: true, routes: true }} />
         </div>
         <small>
-          {!s.updated ? t('noFeed') : !reports.length ? t('noReports') : new Date(s.updated).toLocaleString()}
+          {reports.some((p) => p.example)
+            ? t('examples')
+            : !reports.length
+              ? t('noReports')
+              : s.updated && new Date(s.updated).toLocaleString()}
         </small>
       </article>
       <article className="panel">

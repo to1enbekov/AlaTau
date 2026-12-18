@@ -25,9 +25,10 @@ export default function Guide({ mode = 'guide', preview = false }) {
   const missing = gear
     .filter((k) => !members.length || members.some((m) => !m.gear?.includes(k)))
     .map((k) => t(k))
-  const time = forecasts.length
-    ? Math.min(start + track.hours * 3600000 + 3600000, forecasts[0].sunset - 3600000)
-    : 0
+  const time =
+    forecasts.length && !forecasts.stale
+      ? Math.min(start + track.hours * 3600000 + 3600000, forecasts[0].sunset - 3600000)
+      : 0
   const deadline =
     time >= start + track.hours * 3600000
       ? t('returnTime') + ' · ' + new Date(time).toLocaleString()
@@ -47,11 +48,12 @@ export default function Guide({ mode = 'guide', preview = false }) {
       .slice(0, 4)
       .map((p) => t(label(p.kind)))
       .join(', ')
-  const conditions = forecasts.length
-    ? forecasts
-        .map((f) => f.alt + ' m · ' + f.temp + ' °C · ' + t('gusts') + ' ' + f.gust + ' km/h')
-        .join(' / ')
-    : t('missing')
+  const conditions =
+    forecasts.length && !forecasts.stale
+      ? forecasts
+          .map((f) => f.alt + ' m · ' + f.temp + ' °C · ' + t('gusts') + ' ' + f.gust + ' km/h')
+          .join(' / ')
+      : t('noWeather')
   const check = t('checklist') + ' · ' + (missing.join(', ') || '✓') + '. ' + deadline
   async function ask(question, kind) {
     wait(true)
@@ -72,7 +74,7 @@ export default function Guide({ mode = 'guide', preview = false }) {
       const context = {
         trail: track.title,
         distance: track.meters,
-        forecast: forecasts,
+        forecast: forecasts.stale ? [] : forecasts,
         knowledge,
         groupSize: members.length,
         missing,

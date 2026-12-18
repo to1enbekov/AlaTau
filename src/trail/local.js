@@ -21,7 +21,9 @@ export function updateLocal(change) {
       checks,
       messages,
       sos,
-      reports: reports.map(({ gpsLon: _x, gpsLat: _y, ...r }) => ({ ...r, photo: null })),
+      reports: reports
+        .filter((r) => !r.example)
+        .map(({ gpsLon: _x, gpsLat: _y, ...r }) => ({ ...r, photo: null })),
     })
     if (uid() === 'local') set(patch)
   })

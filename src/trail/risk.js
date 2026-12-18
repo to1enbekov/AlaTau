@@ -50,30 +50,36 @@ export function risk({
   const readiness = members.length
     ? clamp(avg + (members.length < 2 ? 25 : members.length > 10 ? 10 : 0))
     : 75
-  const complete =
-    hasFeed &&
+  const weatherKnown =
     forecasts.length >= 2 &&
     scores.every((v) => v !== null) &&
     forecasts.every((f) => Number.isFinite(f.sunset) && Number.isFinite(f.sunrise))
+  const complete = hasFeed && weatherKnown
   const sun = forecasts[0]
   const factors = {
-    weather: complete ? Math.max(...scores) : null,
-    hazards: hasFeed ? hazards : null,
+    weather: weatherKnown ? Math.max(...scores) : 85,
+    hazards: hasFeed ? hazards : Math.max(70, hazards),
     difficult: [0, 20, 55, 90][track.difficulty],
     readiness,
-    daylight: complete ? (start < sun.sunrise ? 100 : clamp((end + 7200000 - sun.sunset) / 72000)) : null,
+    daylight: weatherKnown ? (start < sun.sunrise ? 100 : clamp((end + 7200000 - sun.sunset) / 72000)) : 100,
   }
-  const score = complete
-    ? Math.round(Object.keys(weights).reduce((n, k) => n + weights[k] * factors[k], 0))
-    : null
+  const score = Math.round(Object.keys(weights).reduce((n, k) => n + weights[k] * factors[k], 0))
   const severe = samples.some((r) => r.severity === 4) || forecasts.some((f) => f.code >= 95)
   const level =
     severe || score >= 65
       ? 'riskRed'
       : !complete
-        ? 'missing'
+        ? 'riskYellow'
         : score >= 35 || !members.length || factors.daylight === 100 || samples.some((r) => r.severity >= 3)
           ? 'riskYellow'
           : 'riskGreen'
-  return { score, level, factors, samples, end }
+  return {
+    score,
+    level,
+    complete,
+    assumed: [...(!hasFeed ? ['hazards'] : []), ...(!weatherKnown ? ['weather', 'daylight'] : [])],
+    factors,
+    samples,
+    end,
+  }
 }

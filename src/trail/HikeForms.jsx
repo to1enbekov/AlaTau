@@ -93,7 +93,7 @@ export function Setup({ token, done }) {
           </div>
         </>
       )}
-      {(!remote() || !s.userId) && <small>{t(!remote() ? 'local' : 'authRequired')}</small>}
+      {(!remote() || !s.userId) && <small>{t(!remote() ? 'guest' : 'authRequired')}</small>}
       <button className="btn primary" disabled={busy}>
         {t(token ? 'join' : 'create')}
       </button>

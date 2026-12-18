@@ -20,8 +20,8 @@ export function usePlan() {
   const members = same ? s.members : []
   const result = risk({
     track,
-    forecasts,
-    reports: s.reports,
+    forecasts: forecasts.stale ? [] : forecasts,
+    reports: s.reports.filter((p) => !p.example),
     members,
     start,
     end,

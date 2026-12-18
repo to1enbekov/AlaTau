@@ -406,3 +406,19 @@ small,
     top 0.45s linear,
     left 0.45s linear;
 }
+
+.riskRed {
+  --signal: var(--color-danger);
+}
+.riskYellow {
+  --signal: var(--color-warning);
+}
+.riskGreen {
+  --signal: var(--color-primary);
+}
+.riskBand {
+  border-inline-start: 5px solid var(--signal);
+  padding: 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--signal) 14%, transparent);
+}

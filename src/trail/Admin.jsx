@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
-import { useTrail, remote, unwrap, attempt, now, set } from './state'
+import { useTrail, remote, unwrap, attempt, now, set, demoMode } from './state'
 import { refresh } from './refresh'
 import { activeGroup } from './separation'
 import { byId, onTrack } from './tracks'
 import { label, active } from './hazards'
 import { Photo } from './Reports'
 import { dd } from './coordinates'
+import { adminExamples, examples } from './examples'
 import Topo from './Topo'
 import './map.css'
 function Chart({ name, values }) {
@@ -36,12 +37,18 @@ export default function Admin() {
       <main className="page stack">
         <h1>{t('moderator')}</h1>
         <p>{t('access')}</p>
+        <button className="btn primary" onClick={() => demoMode(true, '/admin')}>
+          {t('demo')}
+        </button>
       </main>
     )
-  const groups = (s.allGroups || s.groups).filter((g) => activeGroup(g))
+  const sample = adminExamples(date)
+  const groups = (s.demo ? sample.groups : s.allGroups || s.groups).filter((g) => activeGroup(g))
   const track = byId(selected || groups[0]?.track || s.trackId)
-  const reports = s.reports,
-    alarms = s.sos.filter((r) => !r.cancelled_at)
+  const reports = s.demo
+      ? [...s.reports.filter((p) => !p.example), ...(s.moderation || examples(date))]
+      : s.reports,
+    alarms = (s.demo && !s.sos.length ? sample.sos : s.sos).filter((r) => !r.cancelled_at)
   const pins = [
     ...groups.map((g) => ({ ...onTrack(byId(g.track), 1), label: g.title })),
     ...alarms.filter((x) => x.lat != null).map((p) => ({ lat: p.lat, lon: p.lon, label: 'SOS' })),
@@ -67,11 +74,18 @@ export default function Admin() {
       await refresh()
     } else
       set({
-        reports: reports.map((p) =>
-          p.id === rid
-            ? { ...p, status: verdict, moderated: true, confirmed_at: verdict === 'confirmed' ? now() : null }
-            : p,
-        ),
+        [rid.startsWith('sample-') ? 'moderation' : 'reports']: reports
+          .filter((p) => !!p.example === rid.startsWith('sample-'))
+          .map((p) =>
+            p.id === rid
+              ? {
+                  ...p,
+                  status: verdict,
+                  moderated: true,
+                  confirmed_at: verdict === 'confirmed' ? now() : null,
+                }
+              : p,
+          ),
       })
   }
   async function broadcast(e) {
@@ -126,7 +140,10 @@ export default function Admin() {
         </label>
         <button className="btn primary">{t('send')}</button>
       </form>
+      <h2>{t('queueTitle')}</h2>
       {reports
+        .slice()
+        .sort((a, b) => Number(b.status === 'review') - Number(a.status === 'review'))
         .filter((p) => ['review', 'confirmed', 'new'].includes(p.status))
         .map((p) => (
           <article key={p.id} id={p.id} className="panel stack">
@@ -136,7 +153,7 @@ export default function Admin() {
             <small>
               {dd(p)} · {new Date(p.created_at).toLocaleString()}
             </small>
-            <p>{p.description}</p>
+            <p>{p.note ? t(p.note) : p.description}</p>
             <Photo photo={p.photo} />
             {p.review_hint && (
               <small>

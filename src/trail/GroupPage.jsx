@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Check, UsersRound, MapPin, FileText, Link2 } from 'lucide-react'
-import { useTrail, set, uid, attempt, now, remote, unwrap } from './state'
+import { useTrail, set, uid, attempt, now, demoMode, remote, unwrap } from './state'
 import { changeGroup, current, gear, updateGroup, warnings, activeGroup } from './groups'
 import { submit } from './dispatch'
 import { byId } from './tracks'
@@ -37,6 +37,12 @@ export default function GroupPage() {
     return (
       <main className="page stack">
         <h1>{t('group')}</h1>
+        {!remote() && !token && (
+          <button className="btn tint" onClick={() => demoMode(true, '/app/group')}>
+            <UsersRound />
+            {t('sampleHike')} · {t('example')}
+          </button>
+        )}
         <Setup
           token={token}
           done={() => {
@@ -89,7 +95,7 @@ export default function GroupPage() {
           {t('returnTime')} · {new Date(g.deadline).toLocaleString()} (+{g.buffer_minutes} min)
         </b>
         {new Date(g.deadline) < new Date() && <p className="danger">{t('late')}</p>}
-        {!remote() && <small>{t(s.demo ? 'demoOnly' : 'local')}</small>}
+        {!remote() && <small>{t(s.demo ? 'demoOnly' : 'guest')}</small>}
         <div className="row">
           {leader && (
             <button className="btn tint grow" onClick={() => show('invite')}>

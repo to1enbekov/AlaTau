@@ -180,7 +180,10 @@ export default function Reports({ sheet, show, focus, reports }) {
         {list.map((p) => (
           <button className="btn spread" key={p.id} onClick={() => show(p)}>
             {t(label(p.kind))}
-            <small>{t(p.status)}</small>
+            <small>
+              {p.example && t('example') + ' · '}
+              {t(p.status)}
+            </small>
           </button>
         ))}
       </Sheet>
@@ -193,13 +196,19 @@ export default function Reports({ sheet, show, focus, reports }) {
       <b>
         {t(levels[p.severity - 1])} · {t(p.status)}
       </b>
-      <p>{p.description}</p>
+      {p.example && (
+        <small>
+          {t('example')} · ✓ {p.votes.length}
+        </small>
+      )}
+      <p>{p.note ? t(p.note) : p.description}</p>
       <Photo photo={p.photo} />
       <small>
         {new Date(p.created_at).toLocaleString()} · {p.lat.toFixed(5)}, {p.lon.toFixed(5)} ·{' '}
         {p.altitude ?? '—'} m
       </small>
-      {uid() !== p.user_id &&
+      {(!p.example || s.demo) &&
+        uid() !== p.user_id &&
         !p.voted &&
         !p.moderated &&
         [true, false].map((yes) => (

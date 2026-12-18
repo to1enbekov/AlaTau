@@ -9,7 +9,8 @@ import { useTrail, remote, selectTrack, uid, attempt, unwrap } from './state'
 import { refresh } from './refresh'
 import { tracks } from './tracks'
 import { usePlan } from './usePlan'
-import { label } from './hazards'
+import { trailDistance } from './geo'
+import { label, active } from './hazards'
 import { useState } from 'react'
 function Elevation({ track }) {
   const { t } = useTranslation(),
@@ -54,6 +55,7 @@ export default function RoutesPage() {
   const { t } = useTranslation(),
     s = useTrail(),
     { track, forecasts, result } = usePlan()
+  const along = s.reports.filter((r) => active(r) && trailDistance(r, track.line) < 300)
   return (
     <main className="page stack">
       <h1>{t('routes')}</h1>
@@ -127,13 +129,18 @@ export default function RoutesPage() {
         {(result.factors.weather >= 65 || forecasts.some((f) => f.code >= 95 || f.gust >= 60)) && (
           <p className="danger">{t('decline')}</p>
         )}
-        <h2>
-          {t('risk')} · {result.score ?? '—'}/100
-        </h2>
-        <strong className={result.level === 'riskRed' ? 'danger' : ''}>{t(result.level)}</strong>
+        <div className={'riskBand ' + result.level}>
+          <h2>
+            {t('risk')} · {result.score}/100
+          </h2>
+          <strong>{t(result.level)}</strong>
+        </div>
+        {!result.complete && <small>{t('partial')}</small>}
         {Object.entries(result.factors).map(([k, v]) => (
           <div key={k} className="row spread">
-            <span>{t(k)}</span>
+            <span>
+              {t(k)} {result.assumed.includes(k) && <small>· {t('estimate')}</small>}
+            </span>
             <b>{v == null ? '—' : Math.round(v)}</b>
           </div>
         ))}
@@ -142,8 +149,14 @@ export default function RoutesPage() {
       <section className="panel stack">
         <h2>{t('forecast')}</h2>
         <small>
-          {s.demo ? t('demoOnly') : 'Open-Meteo'} · {new Date(result.end).toLocaleString()}
+          {s.demo ? t('demoOnly') : 'Open-Meteo'} ·{' '}
+          {new Date(forecasts.period || result.end).toLocaleString()}
         </small>
+        {forecasts.stale && (
+          <b>
+            {t('cachedWeather')} {new Date(forecasts.saved).toLocaleString()}
+          </b>
+        )}
         {forecasts.length ? (
           forecasts.map((r, i) => (
             <div key={i}>
@@ -157,17 +170,18 @@ export default function RoutesPage() {
             </div>
           ))
         ) : (
-          <p>{t('missing')}</p>
+          <p>{t('noWeather')}</p>
         )}
         <h3>{t('hazards')}</h3>
-        {result.samples.length ? (
-          result.samples.map((p) => (
+        {along.length ? (
+          along.map((p) => (
             <p key={p.id}>
+              {p.example && t('example') + ' · '}
               {t(label(p.kind))} · {t(p.status)} · {new Date(p.created_at).toLocaleString()}
             </p>
           ))
         ) : (
-          <p>{t(s.demo || (s.network && s.updated) ? 'noReports' : 'noFeed')}</p>
+          <p>{t('noReports')}</p>
         )}
       </section>
       <section className="panel">

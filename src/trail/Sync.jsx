@@ -18,7 +18,18 @@ export default function Sync() {
     Promise.all([loadSnapshot(owner), packageFor(owner + ':' + get().trackId), pending(owner)]).then(
       ([old, pack, queue]) => {
         if (owner !== uid() || get().demo) return
-        if (old && (!remote() || !navigator.onLine)) set(old)
+        if (old && (!remote() || !navigator.onLine))
+          set(
+            remote()
+              ? old
+              : {
+                  ...old,
+                  reports: [
+                    ...(old.reports || []).filter((r) => !r.example),
+                    ...get().reports.filter((r) => r.example),
+                  ],
+                },
+          )
         if (pack && !navigator.onLine) set({ reports: pack.reports })
         if (queue.length)
           set({

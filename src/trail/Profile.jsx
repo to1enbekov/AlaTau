@@ -38,7 +38,7 @@ export default function Profile() {
         {t(s.demo ? 'exitDemo' : 'demo')}
       </button>
       {!db ? (
-        <small>{t(s.demo ? 'demoOnly' : 'local')}</small>
+        <small>{t(s.demo ? 'demoOnly' : 'guest')}</small>
       ) : (
         <>
           {user && join && (
@@ -92,9 +92,11 @@ export default function Profile() {
             ))}
           </select>
         </label>
-        <small>
-          {t('sync')} · {s.updated ? new Date(s.updated).toLocaleString() : '—'}
-        </small>
+        {s.updated && (
+          <small>
+            {t('sync')} · {new Date(s.updated).toLocaleString()}
+          </small>
+        )}
       </section>
       {s.queue.map((q) => (
         <button

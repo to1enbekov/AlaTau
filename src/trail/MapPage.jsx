@@ -1,5 +1,14 @@
 import { lazy, Suspense, useState } from 'react'
-import { Layers, LocateFixed, ChevronDown, MapPin, MountainSnow, TriangleAlert } from 'lucide-react'
+import {
+  Wifi,
+  WifiOff,
+  Layers,
+  LocateFixed,
+  ChevronDown,
+  MapPin,
+  MountainSnow,
+  TriangleAlert,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useTrail, selectTrack, locate, attempt } from './state'
 import { byId, tracks, onTrack } from './tracks'
@@ -13,7 +22,9 @@ function Weather() {
     { t } = useTranslation()
   return (
     <div className="alert">
-      {forecasts.length ? forecasts.map((f) => f.alt + ' m · ' + f.temp + '°').join(' / ') : t('missing')}
+      {forecasts.length && !forecasts.stale
+        ? forecasts.map((f) => f.alt + ' m · ' + f.temp + '°').join(' / ')
+        : t('noWeather')}
     </div>
   )
 }
@@ -76,12 +87,19 @@ export default function MapPage() {
             <span>{track.title}</span>
             <ChevronDown size={18} />
           </button>
+          <span
+            className="glass rounded-full p-2"
+            role="img"
+            aria-label={t(s.network ? 'online' : 'offline')}
+          >
+            {s.network ? <Wifi size={17} /> : <WifiOff size={17} />}
+          </span>
           <button aria-label={t('layers')} className="icon glass" onClick={() => show('layers')}>
             <Layers />
           </button>
         </div>
-        {!s.demo && (!s.updated || !s.network) && (
-          <small className="glass self-start rounded-xl px-3 py-2">{t('noFeed')}</small>
+        {reports.some((p) => p.example) && (
+          <small className="glass self-start rounded-xl px-3 py-2">{t('examples')}</small>
         )}
         {layers.weather && <Weather />}
         {s.alerts
