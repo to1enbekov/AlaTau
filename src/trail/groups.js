@@ -1,3 +1,4 @@
+import { updateLocal } from './local'
 import { byId, onTrack } from './tracks'
 import { uid, get, set, remote, unwrap, now, selectTrack } from './state'
 import { refresh } from './refresh'
@@ -51,16 +52,16 @@ export async function createHike(data) {
     group_id: id,
     ...onTrack(byId(data.track), n),
   }))
-  set({
+  await updateLocal((state) => ({
     selected: id,
-    groups: [group, ...s.groups],
+    groups: [group, ...state.groups],
     members: [{ user_id: uid(), name: data.display_name, gear: [] }],
     points,
     checks: [],
     positions: [],
     messages: [],
     sharing: false,
-  })
+  }))
   selectTrack(data.track)
 }
 export async function updateGroup(table, values) {
@@ -71,11 +72,25 @@ export async function updateGroup(table, values) {
     q = table === 'groups' ? q.eq('id', g.id) : q.eq('group_id', g.id).eq('user_id', uid())
     await unwrap(q.select().single())
     await refresh()
-  } else if (table === 'groups')
-    set({ groups: get().groups.map((h) => (h.id === g.id ? { ...h, ...values } : h)) })
-  else set({ members: get().members.map((m) => (m.user_id === uid() ? { ...m, ...values } : m)) })
-  if (values.returned_at)
-    set({ sharing: false, positions: [], messages: [], members: [], points: [], checks: [], selected: null })
+  } else {
+    await updateLocal((state) => {
+      if (table !== 'groups')
+        return { members: state.members.map((m) => (m.user_id === uid() ? { ...m, ...values } : m)) }
+      const groups = state.groups.map((h) => (h.id === g.id ? { ...h, ...values } : h))
+      return values.returned_at
+        ? {
+            groups,
+            sharing: false,
+            positions: [],
+            messages: [],
+            members: [],
+            points: [],
+            checks: [],
+            selected: null,
+          }
+        : { groups }
+    })
+  }
 }
 export function locationRow(g, gps, battery) {
   return {

@@ -1,15 +1,15 @@
+import { updateLocal } from './local'
 import { drain, enqueue, pending, remove } from './outbox'
 import { get, set, remote, uid, unwrap, now } from './state'
 import { refresh } from './refresh'
 import { assessment, reputation, ttl } from './hazards'
 import i18n from '../i18n'
-export function localAction(type, data, photo) {
-  const s = get(),
-    row = { ...data, user_id: uid(), created_at: data.created_at || now() }
-  if (type === 'sos_events') set({ sos: [row, ...s.sos] })
-  if (type === 'cancel') set({ persistLocal: true, sos: s.sos.filter((x) => x.id !== data.id) })
-  if (type === 'group_messages') set({ messages: [...s.messages, row] })
-  if (type === 'checkins') set({ checks: [...s.checks, row] })
+function localChange(s, type, data, photo) {
+  const row = { ...data, user_id: uid(), created_at: data.created_at || now() }
+  if (type === 'sos_events') return { sos: [row, ...s.sos] }
+  if (type === 'cancel') return { sos: s.sos.filter((x) => x.id !== data.id) }
+  if (type === 'group_messages') return { messages: [...s.messages, row] }
+  if (type === 'checkins') return { checks: [...s.checks, row] }
   if (type === 'report') {
     const status = /https?:|казино|casino/i.test(row.description) ? 'review' : 'new'
     const report = {
@@ -19,20 +19,20 @@ export function localAction(type, data, photo) {
       trust: 50,
       expires_at: new Date(Date.parse(row.created_at) + ttl[row.kind] * 3600000).toISOString(),
     }
-    set({ reports: [report, ...s.reports] })
+    return { reports: [report, ...s.reports] }
   }
   if (type === 'vote') {
     const r = s.reports.find((r) => r.id === data.rid)
     if (r.user_id === uid() || r.voted) throw Error('Голос уже учтён')
     const votes = [...(r.votes || []), { present: data.yes, trust: 50 }]
     const status = assessment(votes, r.status)
-    set({
+    return {
       reports: s.reports.map((p) =>
         p.id === r.id
           ? { ...r, status, votes, voted: true, trust: reputation(r.trust, r.status, status) }
           : p,
       ),
-    })
+    }
   }
 }
 export async function deliver(type, data, photo) {
@@ -97,7 +97,7 @@ export async function retry() {
 }
 export async function submit(type, data, photo) {
   if (!remote()) {
-    localAction(type, data, photo)
+    await updateLocal((s) => localChange(s, type, data, photo))
     return get().demo ? 'demoOnly' : 'local'
   }
   if (!get().userId) throw Error(i18n.t('authRequired'))
@@ -111,7 +111,8 @@ export async function submit(type, data, photo) {
     }
   }
   const record = await enqueue(owner, type, data, photo)
-  if (!navigator.onLine || type === 'sos_events' || type === 'cancel') localAction(type, data, photo)
+  if (!navigator.onLine || type === 'sos_events' || type === 'cancel')
+    await updateLocal((s) => localChange(s, type, data, photo))
   set({ queue: await pending(owner) })
   if (navigator.onLine) await retry()
   const left = (await pending(owner)).find((x) => x.key === record.key)

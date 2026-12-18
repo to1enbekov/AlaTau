@@ -85,37 +85,10 @@ export default function Sync() {
     }
   }, [])
   useEffect(() => {
-    if (
-      s.userId !== user?.id ||
-      s.demo ||
-      (!s.groups.length && !s.reports.length && !s.sos.length && !s.updated && !s.persistLocal)
-    )
-      return
+    if (!remote() || !s.userId || s.userId !== user?.id || !s.updated) return
     const value = { groups: s.groups, selected: s.selected, points: s.points, updated: s.updated }
-    if (!remote())
-      Object.assign(value, {
-        members: s.members,
-        checks: s.checks,
-        messages: s.messages,
-        sos: s.sos,
-        reports: s.reports.map((r) => ({ ...r, photo: null })),
-      })
-    saveSnapshot(s.userId || 'local', value).catch(() => {})
-  }, [
-    s.groups,
-    s.selected,
-    s.points,
-    s.updated,
-    s.demo,
-    s.members,
-    s.checks,
-    s.messages,
-    s.sos,
-    s.reports,
-    s.persistLocal,
-    s.userId,
-    user?.id,
-  ])
+    saveSnapshot(s.userId, value).catch(() => {})
+  }, [s.groups, s.selected, s.points, s.updated, s.userId, user?.id])
   return (
     <>
       {s.toast && (
