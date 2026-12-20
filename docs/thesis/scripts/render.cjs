@@ -2,7 +2,7 @@
 // Usage: node render.cjs in.html out.png [out.pdf] [scale] [version]
 const path = require('path')
 const fs = require('fs')
-const pwPath = process.env.PW_PATH || 'C:/Users/knt/Desktop/ALA/AlaTau/node_modules/@playwright/test'
+const pwPath = process.env.PW_PATH || '@playwright/test'
 const { chromium } = require(pwPath)
 ;(async () => {
   const [, , input, png, pdf, scale = '2', version = ''] = process.argv
@@ -11,7 +11,7 @@ const { chromium } = require(pwPath)
   fs.writeFileSync(tmp, html)
   const browser = await chromium.launch()
   const page = await browser.newPage({ deviceScaleFactor: Number(scale) })
-  await page.goto('file:///' + tmp.replace(/\\/g, '/'))
+  await page.goto(require('node:url').pathToFileURL(path.resolve(tmp)).href)
   const size = await page.evaluate(() => ({ w: document.body.scrollWidth, h: document.body.scrollHeight }))
   await page.setViewportSize({ width: size.w, height: size.h })
   await page.screenshot({ path: png, fullPage: false })

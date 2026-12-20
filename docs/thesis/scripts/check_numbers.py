@@ -7,6 +7,7 @@ in facts.json and references.json. Writes build/number_check.md and exits 1 on u
 """
 import json, re, sys, pathlib
 import docx, openpyxl
+from verify_acceptance import check
 from pptx import Presentation
 
 TH = pathlib.Path(__file__).resolve().parents[1]
@@ -130,15 +131,16 @@ checks = [('M-1 median', f['m']['M1']['median']), ('M-1 p95', f['m']['M1']['p95'
           ('ratio', f['m']['M1']['ratio']), ('readiness', f['readiness']['total'] + ' %'), ('offline delivered', f['m']['M4']['delivered'])]
 presence = []
 for label, val in checks:
-    row = [label, val] + [('yes' if val in docs[d].replace(',', '.') else '–') for d in ['Chernovik.docx', 'Prezentatsiya.pptx', 'Pasport.docx', 'Rabochiy_list.docx']]
+    row = [label, val] + [('yes' if val.replace(' ', '') in docs[d].replace(',', '.').replace(' ', '').replace('\u00a0', '') else '–') for d in ['Chernovik.docx', 'Prezentatsiya.pptx', 'Pasport.docx', 'Rabochiy_list.docx']]
     presence.append(row)
 
-L = ['# Number consistency check', '', 'Every number in the documents was compared with the numbers in facts.json (and references.json for bibliographic data).', '',
+L = ['# Number consistency check', '', 'Numeric tokens were checked against facts.json and references.json after excluding identifiers, dates, source listings and common notation. Separate checks below compare the actual statuses and test links.', '',
      '| Document | Numbers checked | Unknown |', '|---|---:|---:|']
 for name in docs:
     L.append(f"| {name} | {totals[name]} | {sum(1 for p in problems if p[0] == name)} |")
 L += ['', '## Key values present in each document', '', '| Value | facts.json | Draft | Slides | Passport | Worksheet |', '|---|---|---|---|---|---|']
 L += ['| ' + ' | '.join(map(str, r)) + ' |' for r in presence]
+L += check(facts, OUT, docs)
 if problems:
     L += ['', '## Unknown numbers', '', '| Document | Number | Context |', '|---|---|---|'] + [f"| {a} | {b} | {c.strip()} |" for a, b, c in problems]
 (TH / 'build').mkdir(exist_ok=True)

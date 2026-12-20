@@ -4,7 +4,9 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.shared import Cm, Pt, RGBColor
-from docxgen import table_borders, set_cell_shading, fix_table_width
+from docxgen import table_borders, set_cell_shading, fix_table_width, keep_row_together, set_repeat_header
+from acceptance import reconcile
+import sys
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.drawing.image import Image as XLImage
@@ -14,6 +16,7 @@ OUT = TH / 'output'
 EVO = OUT / 'evidence'
 EVO.mkdir(parents=True, exist_ok=True)
 f = json.loads((TH / 'facts.json').read_text(encoding='utf-8'))
+reconcile(f)
 m, meta = f['m'], f['meta']
 M1, M2, M3, M4, M5, M6, M7 = (m[k] for k in ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7'])
 TBF = '[TO BE FILLED BY THE TEAM]'
@@ -34,6 +37,8 @@ def para(d, txt, size=None, bold=False, align=None, after=4, color=None):
     if align == 'c':
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(after)
+    if bold:
+        p.paragraph_format.keep_with_next = True
     r = p.add_run(txt); r.bold = bold
     if size:
         r.font.size = Pt(size)
@@ -53,6 +58,10 @@ def grid(d, rows, widths, size=10, header=True, shade='E8F5EC', bold_first=False
             r.bold = (header and i == 0) or (bold_first and j == 0)
             if header and i == 0:
                 set_cell_shading(c, shade)
+    if header:
+        set_repeat_header(t.rows[0])
+    for row in t.rows:
+        keep_row_together(row)
     fix_table_width(t, widths)
     return t
 
@@ -68,13 +77,13 @@ rows = [
     ['Topic and type of system', f"{meta['title_en']}. Mobile application (PWA for iOS/Android + Android APK) with a cloud backend (Supabase)."],
     ['Problem and aim', f"In 2025 rescuers carried out {f['context']['rescue_ops']} operations and rescued {f['context']['rescued']} people in the mountains of Almaty (Kazinform, 23.12.2025); hazard information and group arrangements are scattered across chats. Aim: one platform for crowdsourced hazards, live group coordination and SOS that works with poor connectivity."],
     ['Hypothesis', 'Realtime delivery with a local outbox brings a hazard report, a member position and an SOS to the group in ≤ 5 s for 95 % of events (p95 ≤ 5 s), at least 5 times faster than polling every 30 s, and delivers ≥ 95 % of offline reports after reconnection.'],
-    ['Main requirements with thresholds', 'R-05 report ≥ 95 % within 5 s; R-06 position ≥ 95 % within 5 s; R-07 separation ≥ 29/30 within 5 s, ≤ 1 false; R-08 SOS and cancel ≥ 95 % within 5 s, 3-s hold, call/SMS; R-09 offline ≥ 29/30 delivered; R-14 Lighthouse ≥ 85 / ≥ 90.'],
+    ['Main requirements with thresholds', 'R-05, R-06 and R-08 require at least 95 % of reports, positions and SOS events within 5 s. R-07 and R-09 require at least 29/30 detections and offline deliveries. R-16 queues alerts for members after the deadline plus reserve and for linked contacts 15 min later. A return cancels pending alerts.'],
     ['Architecture', 'Phone (React PWA/APK: UI, on-device risk index and separation detector, IndexedDB outbox, service worker, GPS) → HTTPS / WSS → Supabase (Auth, Data API + RPC, PostgreSQL + PostGIS + RLS, Realtime, pg_cron, Edge Functions, Storage) → Web Push; Vercel hosts the static app; external: map tiles, Open-Meteo, GSM 112/SMS. R-05/06/08 → Realtime; R-07/R-10 → phone; R-09 → outbox; R-02 → RLS.'],
     ['Solution', 'Report lifecycle with type-specific TTL and reputation-weighted votes (confirmed at S ≥ 1, closed at S ≤ −2); separation rule (distance to leader > threshold or > 150 m off track); deterministic risk index R = 0.32W + 0.28H + 0.16D + 0.14G + 0.10L; two-stage escalation of a missed return time; SOS with 3-s hold, call 112 and SMS draft.'],
-    ['Main result with a number', f"Report delivery median {M1['median']} s, p95 {M1['p95']} s vs. polling median {M1['base_median']} s ({M1['ratio']}× faster); positions p95 {M2['p95']} s; SOS p95 {M3['p95']} s; offline {M4['delivered']} delivered (p95 {M4['p95']} s); separation {M5['detected']}/{M5['n']}, {M5['false']} false; risk index {M6['identical']}/{M6['n']} identical; Lighthouse {M7['performance']['mean']}/{M7['accessibility']['mean']}; tests {f['tests']['passed']}/{f['tests']['total']} passed (n = 30 per measurement)."],
-    ['Readiness of the work', f"{f['readiness']['total']} % (weights of section 6 Г of the guidelines)."],
-    ['Status of requirements', f"{c.get('met', 0)} met in the tested environment; {c.get('partially met', 0)} partially met (R-01 external e-mail delivery); {c.get('not verified', 0)} not verified (R-15 push on physical phones)."],
-    ['Limitations', f"Both clients on one computer with a stable network (lower bound); offline emulated in Chromium; simulated GPS; with 30/30 the lower 95 % bound of the offline success rate is {M4['share_ci_low']} %; Lighthouse on a local build; no field test and no user study yet."],
+    ['Main result with a number', f"Median report delivery was {M1['median']} s with Realtime and {M1['base_median']} s with polling. The ratio was {M1['ratio']}×. The p95 was {M1['p95']} s for reports, {M2['p95']} s for positions and {M3['p95']} s for SOS. Offline delivery reached {M4['delivered']}. " + f['tests']['brief']],
+    ['Readiness of the work', f"{f['readiness']['total_exact']} % by section 6 Г ({f['readiness']['total']} % rounded)."],
+    ['Status of requirements', f['req']['brief'] + ' R-01 needs external email and iOS sign-in. R-12 needs native Kazakh review. R-15 needs physical push receipts.'],
+    ['Limitations', f"Two clients shared one computer. The Supabase server ran in ap-south-1. Positions and network loss were simulated. A temporary RLS policy isolated test reports. T-31 verified the R-16 queue without sending real messages. The lower 95 % bound for offline delivery was {M4['share_ci_low']} %."],
     ['Safety and ethics', 'GPS shared only with consent and only during a hike; medical card only during own SOS; call and SMS always started by the user; only synthetic data (database outside Kazakhstan); field test only with written consent and anonymised data.'],
     ['What next', 'Field test on iPhone + Android; own SMTP and e-mail sign-in in the installed PWA; push on locked phones; end-to-end escalation measurement; pilot with participants; expert review of first-aid and Kazakh texts.'],
 ]
@@ -92,8 +101,8 @@ grid(d, [['Material', 'Format / location', 'Ready (yes / no)', 'Comment']] + [
     ['Architecture diagram (text, slide, file)', 'architecture.png / .pdf; Figure 2.1; slide 5', 'yes', ''],
     ['Presentation (10 slides + backup)', 'Kanatbek_Nurdos_Prezentatsiya.pptx / .pdf', 'yes', '10 + 6 backup slides'],
     ['Project passport (1 page A4)', 'Kanatbek_Nurdos_Pasport.docx / .pdf', 'yes', 'print one copy'],
-    ['Demonstration and backup video', 'demo/: demo.mp4, crowdsourcing-live.mp4, AlaTau.apk, Demo_script.md', 'yes', 'live site + offline demo mode'],
-    ['Requirements matrix, tests, defect log', 'evidence/Requirements_matrix.xlsx, Test_cases.xlsx, Defect_log.xlsx', 'yes', ''],
+    ['Demonstration and backup video', 'Demo_script.md and demo/ with two videos and AlaTau.apk', 'yes', 'live site + offline demo mode'],
+    ['Requirements matrix, tests, defect log', 'evidence/Requirements_matrix.xlsx, Test_cases.xlsx, Defect_log.xlsx and sql/', 'yes', f"{f['req']['total']} requirements. {f['tests']['passed']}/{f['tests']['total']} cases passed."],
     ['Plagiarism report, AI declaration', 'Plagiarism_check.md, AI_Declaration.docx', 'partly', 'plagiarism check to be run by the team'],
     ['Participant consent (if people)', 'Consent_Form.docx (template)', 'template', 'no participants yet'],
     ['Copy on a second medium', '', '', TBF],
@@ -104,13 +113,13 @@ grid(d, [['No.', 'Slide', 'Headline (conclusion)', 'Time', 'Ready']] + [
     ['1', 'Title', 'AlaTau: a mobile platform for mountain tourism safety…', '0.5 min', 'yes'],
     ['2', 'Problem and aim', f"Rescuers helped {f['context']['rescued']} people in 2025 – hazard information still travels by chat", '1 min', 'yes'],
     ['3', 'Analogues and novelty', 'No analysed application joins crowdsourced hazards with control of one group', '1 min', 'yes'],
-    ['4', 'Requirements', 'Five key requirements have measurable thresholds', '1 min', 'yes'],
+    ['4', 'Requirements', f"Five of {f['req']['total']} requirements use a five-second target", '1 min', 'yes'],
     ['5', 'Architecture', 'Three tiers – every requirement is anchored to a component', '1.5 min', 'yes'],
     ['6', 'Key decision', 'Three transparent rules decide what the group sees', '1.5 min', 'yes'],
     ['7', 'Readiness', f"The work is {f['readiness']['total']} % ready", '1 min', 'yes'],
-    ['8', 'Verification and results', f"A report reaches the group in {M1['median']} s – {M1['ratio']}× faster than polling", '1.5 min', 'yes'],
-    ['9', 'Limitations', 'Proven in the lab, not yet on phones in the mountains', '0.5 min', 'yes'],
-    ['10', 'Conclusion and plan', 'Hypothesis confirmed in the lab; next step – field test', '0.5 min', 'yes'],
+    ['8', 'Verification and results', f"Median report delivery took {M1['median']} s with Realtime", '1.5 min', 'yes'],
+    ['9', 'Limitations', 'Field tests on phones are still needed', '0.5 min', 'yes'],
+    ['10', 'Conclusion and plan', f"The prototype met {f['req']['met']} of {f['req']['total']} requirements in the lab", '0.5 min', 'yes'],
 ], [1.0, 3.2, 8.6, 1.6, 1.6], size=9)
 para(d, '', after=6)
 para(d, 'В. System architecture', 12, True)
@@ -128,11 +137,11 @@ grid(d, [['Requirement', 'Component', 'Verification (test T-…, measurement M-�
     [f"{r['id']} {r['name']}", r['component'], r['tests'] + (f"; {k.replace('M', 'M-')}" if (k := next((a for a, b in f['m_map'].items() if b == r['id']), None)) else '')] for r in f['requirements']],
     [5.0, 6.5, 5.5], size=9)
 para(d, '', after=6)
-para(d, 'Г. Readiness (70 % assessment)', 12, True)
+para(d, 'Г. Weighted readiness assessment (section 6 Г)', 12, True)
 grid(d, [['Section', 'Weight, %', 'Readiness, %', 'Contribution, %']] + [[s['name'], s['weight'], s['ready'], s['contrib']] for s in f['readiness']['sections']]
      + [['Total', 100, '', f['readiness']['total_exact']]], [9.5, 2.4, 2.6, 2.5], size=9)
 para(d, '', after=2)
-grid(d, [['Total readiness (sum of contributions), %', f"{f['readiness']['total']} %"],
+grid(d, [['Total readiness (sum of contributions), %', f"{f['readiness']['total_exact']} % ({f['readiness']['total']} % rounded)"],
          ['If below 70 %: what and by when', 'Not applicable (≥ 70 %). Remaining work and dates: see the plan in the Conclusion of the draft; dates ' + TBF]], [8.5, 8.5], size=9, header=False, bold_first=True)
 para(d, '', after=6)
 para(d, 'Д. Project passport', 12, True)
@@ -144,8 +153,8 @@ grid(d, [['Question of the committee', 'Short answer (conclusion, then argument 
     ['What is new (according to the search)?', 'The combination for one group on one route: crowdsourced hazards with TTL and weighted votes + live group map with separation warnings + escalation of a missed return + SOS without mobile data; none of the four analogues documents all of them.'],
     ['Why this architecture; what if a component fails?', 'Push (Realtime) instead of polling and an offline outbox: report median ' + M1['median'] + ' s vs ' + M1['base_median'] + ' s with polling; if the network fails, actions wait in the outbox (' + M4['delivered'] + ' delivered after reconnect), and call/SMS remain available.'],
     ['Why this algorithm, platform, device?', 'Transparent formulas, because there are no incident data to train a model; PWA + Capacitor to install without stores on iOS and Android from one code base; Supabase for PostGIS, RLS and Realtime on a free tier.'],
-    ['How did you check that it works?', f"{f['tests']['passed']} of {f['tests']['total']} test cases passed and 7 measurements with 30 repetitions against the hosted backend; p95 ≤ {max(float(M1['p95']), float(M2['p95']), float(M3['p95']))} s for report, position and SOS."],
-    ['What did not work or was not verified; what will you add?', 'E-mail to external inboxes (R-01, needs own SMTP) and push on physical phones (R-15); field test and pilot with people – planned before the final defence.'],
+    ['How did you check that it works?', f['tests']['brief'] + ' T-31 checked the notification queue and cancellation for R-16 without sending messages.'],
+    ['Which checks remain open?', f['req']['brief'] + ' We still need to test external email on iOS, obtain a native review of the Kazakh text and verify push on both phones.'],
     ['What was done independently, what was reused, where was AI used?', 'Code written by the AI agent GPT-6.3 Astra (Codex) to the team\'s briefs; text drafted by Claude; open-source libraries and Supabase reused; requirements, review and verification by the team. ' + TBF],
 ], [5.5, 11.5], size=9)
 para(d, '', after=2)
@@ -158,7 +167,7 @@ grid(d, [['Item', 'Yes', 'No']] + [[x, '', ''] for x in [
     'Plagiarism check passed, AI declaration filled', 'All sources exist and are formatted uniformly', 'Files copied to a second medium']],
     [13.0, 2.0, 2.0], size=9)
 para(d, '', after=2)
-grid(d, [['Did you use an AI assistant? For what?', 'Yes. GPT-6.3 Astra in OpenAI Codex wrote the application code, tests, measurement scripts and repository documents; Claude (Anthropic) drafted the text of the note, the slides, this worksheet and the passport and checked the references. Details: AI_Declaration.docx.'],
+grid(d, [['Did you use an AI assistant? For what?', 'Yes. GPT-6.3 Astra in OpenAI Codex wrote the application code, tests, measurement scripts and repository documents; Claude (Anthropic) drafted the text of the note, the slides, this worksheet and the passport and checked the references. Codex updated the acceptance evidence and rebuilt the documents. See AI_Declaration.docx.'],
          ['What did you check manually (numbers, tests, sources)?', 'Automated: every number against facts.json, every reference via Crossref/HTTP or in a browser. Manually by the team: ' + TBF]],
      [5.5, 11.5], size=9, header=False, bold_first=True)
 d.save(OUT / 'Kanatbek_Nurdos_Rabochiy_list.docx')
@@ -171,7 +180,7 @@ para(d, f"Authors: Kanatbek N., Yeldossuly S., Tajibayev A., Tazhgaliyev T. · g
 ai = json.loads(json.dumps(f))  # copy
 rows = [['Item', 'Declaration']] + [
     ['AI tools used', 'GPT-6.3 Astra (code agent in OpenAI Codex): application code, database migrations, automated tests, measurement scripts, repository documentation (SRS, traceability, test cases, defect log, AI usage log). Claude (Anthropic, via Claude Code): draft text of the explanatory note, presentation, project passport, worksheet, this declaration and the consent template; search and verification of references; formatting scripts.'],
-    ['Purpose by area', 'Code: implementation according to the team\'s briefs (stages 1–4). Text: drafting and editing in English on the basis of the team\'s earlier draft and the measured data. Sources: search and automatic verification (Crossref, HTTP status, manual browser check where blocked). Review: consistency checks of numbers between documents.'],
+    ['Purpose by area', 'Codex also updated the R-16 evidence, checked the cross-document totals and rebuilt the package. Code: implementation according to the team\'s briefs (stages 1–4). Text: drafting and editing in English on the basis of the team\'s earlier draft and the measured data. Sources: search and automatic verification (Crossref, HTTP status, manual browser check where blocked). Review: consistency checks of numbers between documents.'],
     ['What the authors did', TBF + ' (topic and aims, requirements and acceptance briefs for each stage, manual review of the deployed site, decisions on design and scope, approval of measurements and of the text).'],
     ['What was checked manually', TBF + ' (which numbers, tests, sources and chapters each author checked personally).'],
     ['What was checked automatically', 'All numbers in the draft, slides, passport and worksheet are generated from facts.json, which is computed from CSV measurements and repository files; a script verifies that they match. All 48 references were checked (sources_check.md).'],
@@ -217,6 +226,10 @@ for lang in ('en', 'ru'):
     para(d, T[3], 11, after=10)
     para(d, T[4], 11, after=4)
 d.save(OUT / 'Consent_Form.docx')
+
+# Preserve verified evidence workbooks when only the publication is rebuilt.
+if '--documents-only' in sys.argv:
+    sys.exit(0)
 
 # ---------------- evidence: XLSX ----------------
 HDR = PatternFill('solid', fgColor='1E7F3B'); HF = Font(bold=True, color='FFFFFF')

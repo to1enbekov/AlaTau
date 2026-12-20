@@ -3,10 +3,10 @@
 The project developed AlaTau, a mobile platform for the safety of mountain hikers near Almaty based on crowdsourcing and the coordination of tourist groups. The results for each objective are as follows.
 
 1) Scientific sources and analogues were analysed (Chapter 1). The analysis showed that existing applications cover social planning, location sharing, expert observation of hazards or registration, but do not combine time-limited crowdsourced hazards with live coordination of one group and escalation of a missed return time. All {doc.refs} references were checked for existence.
-2) Fifteen requirements with measurable thresholds were specified, and a three-tier architecture (client on the phone, static hosting, Supabase backend) was designed with explicit protocols, a system boundary, failure behaviour and a mapping of every requirement to a component (Chapter 2).
+2) We specified {req.total} requirements with acceptance criteria (R-01 to R-16). A three-tier architecture (client on the phone, static hosting, Supabase backend) was designed with explicit protocols, a system boundary, failure behaviour and a mapping of every requirement to a component (Chapter 2).
 3) The report lifecycle with type-specific lifetime and reputation-weighted voting, the live group map with the separation detector, check-ins, chat, the escalation of a missed return time, SOS with call and SMS fallback, the offline outbox and the offline demonstration mode were implemented and released as version {meta.version} for PWA and Android (Chapter 4).
 4) A transparent risk index with five components and fixed weights was designed and implemented; it is deterministic and its sensitivity to each component was quantified (Sections 4.2 and 5.2.5).
-5) The platform was verified by automated tests and by seven measurements with repetitions (Chapter 5). {req.conclusion_text}
+5) The platform was verified by automated tests and by seven measurements with repetitions (Chapter 5). {req.conclusion_text} {tests.brief} T-31 confirmed that returning cancels queued alerts. No messages were sent to real recipients.
 
 **Hypothesis.** {hypothesis.short}
 
@@ -22,13 +22,15 @@ The project developed AlaTau, a mobile platform for the safety of mountain hiker
 
 # APPENDIX A Traceability matrix
 
-Table <<tab:trace>> links each requirement to the implementing component, the test cases and measurements and the result.
+Table <<tab:trace>> links all {req.total} requirements to their components and tests. Of these, {req.met} are met, {req.partial} partially met (R-01 and R-12) and {req.not_verified} not verified (R-15).
 
 ::table trace | Traceability matrix of requirements
 
 # APPENDIX B Test cases
 
-::table testcases | Test cases
+{tests.brief} The SQL test for R-16 covers queue entries and cancellation only.
+
+::table testcases | Acceptance test cases
 
 # APPENDIX C Defect log
 
@@ -57,6 +59,8 @@ The listings below are taken from the repository at commit {meta.commit} without
 ::table aidecl | Declaration on the use of AI tools
 
 # APPENDIX G Readiness table and package inventory
+
+The weighted estimate is {readiness.total_exact} %, rounded to {readiness.total} %. The eight section weights sum to 100 %.
 
 ::table readiness_full | Readiness of the work (section 6 Г of the guidelines)
 

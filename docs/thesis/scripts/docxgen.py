@@ -199,7 +199,7 @@ class Builder:
         text = re.sub(r'<<fig:([\w\-]+)>>', lambda m: self.fig_n[m.group(1)], text)
         text = re.sub(r'<<tab:([\w\-]+)>>', lambda m: self.tab_n[m.group(1)], text)
         text = re.sub(r'<<eq:([\w\-]+)>>', lambda m: '(' + self.eq_n[m.group(1)] + ')', text)
-        return text
+        return re.sub(r"(?<=\d) %", "\u00a0%", text)
 
     def runs(self, p, text, size=None, bold=None):
         # **bold**, *italic*, `code`
