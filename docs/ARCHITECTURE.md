@@ -22,7 +22,10 @@ flowchart TB
   Board --> DB
   Shell --> Export[GPX, JPG, видео на устройстве]
   Shell --> Risk[Оценка риска]
-  Risk --> Weather[Open-Meteo]
+  Risk --> LocalForecast[IndexedDB]
+  LocalForecast --> Proxy[Edge Function weather]
+  Proxy --> Cache[(weather_cache)]
+  Proxy --> Weather[Open-Meteo]
   Store --> API[Supabase Auth и Data API]
   API --> DB[(PostgreSQL, PostGIS, RLS)]
   Store --> Storage[Закрытое Storage]

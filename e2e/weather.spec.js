@@ -5,7 +5,7 @@ test('weather works without Supabase and the dated cache survives an outage', as
     const p = new URL(r.request().url()).searchParams
     expect(p.get('timezone')).toBe('Asia/Almaty')
     const date = Date.parse(p.get('start_date') + 'T00:00:00+05:00') / 1000
-    const time = Array.from({ length: 168 }, (_, i) => date + i * 3600)
+    const time = Array.from({ length: 216 }, (_, i) => date + i * 3600)
     const rows = [0, 1, 2].map((i) => ({
       hourly: {
         time,
@@ -17,8 +17,8 @@ test('weather works without Supabase and the dated cache survives an outage', as
         ),
       },
       daily: {
-        sunrise: Array.from({ length: 7 }, (_, i) => date + i * 86400 + 18000),
-        sunset: Array.from({ length: 7 }, (_, i) => date + i * 86400 + 68000),
+        sunrise: Array.from({ length: 9 }, (_, i) => date + i * 86400 + 18000),
+        sunset: Array.from({ length: 9 }, (_, i) => date + i * 86400 + 68000),
       },
     }))
     await r.fulfill({ json: rows })
@@ -48,6 +48,19 @@ test('weather works without Supabase and the dated cache survives an outage', as
   await page.reload()
   await expect(page.getByText(/Сохранённый прогноз от/)).toBeVisible()
   await expect(page.locator('.riskBand.riskRed')).toBeVisible()
+})
+test('no suggested day when the service has reached its quota', async ({ page }) => {
+  let calls = 0
+  await page.route('https://api.open-meteo.com/**', (r) => {
+    calls++
+    return r.fulfill({ status: 429, json: { reason: 'Daily API request limit exceeded' } })
+  })
+  await page.goto('/app/routes')
+  await expect(page.locator('.riskBand')).toBeVisible()
+  await expect.poll(() => calls).toBeGreaterThan(0)
+  await expect(page.locator('.week')).toHaveCount(0)
+  await expect(page.locator('[data-track-report]')).toHaveCount(2)
+  await expect(page.getByText(/Сообщений на треке · 2/).first()).toBeVisible()
 })
 test('moderation demo does not require or grant a role', async ({ page }) => {
   await page.goto('/admin')

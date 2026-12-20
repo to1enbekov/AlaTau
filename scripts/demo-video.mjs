@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises'
 import { strict as assert } from 'node:assert'
 
 const baseURL = process.env.SCREEN_URL || 'http://127.0.0.1:4175'
-const out = 'test-results/recording'
+const out = 'output/recording'
 await mkdir(out, { recursive: true })
 const browser = await chromium.launch()
 try {
@@ -64,6 +64,7 @@ try {
   await tab('Группа')
   await wait()
   await scroll('.member:nth-child(4)')
+  await scroll('.checkRail')
   await tab('Карта')
   await next(2)
   await next(3)

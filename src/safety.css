@@ -616,26 +616,54 @@ small,
   text-align: center;
 }
 .checkRail {
-  display: flex;
-  overflow: auto;
-  gap: 8px;
-}
-.checkRail > div {
-  flex: 1;
-  min-width: 96px;
-  text-align: center;
+  display: grid;
+  gap: 12px;
 }
 .checkRail button {
   display: flex;
   flex-direction: column;
-  border-top: 4px solid var(--edge);
-  font-size: 13px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+  padding: 12px 14px;
 }
-.checkRail .passed {
-  border-top-color: var(--color-primary);
+.checkRail button:disabled {
+  opacity: 1;
+}
+.checkRail button:not(:disabled) {
+  outline: 1px solid var(--color-primary);
+}
+.checkRail button > span:nth-child(2),
+.checkRail small {
+  font-size: 13px;
+  font-weight: 450;
 }
 .checkRail small {
-  font-size: 11px;
+  display: block;
+  padding: 4px 12px 0;
+}
+.checkRail small:empty {
+  display: none;
+}
+.checkRail progress {
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--edge);
+  accent-color: var(--color-primary);
+}
+.checkRail progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+.checkRail progress::-webkit-progress-value {
+  background: var(--color-primary);
+  border-radius: 8px;
 }
 
 .demoBar {

@@ -12,11 +12,13 @@
 > **Қауіп төнсе, 112 нөміріне қоңырау шалыңыз.** Демо режимінде сигнал жіберілмейді.
 > **In an emergency, call 112 directly.** Demo alerts stay on the device.
 
-<img width="29%" alt="Карта с учебным камнепадом" src="docs/screenshots/v2/P5/light-rockfall.webp"> <img width="29%" alt="Группа и предупреждение об отставании" src="docs/screenshots/v2/P5/dark-members.webp"> <img width="29%" alt="Учебная тревога" src="docs/screenshots/v2/P5/light-sos.webp">
+<img width="29%" alt="Карта с учебным камнепадом" src="docs/screenshots/v3/D/light-rockfall.webp"> <img width="29%" alt="Группа и предупреждение об отставании" src="docs/screenshots/v3/D/dark-group.webp"> <img width="29%" alt="Учебная тревога" src="docs/screenshots/v3/D/light-sos.webp">
 
 ## Выпуск 1.2.0
 
-[Две сессии Realtime, MP4](docs/crowdsourcing-live.mp4) · [Проверка](docs/LIVE.md) · [Скриншоты](docs/screenshots/v3/)
+Вход по email, Realtime, подтверждение отчётов, позиции и SOS в группе, почасовой кэш прогноза и сохранённая карта. [Установка на iPhone](docs/IPHONE.md). Для массовой отправки ссылок входа нужен собственный SMTP.
+
+[Итоги этапа 3](docs/ETAP3_REPORT.md) · [Две сессии Realtime, MP4](docs/crowdsourcing-live.mp4) · [Проверка](docs/LIVE.md) · [Скриншоты](docs/screenshots/v3/)
 
 [Что изменилось по 30 пунктам](docs/ETAP2_REPORT.md) · [Автономный показ, MP4](docs/demo.mp4) · [Новые скриншоты](docs/screenshots/v2/) · [Испытания на двух телефонах](docs/FIELD_TEST.md)
 

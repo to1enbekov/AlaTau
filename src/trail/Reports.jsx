@@ -189,7 +189,7 @@ export default function Reports({ sheet, show, focus, reports }) {
             {t(label(p.kind))}
             <small>
               {p.example && t('example') + ' · '}
-              {t(p.status)} · {ago(p.created_at)}
+              {t(p.status)} · {ago(p.created_at, s.demo ? s.demoTime : undefined)}
             </small>
           </button>
         ))}

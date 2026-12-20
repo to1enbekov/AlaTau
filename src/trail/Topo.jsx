@@ -6,12 +6,23 @@ const coords = (line, project) =>
         .join(','),
     )
     .join(' ')
-import { projection as fixedProject, unproject as fixedUnproject, xy } from './geo'
+import { projection as fixedProject, viewportFor, xy } from './geo'
 import { useEffect, useState, useMemo, useRef } from 'react'
+import VectorLabels from './VectorLabels'
 import { Point } from './Markers'
 import { cluster } from './pins'
 import { useTranslation } from 'react-i18next'
-export default function Topo({ track, layers, pins = [], reports = [], pick, focus, onReport }) {
+export default function Topo({
+  track,
+  layers,
+  pins = [],
+  reports = [],
+  pick,
+  focus,
+  onReport,
+  full = false,
+  online = navigator.onLine,
+}) {
   const { t } = useTranslation()
   const el = useRef(),
     [size, resize] = useState([380, 700])
@@ -28,21 +39,21 @@ export default function Topo({ track, layers, pins = [], reports = [], pick, foc
       .then((d) => setPaths(d.geometry.coordinates))
       .catch(() => {})
   }, [])
-  const fixed = ['furmanov', 'panorama', 'kim'].includes(track.id)
-  const drawing = useMemo(() => {
-    if (fixed) return { projection: fixedProject, unproject: fixedUnproject }
-    const xs = track.line.map((p) => p[0]),
-      ys = track.line.map((p) => p[1])
-    const x = Math.min(...xs),
-      y = Math.max(...ys)
-    const w = Math.max(...xs) - x || 0.001,
-      h = y - Math.min(...ys) || 0.001
-    return {
-      projection: ([a, b]) => [125 + ((a - x) * 750) / w, 190 + ((y - b) * 500) / h],
-      unproject: ([a, b]) => ({ lon: x + ((a - 125) * w) / 750, lat: y - ((b - 190) * h) / 500 }),
+  const { projection, unproject, fixed } = useMemo(() => viewportFor(track), [track])
+  const [features, show] = useState([])
+  useEffect(() => {
+    if (!full) return
+    let live = true
+    import('./vector')
+      .then((m) => m.overlay(track.id, unproject, online))
+      .then((data) => {
+        if (live) show(data)
+      })
+      .catch(() => {})
+    return () => {
+      live = false
     }
-  }, [fixed, track])
-  const { projection, unproject } = drawing
+  }, [full, track.id, unproject, online])
   const pathsLayer = useMemo(
     () => paths.map((line, i) => <polyline key={i} points={coords(line, fixedProject)} />),
     [paths],
@@ -50,6 +61,9 @@ export default function Topo({ track, layers, pins = [], reports = [], pick, foc
   const dots = reports.filter((p) => layers.coverage || !['signal', 'offline'].includes(p.kind))
   return (
     <div className={fixed ? 'topo' : 'topo schematic'} ref={el}>
+      {features.length > 0 && (
+        <VectorLabels features={features} projection={projection} width={width} height={height} />
+      )}
       <svg
         viewBox="0 0 1000 900"
         preserveAspectRatio="none"
@@ -97,7 +111,12 @@ export default function Topo({ track, layers, pins = [], reports = [], pick, foc
         ),
       )}
       <span className="credit">
-        {t('mapLite')} · <a href="https://www.openstreetmap.org/copyright">© OSM</a> · AWS DEM
+        {online
+          ? features.length
+            ? 'OpenFreeMap'
+            : t('baseMap')
+          : t('mapStored') + (features.length ? ' · OpenFreeMap' : '')}{' '}
+        · <a href="https://www.openstreetmap.org/copyright">© OSM</a> · AWS DEM
       </span>
     </div>
   )

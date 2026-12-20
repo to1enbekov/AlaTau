@@ -17,3 +17,4 @@ AGENTS.md
 *.jks
 test-results
 playwright-report
+output

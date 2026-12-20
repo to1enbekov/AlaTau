@@ -20,7 +20,7 @@ export default function Guide({ mode = 'guide', preview = false }) {
   const { t, i18n } = useTranslation(),
     s = useTrail(),
     plan = usePlan()
-  const { track, forecasts, result: r, members, start } = plan
+  const { track, forecasts, result: r, members, start, along } = plan
   const [messages, set] = useState([]),
     [busy, wait] = useState(false)
   const missing = gear
@@ -41,11 +41,11 @@ export default function Guide({ mode = 'guide', preview = false }) {
     '. ' +
     t('reportCount') +
     ' · ' +
-    r.samples.length +
+    along.length +
     '. ' +
-    r.samples
+    along
       .slice(0, 4)
-      .map((p) => t(label(p.kind)))
+      .map((p) => (p.example ? t('example') + ' · ' : '') + t(label(p.kind)))
       .join(', ')
   const conditions =
     forecasts.length && !forecasts.stale

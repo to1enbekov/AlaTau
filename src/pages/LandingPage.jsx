@@ -10,7 +10,7 @@ import { demoMode } from '../trail/state'
 import './landing.css'
 const Relief = lazy(() => import('../trail/Relief')),
   Explore = lazy(() => import('../trail/Explore'))
-const apk = 'https://github.com/to1enbekov/AlaTau/releases/download/v1.1.0/AlaTau.apk'
+const apk = 'https://github.com/to1enbekov/AlaTau/releases/download/v1.2.0/AlaTau.apk'
 class Boundary extends Component {
   state = { failed: false }
   static getDerivedStateFromError() {
@@ -59,7 +59,7 @@ function Install() {
             </p>
             <a className="btn primary" href={apk}>
               <ArrowDownToLine />
-              {t('apk')} · v1.1.0 · ≈ {measure(6, 'MB')}
+              {t('apk')} · v1.2.0 · ≈ {measure(6, 'MB')}
             </a>
           </>
         )}

@@ -11,8 +11,7 @@ import { useTrail, remote, selectTrack, uid, attempt, unwrap } from './state'
 import { refresh } from './refresh'
 import { tracks } from './tracks'
 import { usePlan } from './usePlan'
-import { trailDistance } from './geo'
-import { label, active } from './hazards'
+import { label } from './hazards'
 import { useState, lazy, Suspense } from 'react'
 const Flyover = lazy(() => import('./Flyover'))
 function Elevation({ track }) {
@@ -57,9 +56,8 @@ function Elevation({ track }) {
 export default function RoutesPage() {
   const { t } = useTranslation(),
     s = useTrail(),
-    { track, forecasts, result, members } = usePlan()
+    { track, forecasts, result, members, along } = usePlan()
   const [fly, show] = useState(false)
-  const along = s.reports.filter((r) => active(r) && trailDistance(r, track.line) < 300)
   return (
     <main className="page stack">
       <div className="row spread">
@@ -178,7 +176,9 @@ export default function RoutesPage() {
       <section className="panel stack">
         <h2>{t('forecast')}</h2>
         <small>
-          {s.demo ? t('demoOnly') : 'Open-Meteo'} · {dateTime(forecasts.period || result.end)}
+          {forecasts.snapshot
+            ? t('archiveWeather') + ' · ' + dateTime(forecasts.snapshot)
+            : (s.demo ? t('demoOnly') : 'Open-Meteo') + ' · ' + dateTime(forecasts.period || result.end)}
         </small>
         {forecasts.stale && (
           <b>
@@ -203,7 +203,7 @@ export default function RoutesPage() {
         <h3>{t('hazards')}</h3>
         {along.length ? (
           along.map((p) => (
-            <p key={p.id}>
+            <p key={p.id} data-track-report={p.id}>
               {p.example && t('example') + ' · '}
               {t(label(p.kind))} · {t(p.status)} · {dateTime(p.created_at)}
             </p>

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { remote, uid, attempt, unwrap, useTrail, now } from './state'
 import { packageFor, savePackage, removePackage } from './outbox'
 import { byId } from './tracks'
-import { trailDistance } from './geo'
+import { viewportFor, trailDistance } from './geo'
 import { cards } from './aid'
 function tiles(track) {
   const xs = track.line.map((p) => p[0]),
@@ -51,6 +51,9 @@ export default function Offline() {
         await cache.put(url, response)
         done++
       }
+      const { overlay } = await import('./vector')
+      const labels = await overlay(track.id, viewportFor(track).unproject, true)
+      bytes += new Blob([JSON.stringify(labels)]).size
       const pack = {
         id,
         track,

@@ -1,3 +1,5 @@
+import snapshot from './forecast-demo.json'
+import { sunWindow } from './timing'
 import { useState, useEffect } from 'react'
 import { get as read, set as save } from './weatherCache'
 import { onTrack } from './tracks'
@@ -26,22 +28,16 @@ export function summarize(row, alt, start, end, day = 0) {
   }
 }
 const pending = new Map()
-export async function forecast(track, start, end) {
-  const points = [0, 0.5, 1].map((n) => onTrack(track, n))
-  const day = dateKey(start),
-    key = 'v2:' + track.id + day + dateKey(end),
-    last = 'last:' + track.id
-  const cached = await read(key).catch(() => null)
-  const parse = ({ rows, saved }) => {
-    if (rows?.length !== points.length) throw Error('Missing samples')
-    return Object.assign(
-      rows.map((v, i) => summarize(v, points[i].altitude, start, end)),
-      { saved },
-    )
-  }
-  if (cached && cached.saved > Date.now() - 1800000) return parse(cached)
-  try {
-    if (!pending.has(key)) {
+const hour = 3600000
+export async function hourly(track) {
+  const key = 'hourly-v3:' + track.id
+  if (pending.has(key)) return pending.get(key)
+  const request = async () => {
+    const cached = await read(key).catch(() => null)
+    if (cached && Date.now() - cached.saved < hour) return cached
+    try {
+      const points = [0, 0.5, 1].map((n) => onTrack(track, n))
+      const url = import.meta.env.MODE === 'offline' ? null : import.meta.env.VITE_SUPABASE_URL?.trim()
       const params = new URLSearchParams({
         latitude: points.map((p) => p.lat).join(','),
         longitude: points.map((p) => p.lon).join(','),
@@ -50,31 +46,67 @@ export async function forecast(track, start, end) {
         timeformat: 'unixtime',
         hourly: fields,
         daily: 'sunrise,sunset',
-        start_date: day,
-        end_date: dateKey(end),
+        start_date: dateKey(Date.now()),
+        end_date: dateKey(Date.now() + 8 * 86400000),
       })
-      pending.set(
-        key,
-        fetch('https://api.open-meteo.com/v1/forecast?' + params, { signal: AbortSignal.timeout(8500) })
-          .then(async (res) => {
-            if (!res.ok) throw Error('forecast')
-            return { rows: await res.json(), saved: Date.now() }
-          })
-          .finally(() => pending.delete(key)),
+      const endpoint = url
+        ? url + '/functions/v1/weather?track=' + encodeURIComponent(track.id)
+        : 'https://api.open-meteo.com/v1/forecast?' + params
+      const response = await fetch(endpoint, {
+        signal: AbortSignal.timeout(12500),
+        headers: url ? { apikey: import.meta.env.VITE_SUPABASE_ANON_KEY } : {},
+      })
+      if (!response.ok) throw Error('weather')
+      const value = await response.json()
+      const raw = url ? value : { rows: value, saved: Date.now() }
+      if (
+        raw?.rows?.length !== 3 ||
+        !Number.isFinite(raw.saved) ||
+        !raw.rows.every((r) => r.hourly?.time?.length && r.daily?.sunrise?.length)
       )
+        throw Error('samples')
+      if (cached && cached.saved > raw.saved) return { ...cached, stale: true }
+      await save(key, raw).catch(() => {})
+      return { ...raw, stale: raw.source === 'stale' || Date.now() - raw.saved >= hour }
+    } catch {
+      if (cached) return { ...cached, stale: true }
+      throw Error('No weather')
     }
-    const raw = await pending.get(key),
-      rows = parse(raw)
-    await Promise.all([save(key, raw), save(last, { rows: [...rows], saved: raw.saved, start, end })]).catch(
-      () => {},
-    )
-    return rows
-  } catch {
-    if (cached) return Object.assign(parse(cached), { stale: true })
-    const old = await read(last).catch(() => null)
-    if (old) return Object.assign(old.rows, { saved: old.saved, stale: true, period: old.start })
-    return []
   }
+  const result = request().finally(() => pending.delete(key))
+  pending.set(key, result)
+  return result
+}
+export function forInterval(raw, track, start, end) {
+  return raw.rows.map((v, i) => {
+    const day = v.daily.sunrise.findIndex((n) => dateKey(n * 1000) === dateKey(start))
+    if (day < 0 || v.hourly.time.at(-1) * 1000 < end - 3599999 || v.hourly.time[0] * 1000 > start)
+      throw Error('Outside forecast')
+    return summarize(v, onTrack(track, i / 2).altitude, start, end, day)
+  })
+}
+export async function forecast(track, start, end) {
+  const last = 'last:' + track.id
+  try {
+    const raw = await hourly(track)
+    const rows = forInterval(raw, track, start, end)
+    if (!raw.stale) await save(last, { rows: [...rows], saved: raw.saved, start, end }).catch(() => {})
+    return Object.assign(rows, { saved: raw.saved, stale: !!raw.stale })
+  } catch {
+    const old = await read(last).catch(() => null)
+    return old ? Object.assign(old.rows, { saved: old.saved, stale: true, period: old.start }) : []
+  }
+}
+export function demoForecast(track, start, index = 0) {
+  const sun = sunWindow(track, start)
+  const archived = track.id === snapshot.track
+  const rows = snapshot.days[index].map((data, i) => ({
+    ...data,
+    ...sun,
+    alt: onTrack(track, i / 2).altitude,
+  }))
+  // Other routes use the same exercise conditions, always labelled as simulated.
+  return Object.assign(rows, { snapshot: archived ? snapshot.saved : null })
 }
 export function useWeather(track, start, end, demo) {
   const [data, setData] = useState(null)
@@ -100,18 +132,6 @@ export function useWeather(track, start, end, demo) {
       window.removeEventListener('online', update)
     }
   }, [track, start, end, demo, stamp])
-  if (demo)
-    return [0, 0.5, 1].map((p, i) => ({
-      alt: onTrack(track, p).altitude,
-      wind: 12 + i * 4,
-      gust: 20 + i * 7,
-      temp: 13 - i * 5,
-      rain: 0.2,
-      snow: 0,
-      zero: 3200,
-      code: 3,
-      sunrise: start - 3600000,
-      sunset: start + 12 * 3600000,
-    }))
+  if (demo) return demoForecast(track, start)
   return data?.stamp === stamp ? data.rows : []
 }

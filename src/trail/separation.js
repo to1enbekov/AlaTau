@@ -1,7 +1,11 @@
 import { distance, trailDistance } from './geo'
 import { byId } from './tracks'
 export function activeGroup(g, time = Date.now()) {
-  return !!g && !g.returned_at && Date.parse(g.starts_at) <= time && time < Date.parse(g.deadline) + 43200000
+  return (
+    !!g &&
+    !g.returned_at &&
+    (g.simulated === true || (Date.parse(g.starts_at) <= time && time < Date.parse(g.deadline) + 43200000))
+  )
 }
 export function current(s) {
   return s.groups.find((g) => g.id === s.selected && !g.returned_at) || s.groups.find((g) => !g.returned_at)

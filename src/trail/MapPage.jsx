@@ -1,5 +1,6 @@
+import { active } from './hazards'
 import { measure, number } from '../trail/format'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useState, useEffect, useCallback } from 'react'
 import {
   Wifi,
   WifiOff,
@@ -48,15 +49,20 @@ export default function MapPage() {
     coverage: true,
     weather: false,
   })
+  useEffect(() => {
+    const retry = () => {
+      if (window.WebGL2RenderingContext) change((old) => ({ ...old, terrain: true }))
+    }
+    window.addEventListener('online', retry)
+    return () => window.removeEventListener('online', retry)
+  }, [])
   const pins = [
     { ...onTrack(track, 0), label: t('startPin') },
     { ...onTrack(track, 1), label: track.title },
     ...people(s),
     ...(s.gps && !s.demo ? [{ ...s.gps, label: 'GPS' }] : []),
   ]
-  const reports = s.reports.filter(
-    (p) => ['new', 'confirmed'].includes(p.status) && new Date(p.expires_at) > new Date(),
-  )
+  const reports = s.reports.filter((p) => active(p, s.demoTime))
   const props = {
     track,
     layers,
@@ -68,13 +74,13 @@ export default function MapPage() {
       if (sheet === 'pick') show('placed')
     },
     onReport: (p) => show(p),
-    fallback: () => change((old) => ({ ...old, terrain: false })),
+    fallback: useCallback(() => change((old) => ({ ...old, terrain: false })), [change]),
   }
-  const lite = <Topo {...props} />
+  const lite = <Topo key={track.id} {...props} full online={s.network} />
   return (
     <main className="mapPage">
       {layers.terrain && s.network ? (
-        <Suspense fallback={lite}>
+        <Suspense fallback={<Topo {...props} online={true} />}>
           <Map3D key={track.id} {...props} />
         </Suspense>
       ) : (
@@ -117,7 +123,7 @@ export default function MapPage() {
             ✦ {t('digest')}
           </button>
           <div className="row">
-            {s.network && (
+            {s.network && !!window.WebGL2RenderingContext && (
               <button
                 aria-label={t('tilt')}
                 aria-pressed={layers.tilt}

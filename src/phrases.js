@@ -1,4 +1,18 @@
 export const phrases = {
+  archiveWeather: ['Учебный снимок Open-Meteo', 'Open-Meteo оқу болжамы', 'Open-Meteo training snapshot'],
+
+  firstBreak: ['Первый привал', 'Бірінші аялдама', 'First rest stop'],
+  middlePin: ['Середина маршрута', 'Бағыттың ортасы', 'Halfway point'],
+  pointNumber: ['Точка {{n}}', '{{n}}-нүкте', 'Point {{n}}'],
+  progressOf: [
+    'прошли {{done}} из {{total}}',
+    '{{total}} адамның {{done}}-і өтті',
+    '{{done}} of {{total}} checked in',
+  ],
+  mapStored: ['Сохранённая карта', 'Сақталған карта', 'Saved map'],
+  mapLoading: ['Загружаем карту', 'Карта жүктелуде', 'Loading map'],
+  baseMap: ['Рельеф и трек', 'Жер бедері және трек', 'Relief and track'],
+
   iosOpen: [
     'Откройте этот сайт в Safari на iPhone.',
     'Сайтты iPhone телефонында Safari арқылы ашыңыз.',
@@ -639,9 +653,9 @@ export const phrases = {
   back: ['Назад', 'Артқа', 'Back'],
   title: ['В горы вместе', 'Тауға бірге', 'Into the mountains together'],
   intro: [
-    'Следите за обстановкой на тропе, оставайтесь на связи с группой и держите координаты под рукой.',
-    'Соқпақтағы жағдайды бақылаңыз, топпен байланыста болыңыз және координаттарды біліңіз.',
-    'Check trail conditions, stay close to your group and keep your coordinates handy.',
+    'Безопасность в горах Алматы. Узнавайте об опасностях на тропе, следите за группой и делитесь координатами по SOS.',
+    'Алматы тауларындағы қауіпсіздік. Соқпақтағы қауіптерді біліп, топты бақылаңыз және SOS арқылы координаттармен бөлісіңіз.',
+    'Hike safely in the Almaty mountains. Check trail hazards, keep track of your group and share your location with SOS.',
   ],
   offline: ['Без сети', 'Желі жоқ', 'Offline'],
   settings: ['Настройки', 'Баптаулар', 'Settings'],
