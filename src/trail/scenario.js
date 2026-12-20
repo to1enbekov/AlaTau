@@ -3,15 +3,21 @@ const names = ['Нур', 'Алия', 'Тимур', 'Дана']
 const ids = ['me', 'alia', 'timur', 'dana']
 export const scenes = ['walking', 'behind', 'rockfall', 'verified', 'alarmDemo', 'notified', 'completed']
 const time = (base, seconds) => new Date(base + 1000 * seconds).toISOString()
+export function demoStart(base) {
+  const day = new Date(base + 5 * 3600000).toISOString().slice(0, 10)
+  return Date.parse(day + 'T08:00:00+05:00')
+}
 export function setup(base) {
+  const start = demoStart(base)
   const group = {
     id: 'hike',
     leader: 'me',
     track: 'furmanov',
     title: tracks[0].title,
     threshold: 300,
-    starts_at: time(base, -1800),
-    deadline: time(base, 30000),
+    starts_at: time(start, 0),
+    simulated: true,
+    deadline: time(start, 30000),
     buffer_minutes: 15,
   }
   const members = names.map((name, i) => ({
@@ -22,7 +28,7 @@ export function setup(base) {
   }))
   const points = [0.27, 0.52, 1].map((p, i) => ({
     id: 'pt' + i,
-    title: ['01 · 27%', '02 · 52%', '03 · 100%'][i],
+    title: ['firstBreak', 'middlePin', 'finishPin'][i],
     ...onTrack(tracks[0], p),
   }))
   return {
@@ -51,6 +57,9 @@ export function setup(base) {
 }
 export function frame(t, base, previous) {
   const stage = Math.min(6, Math.floor(t / 10))
+  const start = demoStart(base)
+  // One minute of playback represents the outing from 08:00 to 15:30 in Almaty.
+  const simulated = (seconds) => time(start, seconds * 450)
   const positions = ids.map((user_id, i) => {
     const lead = 0.19 + Math.min(t, 40) * 0.013
     const progress =
@@ -62,10 +71,15 @@ export function frame(t, base, previous) {
       battery: 91 - i * 9,
       accuracy: 7,
       heading: 100 + i * 7,
-      updated_at: time(base, t),
+      updated_at: simulated(t),
     }
   })
-  const update = { positions: stage === 6 ? [] : positions, gps: stage === 6 ? null : positions[0], stage }
+  const update = {
+    demoTime: start + t * 450000,
+    positions: stage === 6 ? [] : positions,
+    gps: stage === 6 ? null : positions[0],
+    stage,
+  }
   const event = {
     id: 'stone',
     user_id: 'timur',
@@ -75,8 +89,8 @@ export function frame(t, base, previous) {
     note: 'demoRocks',
     description: '',
     status: 'new',
-    created_at: time(base, 20),
-    expires_at: time(base, 172820),
+    created_at: simulated(20),
+    expires_at: time(start, 2 * 86400 + 9000),
     trust: 58,
   }
   if (stage >= 2 && previous.stage < 2) update.reports = [event, ...previous.reports]
@@ -90,18 +104,18 @@ export function frame(t, base, previous) {
               { trust: 50, present: true },
               { trust: 70, present: true },
             ],
-            confirmed_at: time(base, 30),
+            confirmed_at: simulated(30),
           }
         : r,
     )
   if (stage >= 4 && previous.stage < 4)
     update.sos = [
       ...previous.sos,
-      { ...positions[3], kind: 'injury', id: 'training', group_id: 'hike', created_at: time(base, 40) },
+      { ...positions[3], kind: 'injury', id: 'training', group_id: 'hike', created_at: simulated(40) },
     ]
   if (stage === 6) {
     update.sos = []
-    update.groups = previous.groups.map((g) => ({ ...g, returned_at: time(base, 60) }))
+    update.groups = previous.groups.map((g) => ({ ...g, returned_at: simulated(60) }))
   }
   if (stage !== previous.stage) {
     const messages = [...previous.messages]
@@ -110,7 +124,7 @@ export function frame(t, base, previous) {
         id: 'step' + i,
         system: true,
         event: scenes[i],
-        created_at: time(base, i * 10),
+        created_at: simulated(i * 10),
       })
     update.messages = messages
   }
@@ -118,7 +132,7 @@ export function frame(t, base, previous) {
   for (const [i, p] of previous.points.entries())
     for (const m of positions) {
       if (
-        t >= [9, 30, 59][i] &&
+        t >= [10, 30, 59][i] &&
         !(m.user_id === 'dana' && stage >= 1 && stage < 5) &&
         !checks.some((c) => c.user_id === m.user_id && c.checkpoint_id === p.id)
       )

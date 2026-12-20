@@ -10,8 +10,7 @@ import { demoMode } from '../trail/state'
 import './landing.css'
 const Relief = lazy(() => import('../trail/Relief')),
   Explore = lazy(() => import('../trail/Explore'))
-const apk = 'https://github.com/to1enbekov/AlaTau/releases/download/v1.1.0/AlaTau.apk'
-const bot = 'https://t.me/aalatau_bot'
+const apk = 'https://github.com/to1enbekov/AlaTau/releases/download/v1.2.0/AlaTau.apk'
 class Boundary extends Component {
   state = { failed: false }
   static getDerivedStateFromError() {
@@ -28,17 +27,23 @@ function Install() {
     <section id="install" className="installBlock">
       <div className="stack">
         <h2>{t('install')} AlaTau</h2>
-        <p>{t('withoutInstall')}</p>
         <div className="chips">
-          {['iOS', 'Android', 'Telegram'].map((p) => (
+          {['iOS', 'Android'].map((p) => (
             <button key={p} className={'btn ' + (p === platform ? 'primary' : '')} onClick={() => choose(p)}>
               {p}
             </button>
           ))}
         </div>
         {platform === 'iOS' ? (
-          <p>{t('installIos')}</p>
-        ) : platform === 'Android' ? (
+          <ol className="iosSteps">
+            {['iosOpen', 'iosShare', 'iosHome'].map((key, i) => (
+              <li key={key}>
+                <span>{i + 1}</span>
+                {t(key)}
+              </li>
+            ))}
+          </ol>
+        ) : (
           <>
             <p>{t('installAndroid')}</p>
             <button
@@ -54,20 +59,12 @@ function Install() {
             </p>
             <a className="btn primary" href={apk}>
               <ArrowDownToLine />
-              {t('apk')} · v1.1.0 · ≈ {measure(6, 'MB')}
+              {t('apk')} · v1.2.0 · ≈ {measure(6, 'MB')}
             </a>
           </>
-        ) : (
-          <a className="btn" href={bot}>
-            {t('openBot')} ↗
-          </a>
         )}
       </div>
-      <QRCodeSVG
-        value={platform === 'Android' ? apk : platform === 'iOS' ? location.origin : bot}
-        size={148}
-        marginSize={3}
-      />
+      {platform === 'Android' && <QRCodeSVG value={apk} size={148} marginSize={3} />}
     </section>
   )
 }
@@ -273,7 +270,6 @@ export default function LandingPage() {
           <p>{t('diploma')}</p>
           <p>{t('emergency')}</p>
           <div className="row spread">
-            <a href={bot}>@aalatau_bot ↗</a>
             <a href="https://github.com/to1enbekov/AlaTau">GitHub ↗</a>
           </div>
           <small>© OpenStreetMap contributors · Mapzen / AWS Terrain Tiles</small>

@@ -1,63 +1,85 @@
 import { Segments } from './Widgets'
-import i18n from '../i18n'
 import { appOrigin } from './links'
-import { useEffect, useRef, useState } from 'react'
+import { native, deadlines } from './native'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import { purge } from './outbox'
 import { useTrail, remote, attempt, unwrap, notify, uid } from './state'
 import { refresh } from './refresh'
-export function Telegram({ link }) {
-  const host = useRef()
+function Notifications() {
+  const { t } = useTranslation()
+  const [enabled, change] = useState(false)
   useEffect(() => {
-    window.onTelegramAuth = (widget) =>
-      attempt(async () => {
-        const { data, error } = await remote().functions.invoke('telegram-auth', { body: { widget, link } })
-        if (error) throw error
-        if (data.session) await remote().auth.setSession(data.session)
-        if (data.linked) notify('Telegram ✓')
-      })
-    const script = document.createElement('script')
-    script.src = 'https://telegram.org/js/telegram-widget.js?22'
-    script.async = true
-    Object.assign(script.dataset, {
-      telegramLogin: 'aalatau_bot',
-      size: 'large',
-      onauth: 'onTelegramAuth(user)',
-      requestAccess: 'write',
-    })
-    const target = host.current
-    target.append(script)
-    return () => {
-      target.replaceChildren()
-      delete window.onTelegramAuth
+    let closed = false
+    async function read() {
+      if (native) {
+        const { LocalNotifications } = await import('@capacitor/local-notifications')
+        return (await LocalNotifications.checkPermissions()).display === 'granted'
+      }
+      const reg = await navigator.serviceWorker?.getRegistration()
+      return !!(await reg?.pushManager?.getSubscription())
     }
-  }, [link])
-  return <div ref={host} />
-}
-async function push() {
-  const db = remote(),
-    { data } = await db.functions.invoke('telegram-auth', { body: { vapid: true } })
+    read()
+      .then((on) => {
+        if (!closed) change(on)
+      })
+      .catch(() => {})
+    return () => {
+      closed = true
+    }
+  }, [])
   if (
-    !data?.key ||
-    !('PushManager' in window) ||
-    !navigator.serviceWorker ||
-    window.Capacitor?.isNativePlatform?.()
+    /iPhone|iPad/.test(navigator.userAgent) &&
+    !navigator.standalone &&
+    !matchMedia('(display-mode: standalone)').matches
   )
-    throw Error(i18n.t('pushError'))
-  const sw = await navigator.serviceWorker.ready
-  const sub =
-    (await sw.pushManager.getSubscription()) ||
-    (await sw.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: data.key }))
-  await unwrap(
-    db
-      .from('push_subscriptions')
-      .upsert(
-        { user_id: uid(), subscription: sub.toJSON(), endpoint: sub.endpoint },
-        { onConflict: 'endpoint' },
-      ),
+    return <small>{t('iosPush')}</small>
+  async function toggle() {
+    if (native) {
+      const { LocalNotifications } = await import('@capacitor/local-notifications')
+      if ((await LocalNotifications.requestPermissions()).display !== 'granted')
+        throw Error(t('needPermission'))
+      window.dispatchEvent(new Event('reminders'))
+      change(true)
+      return
+    }
+    if (!('PushManager' in window) || !navigator.serviceWorker || !('Notification' in window))
+      throw Error(t('pushError'))
+    if (!enabled && (await Notification.requestPermission()) !== 'granted') throw Error(t('needPermission'))
+    const sw = await navigator.serviceWorker.ready
+    const db = remote()
+    let sub = await sw.pushManager.getSubscription()
+    if (enabled && sub) {
+      await unwrap(db.from('push_subscriptions').delete().eq('endpoint', sub.endpoint))
+      await sub.unsubscribe()
+      change(false)
+      return
+    }
+    const { data } = await db.functions.invoke('notify', { method: 'GET' })
+    if (!data?.key) throw Error(t('pushError'))
+    sub ||= await sw.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: data.key })
+    try {
+      await unwrap(
+        db
+          .from('push_subscriptions')
+          .upsert(
+            { user_id: uid(), subscription: sub.toJSON(), endpoint: sub.endpoint },
+            { onConflict: 'endpoint' },
+          ),
+      )
+    } catch (e) {
+      await sub.unsubscribe()
+      throw e
+    }
+    change(true)
+    notify('Web Push ✓')
+  }
+  return (
+    <button className="btn" disabled={native && enabled} onClick={() => attempt(toggle)}>
+      {enabled ? (native ? t('localEnabled') : t('disablePush')) : t('push')}
+    </button>
   )
-  notify('Web Push ✓')
 }
 async function logout() {
   const db = remote()
@@ -67,6 +89,7 @@ async function logout() {
     await unwrap(db.from('push_subscriptions').delete().eq('endpoint', sub.endpoint))
     await sub.unsubscribe()
   }
+  await deadlines([])
   await purge(uid())
   await db.auth.signOut()
   location.replace('/')
@@ -123,24 +146,7 @@ export function Personal() {
             }
           />
         </label>
-        <button className="btn" onClick={() => attempt(push)}>
-          {t('push')}
-        </button>
-        <label className="row spread">
-          Telegram
-          <input
-            type="checkbox"
-            checked={!!s.profile.telegram}
-            onChange={(e) =>
-              attempt(async () => {
-                await unwrap(
-                  db.from('hiking_preferences').upsert({ user_id: uid(), telegram: e.target.checked }),
-                )
-                await refresh()
-              })
-            }
-          />
-        </label>
+        <Notifications />
       </section>
       <form
         className="panel stack"

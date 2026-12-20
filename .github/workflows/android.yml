@@ -27,8 +27,8 @@ jobs:
       - run: npm ci
       - run: npm run build && npx cap sync android
         env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
       - name: Assemble APKs
         working-directory: android
         run: |
@@ -67,6 +67,6 @@ jobs:
           name: android
       - run: |
           sha256sum AlaTau.apk > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "AlaTau $GITHUB_REF_NAME" --notes "Подписанная учебная сборка. Демонстрация работает без аккаунта. Облачные каналы не подключены. В экстренной ситуации звоните 112." AlaTau.apk SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "AlaTau $GITHUB_REF_NAME" --notes "Подписанная учебная сборка. Демонстрация работает без аккаунта. Для совместных походов доступен вход по email. В экстренной ситуации звоните 112." AlaTau.apk SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ github.token }}

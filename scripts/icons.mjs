@@ -10,7 +10,13 @@ for (const n of [180, 192, 512, 1024])
     .toFile('public/icon-' + n + '.png')
 const links = []
 for (const [w, h, d] of [
+  [320, 568, 2],
   [375, 667, 2],
+  [360, 780, 3],
+  [414, 736, 3],
+  [414, 896, 3],
+  [428, 926, 3],
+  [390, 844, 2],
   [390, 844, 3],
   [393, 852, 3],
   [430, 932, 3],
@@ -19,7 +25,7 @@ for (const [w, h, d] of [
   [402, 874, 3],
   [440, 956, 3],
 ]) {
-  const f = 'splash-' + w + '.png'
+  const f = 'splash-' + w + 'x' + h + '-' + d + '.png'
   await sharp({ create: { width: w * d, height: h * d, channels: 3, background: '#123c30' } })
     .composite([
       {

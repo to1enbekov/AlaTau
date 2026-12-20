@@ -4,7 +4,7 @@ import { tracks } from './tracks'
 import { Point } from './Markers'
 import { cluster } from './pins'
 import { useEffect, useRef, useState } from 'react'
-import { xy } from './geo'
+import { xy, viewportFor } from './geo'
 const theme = getComputedStyle(document.documentElement)
 const color = (key) => theme.getPropertyValue('--' + key).trim()
 const dem = {
@@ -18,6 +18,11 @@ const dem = {
 const geo = (geometry, properties = {}) => ({ type: 'Feature', geometry, properties })
 export default function Map3D({ track, layers, pins, reports, pick, focus, onReport, fallback }) {
   const map = useRef()
+  const [mounted, ready] = useState(false)
+  useEffect(() => {
+    if (!mounted) return
+    import('./vector').then((m) => m.overlay(track.id, viewportFor(track).unproject, true)).catch(() => {})
+  }, [mounted, track])
   const [camera, update] = useState({ zoom: 12, pitch: 0 })
   useEffect(() => {
     map.current?.easeTo({ pitch: layers.tilt ? 55 : 0, duration: 450 })
@@ -25,6 +30,35 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
   useEffect(() => {
     if (focus) map.current?.easeTo({ center: xy(focus), duration: 500 })
   }, [focus])
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!map.current?.getMap().isStyleLoaded() && !map.current?.getStyle()?.layers?.length) fallback()
+    }, 12000)
+    return () => clearTimeout(timer)
+  }, [fallback])
+  useEffect(() => {
+    const m = mounted && map.current?.getMap()
+    if (!m) return
+    const el = m.getContainer()
+    const layout = () => {
+      const top = el.closest('.mapPage')?.querySelector('.mapTop')?.getBoundingClientRect().bottom || 0
+      const bottom =
+        el.closest('.mapPage')?.querySelector('.mapFoot')?.getBoundingClientRect().top || innerHeight
+      const markers = [...el.querySelectorAll('.maplibregl-marker')]
+      const visible = markers.map((marker) => {
+        const rect = marker.getBoundingClientRect()
+        return rect.top > top && rect.bottom < bottom
+      })
+      markers.forEach((marker, i) => marker.classList.toggle('outsideMap', !visible[i]))
+    }
+    layout()
+    m.on('move', layout)
+    m.on('idle', layout)
+    return () => {
+      m.off('move', layout)
+      m.off('idle', layout)
+    }
+  }, [reports, pins, mounted])
   const dots = reports.filter((p) => layers.coverage || !['offline', 'signal'].includes(p.kind))
   const data = {
     type: 'FeatureCollection',
@@ -38,17 +72,21 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
           [Math.min(...track.line.map((p) => p[0])), Math.min(...track.line.map((p) => p[1]))],
           [Math.max(...track.line.map((p) => p[0])), Math.max(...track.line.map((p) => p[1]))],
         ],
-        fitBoundsOptions: { padding: 84, maxZoom: 15 },
+        fitBoundsOptions: { padding: { top: 132, left: 74, right: 80, bottom: 192 }, maxZoom: 15 },
         pitch: layers.tilt ? 55 : 0,
       }}
       mapStyle="https://tiles.openfreemap.org/styles/liberty"
       attributionControl={{ compact: true }}
       maxPitch={75}
       onError={(e) => {
-        if (!map.current?.getStyle()?.layers?.length && e.error) fallback()
+        if (/webgl|context creation/i.test(e.error?.message || '')) fallback()
       }}
-      onMoveEnd={(e) => update(e.viewState)}
-      onLoad={(e) => update({ zoom: e.target.getZoom(), pitch: e.target.getPitch() })}
+      onMoveEnd={(e) => update({ ...e.viewState })}
+      onResize={(e) => update({ zoom: e.target.getZoom(), pitch: e.target.getPitch() })}
+      onLoad={(e) => {
+        ready(true)
+        update({ zoom: e.target.getZoom(), pitch: e.target.getPitch() })
+      }}
       onClick={(e) => {
         if (e.originalEvent.target.closest('.point')) return
         pick?.({
@@ -57,13 +95,31 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
           altitude: map.current.getMap().queryTerrainElevation(e.lngLat),
         })
       }}
-      terrain={{ source: 'relief', exaggeration: 1.15 }}
+      terrain={layers.tilt ? { source: 'relief', exaggeration: 1.15 } : undefined}
     >
       <NavigationControl position="top-right" visualizePitch />
       <Source id="relief" {...dem} />
       <Source id="shading" {...dem}>
-        <Layer id="shade" type="hillshade" paint={{ 'hillshade-exaggeration': 0.38 }} />
+        <Layer id="shade" type="hillshade" paint={{ 'hillshade-exaggeration': 0.22 }} />
       </Source>
+      <Layer
+        id="peak-label"
+        type="symbol"
+        source="openmaptiles"
+        source-layer="mountain_peak"
+        minzoom={10}
+        layout={{
+          'text-field': ['coalesce', ['get', 'name:ru'], ['get', 'name'], ''],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 12,
+          'text-padding': 5,
+        }}
+        paint={{
+          'text-color': color('color-text'),
+          'text-halo-color': color('color-card'),
+          'text-halo-width': 1.4,
+        }}
+      />
       <Source type="geojson" data="/paths.geojson">
         <Layer
           id="paths"
@@ -108,7 +164,9 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
           key={p.index ? p.user_id : p.id || p.label}
           longitude={p.lon}
           latitude={p.lat}
-          style={{ zIndex: p.focused ? 5 : p.index ? 4 : p.kind ? 3 : 1 }}
+          style={{
+            zIndex: p.focused ? 5 : p.index ? 4 : p.kind ? 3 : 1,
+          }}
         >
           <Point
             p={p}

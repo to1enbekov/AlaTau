@@ -1,4 +1,56 @@
 export const phrases = {
+  archiveWeather: ['Учебный снимок Open-Meteo', 'Open-Meteo оқу болжамы', 'Open-Meteo training snapshot'],
+
+  firstBreak: ['Первый привал', 'Бірінші аялдама', 'First rest stop'],
+  middlePin: ['Середина маршрута', 'Бағыттың ортасы', 'Halfway point'],
+  pointNumber: ['Точка {{n}}', '{{n}}-нүкте', 'Point {{n}}'],
+  progressOf: [
+    'прошли {{done}} из {{total}}',
+    '{{total}} адамның {{done}}-і өтті',
+    '{{done}} of {{total}} checked in',
+  ],
+  mapStored: ['Сохранённая карта', 'Сақталған карта', 'Saved map'],
+  mapLoading: ['Загружаем карту', 'Карта жүктелуде', 'Loading map'],
+  baseMap: ['Рельеф и трек', 'Жер бедері және трек', 'Relief and track'],
+
+  iosOpen: [
+    'Откройте этот сайт в Safari на iPhone.',
+    'Сайтты iPhone телефонында Safari арқылы ашыңыз.',
+    'Open this site in Safari on your iPhone.',
+  ],
+  iosShare: [
+    'Нажмите «Поделиться» и выберите «На экран Домой».',
+    '«Бөлісу» түймесін басып, «Басты экранға қосу» тармағын таңдаңыз.',
+    'Tap Share and choose Add to Home Screen.',
+  ],
+  iosHome: [
+    'Нажмите «Добавить» и откройте AlaTau с экрана «Домой».',
+    '«Қосу» түймесін басып, басты экраннан AlaTau қолданбасын ашыңыз.',
+    'Tap Add, then open AlaTau from your Home Screen.',
+  ],
+  iosPush: [
+    'Для Web Push на iOS 16.4 и новее откройте AlaTau с экрана «Домой».',
+    'iOS 16.4 және кейінгі нұсқаларында Web Push үшін AlaTau қолданбасын басты экраннан ашыңыз.',
+    'On iOS 16.4 or later, launch AlaTau from your Home Screen to use Web Push.',
+  ],
+
+  smsCoords: ['SMS с координатами', 'Координаттары бар SMS', 'SMS with coordinates'],
+
+  returnReminder: [
+    'Подтвердите возвращение группы или уточните время.',
+    'Топтың оралғанын растаңыз немесе уақытын жаңартыңыз.',
+    'Confirm the group’s return or update the time.',
+  ],
+
+  localEnabled: ['Уведомления разрешены', 'Хабарламаларға рұқсат берілді', 'Notifications allowed'],
+  disablePush: ['Отключить Web Push', 'Web Push өшіру', 'Disable Web Push'],
+
+  authRetry: [
+    'Откройте ссылку в приложении на том же телефоне или запросите новую.',
+    'Сілтемені сол телефондағы қолданбада ашыңыз немесе жаңасын сұраңыз.',
+    'Open the link in the app on the same phone or request a new link.',
+  ],
+
   alreadyVoted: ['Голос уже учтён', 'Дауыс есепке алынды', 'Vote already counted'],
   needPermission: [
     'Нужно разрешение на уведомления',
@@ -113,9 +165,9 @@ export const phrases = {
     'Do I need to install anything?',
   ],
   faqA1: [
-    'Откройте сайт в браузере или Telegram. Для быстрого доступа добавьте PWA на экран «Домой» или скачайте APK для Android.',
-    'Сайтты браузерде немесе Telegram арқылы ашыңыз. Жылдам ашу үшін PWA-ны басты экранға қосыңыз немесе Android үшін APK жүктеңіз.',
-    'Use a browser or Telegram. You can also add the PWA to your home screen or download the Android APK.',
+    'Откройте сайт в браузере. Для быстрого доступа добавьте PWA на экран «Домой» или скачайте APK для Android.',
+    'Сайтты браузерде ашыңыз. Жылдам ашу үшін PWA-ны басты экранға қосыңыз немесе Android үшін APK жүктеңіз.',
+    'Use a browser. You can also add the PWA to your home screen or download the Android APK.',
   ],
   faqQ2: ['Что доступно без интернета?', 'Интернетсіз не жұмыс істейді?', 'What works offline?'],
   faqA2: [
@@ -130,9 +182,9 @@ export const phrases = {
     'No. Call 112 yourself in an emergency. Demo alerts are simulated. As a guest you can send coordinates by SMS.',
   ],
   withoutInstall: [
-    'Работает без установки · Браузер и Telegram',
-    'Орнатусыз жұмыс істейді · Браузер және Telegram',
-    'No installation needed · Browser and Telegram',
+    'Работает без установки · Браузер',
+    'Орнатусыз жұмыс істейді · Браузер',
+    'No installation needed · Browser',
   ],
   simulate: ['Поход за минуту', 'Бір минуттық жорық', 'A hike in one minute'],
 
@@ -360,11 +412,6 @@ export const phrases = {
     'Тау туризмінің қауіпсіздігі, өзара көмек және топтарды үйлестіру жөніндегі дипломдық жоба.',
     'A diploma project on mountain safety, crowdsourcing and group coordination.',
   ],
-  installIos: [
-    'В Safari откройте меню «Поделиться», выберите «На экран Домой» и нажмите «Добавить».',
-    'Safari-де «Бөлісу» → «Басты экранға қосу» → «Қосу» тармақтарын таңдаңыз.',
-    'Open Share in Safari, choose Add to Home Screen, then Add.',
-  ],
   installAndroid: [
     'Откройте меню ⋮ в Chrome и нажмите «Установить приложение».',
     'Chrome мәзірінен ⋮ «Қолданбаны орнату» таңдаңыз.',
@@ -372,7 +419,6 @@ export const phrases = {
   ],
   apk: ['Скачать APK для Android', 'Android үшін APK жүктеу', 'Download Android APK'],
   rotate: ['Повернуть рельеф', 'Бедерді бұру', 'Rotate terrain'],
-  openBot: ['Открыть бота', 'Ботты ашу', 'Open bot'],
 
   ask: ['Задайте вопрос', 'Сұрақ қойыңыз', 'Ask a question'],
   rules: ['Локальные правила', 'Жергілікті ережелер', 'Local rules'],
@@ -465,7 +511,6 @@ export const phrases = {
   push: ['Включить уведомления', 'Хабарламаларды қосу', 'Enable push'],
   experience: ['Опыт', 'Тәжірибе', 'Experience'],
   logout: ['Выйти', 'Шығу', 'Sign out'],
-  link: ['Связать Telegram', 'Telegram қосу', 'Link Telegram'],
   privacy: [
     'Медкарта доступна вашей активной группе только во время SOS.',
     'Медицина картасы белсенді топқа тек SOS кезінде ашылады.',
@@ -608,9 +653,9 @@ export const phrases = {
   back: ['Назад', 'Артқа', 'Back'],
   title: ['В горы вместе', 'Тауға бірге', 'Into the mountains together'],
   intro: [
-    'Следите за обстановкой на тропе, оставайтесь на связи с группой и держите координаты под рукой.',
-    'Соқпақтағы жағдайды бақылаңыз, топпен байланыста болыңыз және координаттарды біліңіз.',
-    'Check trail conditions, stay close to your group and keep your coordinates handy.',
+    'Безопасность в горах Алматы. Узнавайте об опасностях на тропе, следите за группой и делитесь координатами по SOS.',
+    'Алматы тауларындағы қауіпсіздік. Соқпақтағы қауіптерді біліп, топты бақылаңыз және SOS арқылы координаттармен бөлісіңіз.',
+    'Hike safely in the Almaty mountains. Check trail hazards, keep track of your group and share your location with SOS.',
   ],
   offline: ['Без сети', 'Желі жоқ', 'Offline'],
   settings: ['Настройки', 'Баптаулар', 'Settings'],

@@ -8,7 +8,7 @@ self.addEventListener('push', (event) => {
       self.registration.showNotification('AlaTau', {
         body,
         icon: '/icon-192.png',
-        data: { path: body.includes('SOS') ? '/app/sos' : '/app' },
+        data: { path: body.includes('SOS') ? '/app/sos' : '/app/group' },
       }),
     )
 })

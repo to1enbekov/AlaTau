@@ -1,10 +1,19 @@
 project_id = "alatau-diploma"
 
-[functions.telegram-auth]
-verify_jwt = false
+[auth]
+enabled = true
+site_url = "https://alatau-diploma-nurdos.vercel.app"
+additional_redirect_urls = ["https://alatau-diploma-nurdos.vercel.app/app/profile/native", "https://alatau-diploma-nurdos.vercel.app/app/profile", "https://alatau-diploma-nurdos.vercel.app/app/profile?**", "http://127.0.0.1:5173/app/profile", "http://127.0.0.1:4175/app/profile"]
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enabled = true
+enable_confirmations = true
+
 [functions.notify]
 verify_jwt = false
-[functions.bot]
-verify_jwt = false
 [functions.guide]
+verify_jwt = false
+[functions.weather]
 verify_jwt = false

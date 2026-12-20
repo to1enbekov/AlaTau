@@ -10,16 +10,12 @@ import { initTheme } from './theme'
 import { captureInstall } from './install'
 captureInstall()
 if (!window.Capacitor?.isNativePlatform?.()) registerSW({ immediate: true })
+if (window.Capacitor?.isNativePlatform?.()) import('./lib/android-auth').then((m) => m.listen())
 function start() {
-  const tg = window.Telegram?.WebApp
-  if (tg?.initData) {
-    tg.ready()
-    tg.expand()
-  }
   if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1) || '/app')
   if (
     location.pathname === '/' &&
-    (tg?.initData || window.Capacitor?.isNativePlatform?.() || location.hash.includes('access_token='))
+    (window.Capacitor?.isNativePlatform?.() || location.hash.includes('access_token='))
   )
     history.replaceState(null, '', '/app' + location.search + location.hash)
   initTheme()
@@ -31,6 +27,4 @@ function start() {
     </StrictMode>,
   )
 }
-if (/tgWebAppData/.test(location.hash) && !window.Telegram?.WebApp) {
-  import('@twa-dev/sdk').then(start, start)
-} else start()
+start()

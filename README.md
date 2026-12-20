@@ -8,13 +8,17 @@
 
 **English** · A mobile platform for mountain tourism safety near Almaty. Hikers report hazards, check observations and coordinate their return. The SOS screen displays coordinates and opens the phone dialler or an SMS draft.
 
-> **Учебная версия.** В опубликованной сборке нет подключения к Supabase. Данные на одном устройстве не видны другим людям. Сигнал SOS не уходит спасателям и контактам. При угрозе жизни звоните [112](https://www.gov.kz/memleket/entities/emer/press/news/details/438709?lang=ru). Демо изолировано от вызовов, SMS и отправки событий.
-> **Демо нұсқа.** Бұл нұсқада SOS жіберілмейді. Қауіп төнсе, 112 нөміріне қоңырау шалыңыз.
-> **Training build.** No remote SOS delivery. In an emergency in Kazakhstan call 112 directly.
+> **При угрозе жизни звоните [112](https://www.gov.kz/memleket/entities/emer/press/news/details/438709?lang=ru).** SOS передаётся группе через Supabase. Для Web Push нужна подписка. Звонок и отправку SMS подтверждает сам турист. В демо всё моделируется локально.
+> **Қауіп төнсе, 112 нөміріне қоңырау шалыңыз.** Демо режимінде сигнал жіберілмейді.
+> **In an emergency, call 112 directly.** Demo alerts stay on the device.
 
-<img width="29%" alt="Карта с учебным камнепадом" src="docs/screenshots/v2/P5/light-rockfall.webp"> <img width="29%" alt="Группа и предупреждение об отставании" src="docs/screenshots/v2/P5/dark-members.webp"> <img width="29%" alt="Учебная тревога" src="docs/screenshots/v2/P5/light-sos.webp">
+<img width="29%" alt="Карта с учебным камнепадом" src="docs/screenshots/v3/D/light-rockfall.webp"> <img width="29%" alt="Группа и предупреждение об отставании" src="docs/screenshots/v3/D/dark-group.webp"> <img width="29%" alt="Учебная тревога" src="docs/screenshots/v3/D/light-sos.webp">
 
-## Выпуск 1.1.0
+## Выпуск 1.2.0
+
+Вход по email, Realtime, подтверждение отчётов, позиции и SOS в группе, почасовой кэш прогноза и сохранённая карта. [Установка на iPhone](docs/IPHONE.md). Для массовой отправки ссылок входа нужен собственный SMTP.
+
+[Итоги этапа 3](docs/ETAP3_REPORT.md) · [Две сессии Realtime, MP4](docs/crowdsourcing-live.mp4) · [Проверка](docs/LIVE.md) · [Скриншоты](docs/screenshots/v3/)
 
 [Что изменилось по 30 пунктам](docs/ETAP2_REPORT.md) · [Автономный показ, MP4](docs/demo.mp4) · [Новые скриншоты](docs/screenshots/v2/) · [Испытания на двух телефонах](docs/FIELD_TEST.md)
 
@@ -31,7 +35,7 @@
 
 - Карта с рельефом и локальная схема, 13 типов отметок, голосование, сроки актуальности, репутация и модерация. Источники треков и ограничения описаны в [DATA](docs/DATA.md).
 - Походы, приглашения, контрольные точки, чеклист, чат, сбор и предупреждения. Для совместной работы требуются Supabase, участники с аккаунтами и согласие на передачу GPS.
-- SOS с удержанием три секунды, отмена, DD и DMS, шесть памяток. Доставка в группу, Web Push и Telegram требуют отдельной настройки.
+- SOS с удержанием три секунды, отмена, DD и DMS, шесть памяток. Доступны групповой SOS, Web Push и локальные уведомления Android.
 - Прогноз по высотам, [объяснимый индекс риска](docs/RISK_MODEL.md), помощник с локальными правилами и опциональной моделью. Запись собственного пути и выгрузка GPX.
 - Каталог, гиды, снаряжение, транспорт, жильё, афиша, челленджи, отзывы и кабинет продавца доступны через маршруты и профиль. Исходные примеры услуг и оплаты демонстрационные. Основные экраны и встроенные примеры услуг доступны на русском, казахском и английском. Пользовательские публикации и ответы поставщиков остаются на языке автора.
 

@@ -58,8 +58,6 @@ try {
     await shot('ios')
     await button('Android').click()
     await shot('android')
-    await button('Telegram').click()
-    await shot('telegram')
     await open('/app/group')
     await shot('group-create')
     await open('/app/sos')

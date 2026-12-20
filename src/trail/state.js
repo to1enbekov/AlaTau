@@ -28,6 +28,7 @@ const initial = {
   toast: '',
   network: navigator.onLine,
   updated: null,
+  realtime: false,
 }
 let state = { ...initial, demo: sessionStorage.getItem('demo') === '1' }
 export const get = () => state
@@ -44,7 +45,7 @@ export function useTrail() {
 }
 export const remote = () => (db && !state.demo ? db : null)
 export const uid = () => (state.demo ? 'me' : state.userId || 'local')
-export const now = () => new Date().toISOString()
+export const now = () => new Date(state.demo && state.demoTime ? state.demoTime : Date.now()).toISOString()
 export function selectTrack(trackId) {
   localStorage.setItem('track', trackId)
   set({ trackId })

@@ -53,3 +53,25 @@ export function adminExamples(base) {
   }))
   return { groups, sos: [{ id: 'sample-sos', kind: 'injury', ...onTrack(tracks[0], 0.63) }] }
 }
+
+export function trainingRows(rows, base = Date.now()) {
+  return rows
+    .filter((r) => r.example && r.status !== 'review')
+    .map((r, i) => {
+      const created = base - r.age_minutes * 60000
+      const track = tracks.find((t) => t.id === r.track)
+      if (!track) return null
+      return {
+        ...r,
+        id: 'sample-' + r.track,
+        user_id: 'example',
+        ...onTrack(track, r.fraction),
+        trust: 50,
+        note: ['dryTrail', 'ridgeNote', 'slopeNote'][i % 3],
+        created_at: new Date(created).toISOString(),
+        expires_at: new Date(created + ttl[r.kind] * 3600000).toISOString(),
+        votes: Array.from({ length: r.confirmations }, () => ({ trust: 50, present: true })),
+      }
+    })
+    .filter(Boolean)
+}

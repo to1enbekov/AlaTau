@@ -28,3 +28,20 @@ export const unproject = ([x, y]) => ({
   lon: bounds[0] + (x / 1000) * 0.101,
   lat: bounds[3] - (y / 900) * 0.066,
 })
+
+export function viewportFor(track) {
+  const fixed = ['furmanov', 'panorama', 'kim'].includes(track.id)
+
+  if (fixed) return { projection, unproject, fixed }
+  const xs = track.line.map((p) => p[0]),
+    ys = track.line.map((p) => p[1])
+  const x = Math.min(...xs),
+    y = Math.max(...ys)
+  const w = Math.max(...xs) - x || 0.001,
+    h = y - Math.min(...ys) || 0.001
+  return {
+    fixed,
+    projection: ([a, b]) => [125 + ((a - x) * 750) / w, 190 + ((y - b) * 500) / h],
+    unproject: ([a, b]) => ({ lon: x + ((a - 125) * w) / 750, lat: y - ((b - 190) * h) / 500 }),
+  }
+}

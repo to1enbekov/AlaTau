@@ -76,7 +76,12 @@ export default function Sync() {
         'sos_events',
       ])
         channel.on('postgres_changes', { event: '*', schema: 'public', table }, update)
-      channel.subscribe()
+      channel.subscribe((status) => {
+        if (channel && get().userId === user?.id) {
+          set({ realtime: status === 'SUBSCRIBED' })
+          if (status === 'SUBSCRIBED') update()
+        }
+      })
     }
     return () => {
       invalidate()
@@ -84,7 +89,11 @@ export default function Sync() {
       clearInterval(pulse)
       window.removeEventListener('online', flush)
       navigator.serviceWorker?.removeEventListener('message', flush)
-      if (channel) db.removeChannel(channel)
+      if (channel) {
+        const old = channel
+        channel = null
+        db.removeChannel(old)
+      }
     }
   }, [user?.id])
   useEffect(() => {

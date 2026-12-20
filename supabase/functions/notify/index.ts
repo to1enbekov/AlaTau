@@ -1,6 +1,8 @@
 import webpush from "npm:web-push@3.6.7";
-import { admin, bot, env, json } from "../_shared/api.ts";
+import { admin, env, json } from "../_shared/api.ts";
 Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return json({});
+  if (req.method === "GET") return json({ key: env("VAPID_PUBLIC_KEY") });
   if (
     req.method !== "POST" || !env("CRON_SECRET") ||
     req.headers.get("x-cron-secret") !== env("CRON_SECRET")
@@ -21,29 +23,12 @@ Deno.serve(async (req) => {
           body: string;
           recipient: string;
           push_ok: boolean;
-          telegram_ok: boolean;
         },
       ) => {
         const user = job.recipient;
-        const [prefs, link, subs] = await Promise.all([
-          db.from("hiking_preferences").select("telegram").eq("user_id", user)
-            .maybeSingle(),
-          db.from("telegram_links").select("telegram_id").eq("user_id", user)
-            .maybeSingle(),
-          db.from("push_subscriptions").select("*").eq("user_id", user),
-        ]);
-        if (prefs.error || link.error || subs.error) return;
-        const chat = link.data?.telegram_id;
-        const enabled = chat && prefs.data?.telegram &&
-          (await db.from("bot_chats").select("telegram_id").eq(
-            "telegram_id",
-            chat,
-          ).maybeSingle()).data;
-        let tg = job.telegram_ok, push = job.push_ok;
-        if (enabled && !tg) {
-          tg = await bot("sendMessage", { chat_id: chat, text: job.body })
-            .catch(() => false);
-        }
+        const subs = await db.from("push_subscriptions").select("*").eq("user_id", user);
+        if (subs.error) return;
+        let push = job.push_ok;
         if (!push && pk && subs.data.length) {
           const statuses = await Promise.all(subs.data.map(async (sub) => {
             try {
@@ -71,11 +56,9 @@ Deno.serve(async (req) => {
           }));
           push = statuses.every(Boolean);
         }
-        const sent = (tg || push) && (!enabled || tg) &&
-          (!subs.data.length || push);
+        const sent = push;
         await db.from("deliveries").update({
           push_ok: push,
-          telegram_ok: tg,
           sent_at: sent ? new Date().toISOString() : null,
         }).eq("id", job.id);
       },

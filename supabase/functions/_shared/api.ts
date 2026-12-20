@@ -18,16 +18,3 @@ export async function caller(req: Request) {
   const { data, error } = await admin().auth.getUser(token);
   return error ? null : data.user;
 }
-export async function bot(method: string, payload: object) {
-  if (!env("TELEGRAM_BOT_TOKEN")) return false;
-  const r = await fetch(
-    "https://api.telegram.org/bot" + env("TELEGRAM_BOT_TOKEN") + "/" + method,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(6000),
-    },
-  );
-  return r.ok && (await r.json()).ok;
-}

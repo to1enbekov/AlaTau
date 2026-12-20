@@ -1,5 +1,16 @@
 import { get, set, remote, unwrap, now } from './state'
+import { trainingRows } from './examples'
 let generation = 0
+let cachedTraining
+async function training(db) {
+  cachedTraining ??= unwrap(db.from('training_reports').select('*').order('track'))
+    .then((rows) => trainingRows(rows))
+    .catch(() => {
+      cachedTraining = null
+      return []
+    })
+  return cachedTraining
+}
 export async function refresh() {
   const db = remote(),
     s = get()
@@ -15,6 +26,7 @@ export async function refresh() {
     query('reports', 'hazard_reports', (q) => q.order('created_at', { ascending: false }).limit(300)),
     query('alerts', 'official_alerts', (q) => q.gt('expires_at', now())),
   ])
+  if (!s.userId) values.reports.push(...(await training(db)))
   if (s.userId) {
     await Promise.all([
       query('requests', 'hike_requests'),

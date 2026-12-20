@@ -1,5 +1,5 @@
 import { lengthLabel } from '../trail/format'
-import { native, watchAndroid, nativeAlert } from './native'
+import { native, watchAndroid, nativeAlert, deadlines } from './native'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -71,6 +71,17 @@ export default function Tracker() {
       unwatch?.()
     }
   }, [id, enabled])
+  const synced = !!s.updated
+  const plan = JSON.stringify(
+    s.groups.map(({ title, returned_at, deadline }) => ({ title, returned_at, deadline })),
+  )
+  useEffect(() => {
+    if (!native || s.demo || (!synced && remote())) return
+    const sync = () => deadlines(JSON.parse(plan))?.catch(() => {})
+    sync()
+    window.addEventListener('reminders', sync)
+    return () => window.removeEventListener('reminders', sync)
+  }, [plan, s.demo, synced])
   const issue = warnings(s).find((p) => g.leader === uid() || p.user_id === uid())
   const last = s.messages.at(-1)
   const emergency = s.sos.find((x) => !x.cancelled_at)

@@ -9,7 +9,7 @@ import { remove, pending } from './outbox'
 import Controls from '../Controls'
 import { useTrail, remote, attempt, unwrap, uid, demoMode } from './state'
 import { useAuth } from '../context/AuthContext'
-import { Telegram, Personal } from './Account'
+import { Personal } from './Account'
 
 export default function Profile() {
   const { t } = useTranslation(),
@@ -26,7 +26,12 @@ export default function Profile() {
     await unwrap(
       db.auth.signInWithOtp({
         email: e.target.email.value,
-        options: { emailRedirectTo: appOrigin + '/app/profile' + location.search },
+        options: {
+          emailRedirectTo:
+            appOrigin +
+            '/app/profile' +
+            (window.Capacitor?.isNativePlatform?.() ? '/native' : location.search),
+        },
       }),
     )
     change(t('signed'))
@@ -38,6 +43,9 @@ export default function Profile() {
         <Controls />
       </div>
       <ProfileCards user={user} />
+      {(params.get('auth') === 'expired' || location.pathname.endsWith('/native')) && !user && (
+        <p role="alert">{t('authRetry')}</p>
+      )}
       {s.groups
         .filter((g) => g.returned_at)
         .map((g) => (
@@ -64,10 +72,6 @@ export default function Profile() {
           ) : (
             <Personal />
           )}
-          <details className="panel">
-            <summary>{t('link')}</summary>
-            <Telegram link={!!user} />
-          </details>
         </>
       )}
       <Preferences />

@@ -107,7 +107,7 @@ export default function GroupPage() {
         <b>
           {t('returnTime')} · {dateTime(g.deadline)} (+{measure(g.buffer_minutes, 'min')})
         </b>
-        {new Date(g.deadline) < new Date() && <p className="danger">{t('late')}</p>}
+        {!s.demo && new Date(g.deadline) < new Date() && <p className="danger">{t('late')}</p>}
         {!remote() && <small>{t(s.demo ? 'demoOnly' : 'guest')}</small>}
         <div className="row">
           {leader && !s.demo && (
@@ -133,7 +133,7 @@ export default function GroupPage() {
             lead = s.positions.find((x) => x.user_id === g.leader),
             alarm = s.sos.some((x) => x.user_id === m.user_id && !x.cancelled_at)
           return (
-            <div className="member" key={m.user_id}>
+            <div className="member" data-position={p ? 'known' : 'waiting'} key={m.user_id}>
               <Avatar index={i + 1} name={m.name} status={alarm ? 'alarm' : issue ? 'lag' : 'ok'} />
               <div className="grow">
                 <div className="row spread">
@@ -152,7 +152,7 @@ export default function GroupPage() {
                 </div>
                 {p && (
                   <small className="row">
-                    {t('linkFresh')} {ago(p.updated_at)}{' '}
+                    {t('linkFresh')} {ago(p.updated_at, s.demo ? s.demoTime : undefined)}{' '}
                     {p.battery != null && (
                       <>
                         <BatteryMedium size={18} />
@@ -199,28 +199,43 @@ export default function GroupPage() {
       <section className="panel stack">
         <h2>{t('checks')}</h2>
         <div className="checkRail">
-          {s.points.map((p) => {
-            const list = s.checks.filter((c) => c.checkpoint_id === p.id)
-            return (
-              <div key={p.id}>
-                <button
-                  className={'btn w-full ' + (list.length ? 'passed' : '')}
-                  disabled={!activeGroup(g) || list.some((c) => c.user_id === uid())}
-                  onClick={() =>
-                    attempt(() =>
-                      submit('checkins', { group_id: g.id, id: crypto.randomUUID(), checkpoint_id: p.id }),
-                    )
-                  }
-                >
-                  <Check />
-                  {p.title === 'Финиш' ? t('finishPin') : p.title} · {list.length}/{s.members.length}
-                </button>
-                <small>
-                  {list.map((c) => s.members.find((m) => m.user_id === c.user_id)?.name).join(', ')}
-                </small>
-              </div>
-            )
-          })}
+          {[...s.points]
+            .sort((a, b) => Number(a.title === 'Финиш') - Number(b.title === 'Финиш'))
+            .map((p, i) => {
+              const title = s.demo
+                ? t(p.title)
+                : p.title === 'Финиш'
+                  ? t('finishPin')
+                  : p.title === '½'
+                    ? t('middlePin')
+                    : p.title
+              const list = s.checks.filter((c) => c.checkpoint_id === p.id)
+              return (
+                <div key={p.id}>
+                  <button
+                    className={'btn w-full ' + (list.length ? 'passed' : '')}
+                    disabled={!activeGroup(g) || list.some((c) => c.user_id === uid())}
+                    onClick={() =>
+                      attempt(() =>
+                        submit('checkins', { group_id: g.id, id: crypto.randomUUID(), checkpoint_id: p.id }),
+                      )
+                    }
+                  >
+                    <span className="row spread w-full">
+                      <span>
+                        {t('pointNumber', { n: i + 1 })} · {title}
+                      </span>
+                      {list.some((c) => c.user_id === uid()) && <Check size={17} />}
+                    </span>
+                    <span>{t('progressOf', { done: list.length, total: s.members.length })}</span>
+                    <progress aria-label={title} value={list.length} max={s.members.length || 1} />
+                  </button>
+                  <small>
+                    {list.map((c) => s.members.find((m) => m.user_id === c.user_id)?.name).join(', ')}
+                  </small>
+                </div>
+              )
+            })}
         </div>
       </section>
       <section className="panel stack">

@@ -15,6 +15,7 @@ select join_hike(:'code','Guest');
 do $$ begin assert (select experience from group_members where user_id=auth.uid())=2; end $$;
 do $$ begin assert (select count(*) from live_locations)=1; assert (select count(*) from medical_info)=0; end $$;
 select vote('00000000-0000-4000-8000-000000000004',true,10,20);
+do $$ begin assert (select count(*) from reports_near(10,20) where status='confirmed')=1; end $$;
 insert into live_locations(group_id,lon,lat) values(:'gid',10.009,20);
 reset role;
 set local role service_role;
