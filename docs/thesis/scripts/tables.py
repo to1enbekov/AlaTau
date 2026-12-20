@@ -26,6 +26,42 @@ def build_tables(f):
         ['SOS without mobile data', 'Not documented', 'Not documented', 'No', 'No', 'Call 112 and SMS draft with coordinates'],
         ['Coverage of Ile-Alatau', 'Yes (e.g. BAO, Furmanov Peak)', 'Global catalogue', 'Norway', 'Kazakhstan (accommodation)', 'Tracks of the Ile-Alatau'],
     ]}
+    T['techjust'] = {'header': ['Component', 'Technology', 'Justification'], 'widths': [2.8, 4.0, 9.2], 'size': 11, 'rows': [
+        ['Frontend', f"React {v['react']}, React Router, Vite", 'Component approach and declarative UI; SPA routing without page reloads; code splitting keeps the first screen light (Lighthouse Performance ' + m['M7']['performance']['mean'] + ').'],
+        ['Map', f"MapLibre GL {v['maplibre-gl']}", 'Open-source 3D map with terrain; free OpenFreeMap tiles and AWS elevation data, no usage key.'],
+        ['Mobile delivery', f"PWA (vite-plugin-pwa), Capacitor {v['@capacitor/core']}", 'Installation without app stores on iOS and Android from one code base; Capacitor adds background GPS and local notifications on Android.'],
+        ['Offline storage', f"IndexedDB (idb {v['idb']}), Workbox", 'Outbox and route packages survive restarts; the service worker opens the app without network.'],
+        ['Backend', 'Supabase (PostgreSQL, PostgREST, Auth, Storage)', 'Relational and spatial data with row-level security next to the data; free tier for a pilot.'],
+        ['Spatial queries', 'PostGIS', 'Distances to tracks, remote-report check (500 m), duplicate search (60 m) with spatial indexes.'],
+        ['Real-time channel', 'Supabase Realtime (WebSocket)', f"Push of changes to the group without polling: median {m['M1']['median']} s vs {m['M1']['base_median']} s with 30-s polling."],
+        ['Scheduled tasks and secrets', 'pg_cron, Edge Functions (Deno)', 'Expiry and escalation every minute even when phones are off; VAPID and other keys stay on the server.'],
+        ['Notifications', 'Web Push (RFC 8030, VAPID), Android local notifications', 'Standard push delivery to installed PWAs and Android devices.'],
+        ['Version control and CI', 'Git, GitHub, GitHub Actions', 'Collaborative development, lint, tests and builds on every push; releases with APK.'],
+    ]}
+    T['endpoints'] = {'header': ['Method', 'Endpoint', 'Purpose', 'Access'], 'widths': [1.6, 6.0, 5.6, 2.8], 'size': 10, 'rows': [
+        ['POST', '/auth/v1/otp, /auth/v1/verify', 'Send and verify the six-digit e-mail code; returns JWT', 'public'],
+        ['POST', '/rest/v1/rpc/report', 'Submit a hazard report (UUID, type, severity, point, GPS, time)', 'signed in'],
+        ['POST', '/rest/v1/rpc/vote', 'Confirm or deny a report; returns the new status', 'signed in'],
+        ['POST', '/rest/v1/rpc/moderate', 'Confirm or hide a report', 'moderator'],
+        ['POST', '/rest/v1/rpc/reports_near, reports_along', 'Visible reports near a point or within 300 m of a track', 'public / RLS'],
+        ['POST', '/rest/v1/rpc/start_hike, join_hike', 'Create a hike with invitation; join by token', 'signed in'],
+        ['POST / PATCH', '/rest/v1/live_locations, sos_events, group_messages, checkins', 'Positions, SOS and its cancellation, chat, check-ins', 'group members (RLS)'],
+        ['WSS', '/realtime/v1/websocket', 'Change events of reports, positions, messages and SOS', 'subscribed members'],
+        ['POST', '/storage/v1/object/hazards/…', 'Upload a report photo to the private bucket', 'owner'],
+        ['GET', '/functions/v1/weather?track=…', 'Hourly forecast for three altitudes (cached 1 h)', 'public'],
+        ['GET / POST', '/functions/v1/notify', 'VAPID public key / deliver queued Web Push (cron secret)', 'public / scheduler'],
+        ['POST', '/functions/v1/guide', 'Optional assistant; rule-based fallback without a key', 'signed in'],
+    ]}
+    T['quality'] = {'header': ['Criterion', 'Method', 'Result'], 'widths': [3.6, 5.0, 7.4], 'size': 11, 'rows': [
+        ['Functionality', 'Acceptance test cases (unit, browser, SQL, live)', f['tests']['brief']],
+        ['Delivery time of safety events', 'Measurement with 30 repetitions, two accounts, hosted backend', f"Report p95 {m['M1']['p95']} s, position p95 {m['M2']['p95']} s, SOS p95 {m['M3']['p95']} s; at 4 km/h a hiker covers about 5.6 m in 5 s"],
+        ['Comparison with baseline', 'Same reports read by 30-s polling', f"Median {m['M1']['base_median']} s vs {m['M1']['median']} s ({m['M1']['ratio']}× faster)"],
+        ['Reliability without network', 'Offline queue in Chromium, 30 trials', f"{m['M4']['delivered']} delivered after reconnection, p95 {m['M4']['p95']} s, no duplicates"],
+        ['Separation warning', 'Simulated positions, 30 separations + 30 controls', f"{m['M5']['detected']}/{m['M5']['n']} detected, p95 {m['M5']['p95']} s, {m['M5']['false']} false warnings"],
+        ['Escalation of a missed return', 'SQL test T-31 on the hosted database', 'Both stages queued once; return cancels pending alerts; no real messages sent'],
+        ['Performance and accessibility', 'Lighthouse mobile, 5 runs', f"Performance {m['M7']['performance']['mean']}, Accessibility {m['M7']['accessibility']['mean']}, Best Practices {m['M7']['best_practices']['mean']}, SEO {m['M7']['seo']['mean']}"],
+        ['Usability with target users', 'Not performed', 'No study with hikers yet; planned with consent before the final defence'],
+    ]}
     T['srs'] = {'header': ['ID', 'Priority', 'Capability', 'Component', 'Acceptance criterion'], 'widths': [1.3, 2.0, 2.5, 3.1, 7.8], 'size': 11,
                 'rows': [[r['id'], r['priority'], r['name'], r['component'].replace('trail_private.', 'trail_private.\n'), r['criterion']] for r in f['requirements']]}
     T['components'] = {'header': ['Component', 'Purpose', 'Technology', 'Runs on'], 'widths': [3.0, 5.6, 4.6, 2.8], 'size': 11, 'rows': [
@@ -140,8 +176,8 @@ def build_tables(f):
         ['Field test on an iPhone and an Android phone according to FIELD_TEST.md (GPS, background sharing, offline report, SOS SMS, battery)', 'R-06…R-09, Ch. 5', '[TO BE FILLED BY THE TEAM]'],
         ['Configure own SMTP and verify sign-in e-mail delivery to an external inbox and in an installed iOS PWA', 'R-01, D-01, D-03', '[TO BE FILLED BY THE TEAM]'],
         ['Verify Web Push delivery on two physical devices with locked screens', 'R-15', '[TO BE FILLED BY THE TEAM]'],
-        ['Verify phone receipts after a missed return deadline; T-31 covered the queue only', 'R-15, R-16, Section 2.8', '[TO BE FILLED BY THE TEAM]'],
-        ['Pilot study with participants after approval of consent and data storage', 'Sections 2.7, 2.10', '[TO BE FILLED BY THE TEAM]'],
+        ['Verify phone receipts after a missed return deadline; T-31 covered the queue only', 'R-15, R-16, Section 2.11', '[TO BE FILLED BY THE TEAM]'],
+        ['Pilot study with participants after approval of consent and data storage', 'Sections 2.10, 2.13', '[TO BE FILLED BY THE TEAM]'],
         ['Native-speaker review of the Kazakh interface and expert review of first-aid texts', 'R-12, TO_VERIFY', '[TO BE FILLED BY THE TEAM]'],
         ['Plagiarism check, signatures, final formatting', 'Package', '[TO BE FILLED BY THE TEAM]'],
     ]}

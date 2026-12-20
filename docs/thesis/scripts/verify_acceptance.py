@@ -60,18 +60,23 @@ def check(f, out, docs):
 
     xr, xt = workbook('Requirements_matrix'), workbook('Test_cases')
     assert (len(xr), len(xt)) == (len(reqs), len(cases))
+    def backup_rows(path, head):
+        rows = []
+        for slide in Presentation(path).slides:
+            tbs = [s.table for s in slide.shapes if s.has_table]
+            if tbs and all([c.text for c in t.rows[0].cells] == head for t in tbs):
+                for t in tbs:
+                    rows.extend([[c.text for c in row.cells] for row in list(t.rows)[1:]])
+        return rows
     pres = Presentation(out / (PRES + '.pptx'))
-    backup = []
-    for slide in pres.slides:
-        tbs = [s.table for s in slide.shapes if s.has_table]
-        if tbs and all([c.text for c in t.rows[0].cells] == ['ID', 'Capability', 'Status'] for t in tbs):
-            for t in tbs:
-                backup.extend([[c.text for c in row.cells] for row in list(t.rows)[1:]])
-    assert len(backup) == len(reqs), len(backup)
+    backup = backup_rows(out / (PRES + '_EN.pptx'), ['ID', 'Capability', 'Status'])
+    backup_ru = backup_rows(out / (PRES + '.pptx'), ['ID', 'Требование', 'Статус'])
+    assert len(backup) == len(backup_ru) == len(reqs), (len(backup), len(backup_ru))
     for i, r in enumerate(reqs):
         rid, name, status = r['id'], r['name'], r['status']
         assert list(map(compact, srs[i])) == [compact(r[k]) for k in ('id', 'priority', 'name', 'component', 'criterion')], rid
         assert [statuses[i][0], statuses[i][1], statuses[i][3]] == backup[i] == [rid, name, status], rid
+        assert backup_ru[i] == [rid, name, RU[status]], rid
         assert trace[i][0] == rid and trace[i][-1] == status, rid
         assert spec_rows[i][0] == rid and spec_rows[i][-1] == RU[status], rid
         assert [xr[i][j] for j in (0, 2, 5, 8)] == [rid, name, r['tests'], status], rid
@@ -86,7 +91,7 @@ def check(f, out, docs):
     for table in [t for t in report if t[0][:2] == ['Section', 'Weight, %']]:
         assert len(table) == len(rd['sections']) + 2 and compact(table[-1][3]) == compact('**' + rd['total_exact'] + '**').strip('*') or table[-1][3] == rd['total_exact']
 
-    pdfs = {n: pages(out / (n + '.pdf')) for n in (REPORT, PRES, PRINT, SHEET, SPEC)}
+    pdfs = {n: pages(out / (n + '.pdf')) for n in (REPORT, PRES, PRES + '_EN', PRINT, SHEET, SPEC)}
     draft_pdf, slides = pdfs[REPORT], pdfs[PRES]
     assert len(draft_pdf) == f['doc_counts']['pages'] and len(slides) == len(pres.slides)
     assert len(pdfs[PRINT]) == 2, 'printable passports: one page EN, one page RU'
@@ -97,9 +102,10 @@ def check(f, out, docs):
     for n in (SHEET, PRINT):
         for term in ('R-16', rd['total']):
             assert compact(term) in ''.join(pdfs[n]), (n, term)
-    deck = ''.join(slides)
-    for term in (f"{f['req']['total']} measurable requirements", 'R-16', rd['total_exact'], f"{f['tests']['passed']}/{f['tests']['total']}", 'R-01', 'R-12', 'R-15'):
-        assert compact(term) in deck, term
+    assert len(pdfs[PRES + '_EN']) == len(slides)
+    for deck, req_term in ((''.join(slides), f"SRS из {f['req']['total']} требований"), (''.join(pdfs[PRES + '_EN']), f"{f['req']['total']} measurable requirements")):
+        for term in (req_term, 'R-16', rd['total'] + '%', f"{f['tests']['passed']}/{f['tests']['total']}", 'R-01', 'R-12', 'R-15'):
+            assert compact(term) in deck, term
     for key, text in {**docs, **{k + '.pdf': ''.join(v) for k, v in pdfs.items()}}.items():
         assert not re.search(r'(?<!\d)(?:fifteenrequirements|15requirements|28(?:/|of)30(?:acceptance)?tests|30(?:acceptancetests|testcases)|R-01toR-15|R-01…R-15)', compact(text), re.I), key
     results = json.loads((root / 'docs/evidence/sql-checks.json').read_text(encoding='utf-8'))
@@ -110,7 +116,7 @@ def check(f, out, docs):
         'The SRS table, status table, traceability matrix and requirement mapping of the report, the Russian specification, the worksheet, '
         'the Excel records and the backup slide agree by ID, status and test links.',
         'T-31 passed for R-16 at the notification queue; it sent no real messages.', '',
-        f"Report PDF: {len(draft_pdf)} pages. Presentation PDF: {len(slides)} slides. Printable passports: 2 pages (EN, RU).", '',
+        f"Report PDF: {len(draft_pdf)} pages. Presentation PDF (RU and EN, department template): {len(slides)} slides each. Printable passports: 2 pages (EN, RU).", '',
         '## Weighted readiness under section 6 Г', '',
         '| Section | Weight, % | Completion, % | Contribution, points |', '|---|---:|---:|---:|',
         *[f"| {s['name']} | {s['weight']} | {s['ready']} | {s['contrib']} |" for s in rd['sections']],

@@ -5,7 +5,7 @@ TH = pathlib.Path(__file__).resolve().parents[1]
 OUT = TH / 'output'
 f = json.loads((TH / 'facts.json').read_text(encoding='utf-8'))
 prs = Presentation(OUT / 'AlaTau_presentation_predefence.pptx')
-notes = sum(len(s.notes_slide.notes_text_frame.text.split()) for s in list(prs.slides)[:12])
+notes = sum(len(s.notes_slide.notes_text_frame.text.split()) for s in list(prs.slides)[:16])
 # copies named as required by section 7 of the guidelines (Фамилия_Имя_Черновик / Презентация / Паспорт)
 for src, dst in [('AlaTau_Diploma_Project_Report_Predefense.docx', 'Kanatbek_Nurdos_Chernovik.docx'),
                  ('AlaTau_Diploma_Project_Report_Predefense.pdf', 'Kanatbek_Nurdos_Chernovik.pdf'),

@@ -102,8 +102,8 @@ def build(full=True):
         sub(d, 'А. Опись комплекта')
         grid(d, [['Материал', 'Формат / где хранится', 'Готово (да / нет)', 'Комментарий'],
                  ['Черновик диплома (≥ 70 %)', '.docx / .pdf: AlaTau_Diploma_Project_Report_Predefense', 'да', f"готовность {rd['total']} %"],
-                 ['Схема архитектуры (в тексте, на слайде, отдельный файл)', 'architecture.png / .pdf; рисунок в разделе 1.7; слайд 6', 'да', ''],
-                 ['Презентация (10 слайдов + запасные)', '.pptx / .pdf: AlaTau_presentation_predefence', 'да', '12 основных + 8 запасных'],
+                 ['Схема архитектуры (в тексте, на слайде, отдельный файл)', 'architecture.png / .pdf; рисунок в разделе 1.8; слайд 8', 'да', ''],
+                 ['Презентация (10 слайдов + запасные)', '.pptx / .pdf: AlaTau_presentation_predefence', 'да', '16 основных + 4 запасных, по шаблону кафедры; RU и EN'],
                  ['Паспорт проекта (1 лист A4)', 'Рабочий_лист_распечатать.pdf (EN и RU)', 'да', 'распечатать'],
                  ['Демонстрация и запасное видео', 'demo/: demo.mp4, crowdsourcing-live.mp4, AlaTau.apk', 'да', 'сайт + офлайн-демо'],
                  ['Матрица требований, тесты, журнал дефектов', 'evidence/*.xlsx; спецификация требований .docx', 'да', ''],
@@ -112,18 +112,15 @@ def build(full=True):
                  ['Копия на втором носителе', '', '', TBF]], [4.6, 5.6, 2.2, 4.2])
         sub(d, 'Б. Структура презентации')
         grid(d, [['№', 'Слайд', 'Заголовок-вывод', 'Время', 'Готов'],
-                 ['1', 'Титул', 'Development of a Mobile Platform for Mountain Tourism Safety…', '0,5 мин', 'да'],
-                 ['2–3', 'Проблема и цель', f"{f['context']['rescued']} people rescued · Hazard information travels by chat…", '1 мин', 'да'],
-                 ['4', 'Аналоги и новизна', 'Existing apps share routes or locations; AlaTau joins hazards and group control', '1 мин', 'да'],
-                 ['5', 'Требования', f"{f['req']['total']} measurable requirements; five key ones…", '1 мин', 'да'],
-                 ['6', 'Архитектура', 'Architecture: phone, static hosting and Supabase backend', '1,5 мин', 'да'],
-                 ['7', 'Ключевое решение', 'Push delivery and three transparent rules…', '1,5 мин', 'да'],
-                 ['8', 'Что сделано', f"Overall diploma project completion is {rd['total']} %", '1 мин', 'да'],
-                 ['9', 'Проверка и результаты', f"A report reaches the group in {M1['median']} s, {M1['ratio']}× faster…", '1,5 мин', 'да'],
-                 ['10', 'Ограничения', 'Main limitations: lab network, emulated offline mode, no field test yet', '0,5 мин', 'да'],
-                 ['11–12', 'Вывод и план', 'Architecture and prototype are ready; next step is the field test', '0,5 мин', 'да']], [1.1, 3.0, 8.6, 1.8, 1.4])
+                 ['1', 'Титул', 'Разработка мобильной платформы обеспечения безопасности горного туризма…', '0,5 мин', 'да'],
+                 ['2–3', 'Цель и задачи; студенты', 'Цель + 6 задач; роли четырёх студентов', '1 мин', 'да'],
+                 ['4–5', 'Актуальность; объект, предмет', f"{f['context']['rescue_ops']} спасательных операций, {f['context']['rescued']} спасённых; гипотеза ≤ 5 с", '1,5 мин', 'да'],
+                 ['6–9', 'Теоретическая база и архитектура', 'Аналоги и новизна · use case · архитектура · ключевые алгоритмы', '3 мин', 'да'],
+                 ['10–12', 'Основные результаты', f"Отметка за {str(M1['median']).replace('.', ',')} с, в {str(M1['ratio']).replace('.', ',')} раза быстрее опроса · экраны · {f['tests']['passed']}/{f['tests']['total']} тестов", '2,5 мин', 'да'],
+                 ['13–14', 'Предложения; эффект', 'Четыре блока решения; теоретическая и практическая значимость', '1 мин', 'да'],
+                 ['15–16', 'Выводы; благодарность', f"Гипотеза подтверждена в лаборатории; готовность {rd['total']} %", '1 мин', 'да']], [1.1, 3.0, 8.6, 1.8, 1.4])
         heading(d, 'Архитектура системы')
-        grid(d, [['Схема приложена (файл, номер рисунка в дипломе)', 'architecture.png / architecture.pdf; рисунок в разделе 1.7 отчёта; слайд 6 презентации'],
+        grid(d, [['Схема приложена (файл, номер рисунка в дипломе)', 'architecture.png / architecture.pdf; рисунок в разделе 1.8 отчёта; слайд 8 презентации'],
                  ['Компоненты и их назначение (список)', 'Телефон: интерфейс (карта, группа, SOS, маршруты, профиль, /admin), логика безопасности (risk.js, separation.js, hazards.js), офлайн-слой (Service Worker, очередь IndexedDB), SOS и датчики. Vercel: статический хостинг. Supabase: Auth, Data API + RPC, PostgreSQL + PostGIS + RLS, Realtime, pg_cron, Edge Functions (notify, weather, guide), Storage.'],
                  ['Связи и потоки данных (что передаётся, по какому каналу или протоколу)', 'HTTPS: оболочка приложения; REST/RPC с JWT — отметки, голоса, группы, позиции, SOS; фото; прогноз. WSS: события Realtime участникам группы. Web Push (VAPID) через push-сервисы. HTTPS: тайлы карты, Open-Meteo. GSM: звонок 112 и SMS — действием пользователя.'],
                  ['Технологии, платформы, оборудование (версии)', f"React {f['versions']['react']}, Vite {f['versions']['vite']}, MapLibre GL {f['versions']['maplibre-gl']}, supabase-js {f['versions']['@supabase/supabase-js']}, Capacitor {f['versions']['@capacitor/core']}, vite-plugin-pwa {f['versions']['vite-plugin-pwa']}, Node.js {f['versions']['node']}; Supabase Free (PostgreSQL + PostGIS), Vercel Hobby; смартфоны iOS/Android."],

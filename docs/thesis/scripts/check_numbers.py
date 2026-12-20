@@ -43,8 +43,9 @@ def strip_ids(t):
     t = re.sub(r'\(\d+\.\d+\)', ' ', t)                                       # equation numbers
     t = re.sub(r'(?:^|\s)\d+(?:\.\d+)*\.\s(?=[A-ZА-ЯЁ])', ' ', t)                 # RU headings "2.1. Title"
     t = re.sub(r'\b(?:Subsection|Subsections|разделе|раздела|раздел|рисунок|рисунке|подразделе)\s+\d+(?:\.\d+)*', ' ', t)
-    t = re.sub(r'\b(?:and|,)\s*\d+\.\d+(?=\s+(?:compare|of|\[))', ' ', t)          # "Tables 3.2 and 3.3 compare"
+    t = re.sub(r'\b(?:and|,)\s*\d+\.\d+(?=\s+(?:compare|of|show|\[))', ' ', t)          # "Tables 3.2 and 3.3 compare"
     t = re.sub(r'Ch\.\s*\d+(?:\.\d+)?(?:,\s*\d+\.\d+)*', ' ', t)
+    t = re.sub(r'\b(?:returns?|return)\s+(?:20[01]|40[0-9]|429|50[0-3])\b|\b(?:20[01]|40[0-9]|429|50[0-3])\s+(?:for|when|with)\b|\b(?:401|403|405|409|429|503)\b(?=[;,.]|\s/)', ' ', t)  # HTTP status codes
     t = re.sub(r'#[0-9A-Fa-f]{6}\b|GPT-\d+(?:\.\d+)?|SHA-256', ' ', t)
     t = re.sub(r'\b\d{1,2}\.\d{1,2}\.\d{4}\b', ' ', t)                        # dates 23.12.2025
     t = re.sub(r'\b\d{4}-\d{2}-\d{2}\b', ' ', t)
@@ -103,6 +104,8 @@ def pptx_text(p):
 docs = {
     'Report.docx': docx_text(OUT / 'AlaTau_Diploma_Project_Report_Predefense.docx', skip_after=['REFERENCES', 'APPENDIX E']),
     'Presentation.pptx': pptx_text(OUT / 'AlaTau_presentation_predefence.pptx'),
+    'Presentation_EN.pptx': pptx_text(OUT / 'AlaTau_presentation_predefence_EN.pptx'),
+    'Speech_Defence.md': (OUT / 'Speech_Defence.md').read_text(encoding='utf-8'),
     'Specification.docx': docx_text(OUT / 'AlaTau — Дипломный проект и спецификация требований.docx'),
     'Worksheet.docx': docx_text(OUT / 'Рабочий_лист_дипломка_заполнено.docx'),
     'AI_Declaration.docx': docx_text(OUT / 'AI_Declaration.docx'),

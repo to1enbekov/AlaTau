@@ -38,36 +38,60 @@ Table <<tab:analogues>> summarises the documented capabilities.
 
 ::table analogues | Documented capabilities of analogues and AlaTau
 
-## 1.3 Statement of the Relevance and Novelty
+## 1.3 Relevance, Novelty and Problem Statement
 
 The sources show three established directions: structured route difficulty and risk information, monitoring of hiker groups with dedicated hardware or continuous tracking, and crowdsourced observations of natural hazards with quality control. The analysed applications cover parts of this space: social planning (FriendHike), one-to-many location sharing (AllTrails), expert-oriented observation (Varsom RegObs) and registration (eQonaq, Almaty Hike). None of them combines, for one group on one route, time-limited crowdsourced hazards with confirmation, live group coordination with automatic warnings, escalation of a missed return time and an SOS that works without mobile data.
 
 The novelty of the project is therefore the integration of these functions in one offline-capable mobile platform for the Ile-Alatau, together with a transparent risk index whose inputs include the crowdsourced reports. The claim is limited to the engineering integration and its measured delivery properties; the effect of the platform on hikers' decisions and on incidents is outside the evidence of this work.
 
-## 1.4 Project Requirements and Problem Statement
+## 1.4 Technologies and Methods Applied
 
-This subsection specifies the requirements to the platform; Subsection 1.7 describes the architecture that implements them. The requirements follow the separation of stakeholder needs, functional requirements and measurable quality attributes described in ISO/IEC/IEEE 29148 [@iso29148]; quality characteristics use ISO/IEC 25010 as a reference [@iso25010].
+The theory needed for the platform comes from five areas, and only the parts that are actually used are described here.
+
+**Real-time delivery.** A client can learn about new data either by polling, i.e. asking the server repeatedly at a fixed interval, or by push, when the server sends a change as soon as it happens over a persistent connection. AlaTau uses push: Supabase Realtime reads the change stream of PostgreSQL and sends change events over a WebSocket connection, a full-duplex protocol over TLS [@rfc6455; @supabase_realtime]. Polling every 30 s is used only as the baseline of the measurements.
+
+**Spatial data.** Hazard reports, positions and tracks are points and lines on the Earth. PostgreSQL with the PostGIS extension stores them as geography values and answers questions such as "reports within 300 m of the route" or "points closer than 60 m" with spatial indexes [@postgis].
+
+**Offline-first clients.** A Progressive Web App is a web application that can be installed and started without network: a service worker caches the application shell, and IndexedDB stores data in the browser [@workbox]. Actions created offline are kept in an outbox and sent later; a client-generated UUID makes a repeated send idempotent, so a lost acknowledgement cannot create a duplicate.
+
+**Access control.** Authentication issues a signed JSON Web Token after an e-mail one-time code; authorisation is decided in the database by row-level security policies that compare the identity in the token with the owner or the group of every row [@supabase_rls]. Web Push with VAPID keys delivers notifications to subscribed devices [@rfc8030; @rfc8292].
+
+**Rule-based scoring instead of a trained model.** The risk index and the report lifecycle are deterministic formulas (Section 1.7). A machine-learning model would need labelled incident data for the Ile-Alatau, which do not exist; a transparent formula can be explained, tested and computed offline on the phone.
+
+**Problem statement.** On this basis the project develops a mobile platform that (1) collects time-limited, reputation-weighted hazard reports, (2) coordinates one hiking group in real time with separation warnings and escalation of a missed return time, (3) sends an SOS that also works without mobile data and (4) keeps working offline, and verifies the delivery times and offline behaviour by repeated measurements (Section 2.12).
+
+## 1.5 Software Requirements Specification
+
+This subsection specifies the requirements to the platform; Subsection 1.8 describes the architecture that implements them. The requirements follow the separation of stakeholder needs, functional requirements and measurable quality attributes described in ISO/IEC/IEEE 29148 [@iso29148]; quality characteristics use ISO/IEC 25010 as a reference [@iso25010].
 
 The platform serves four roles. A **hiker** views the map, routes, hazards and the risk index, submits and votes on hazard reports and joins groups. A **group leader** additionally creates a hike, sets the route, start time, control return time, separation threshold and escalation buffer, and invites members. A **moderator** reviews reports, hides false ones and publishes official warnings. An **emergency contact** is a person nominated by a hiker who receives escalation messages after accepting an invitation. The rescue service is outside the system: the application opens a call to 112 or an SMS draft, but never sends anything to the rescue service automatically. Official route registration (Almaty Hike) is also outside the system.
 
 Out of scope are turn-by-turn navigation, certified avalanche forecasting, automatic calls to rescue services and mesh networking between phones. The legacy marketplace (guides, equipment, transfers) remains in the application as a secondary section and is not part of the safety requirements.
 
-The {req.total} requirements from R-01 to R-16 are listed in Table <<tab:srs>>. Every requirement has a priority (High or Medium), the implementing component and a measurable acceptance criterion. The table reproduces the specification kept in the repository (docs/SRS.md); the statuses after verification are given in Section 2.9 and Appendix A. The thresholds are engineering acceptance thresholds set for this release; they were not preregistered before the development.
+The {req.total} requirements from R-01 to R-16 are listed in Table <<tab:srs>>. Every requirement has a priority (High or Medium), the implementing component and a measurable acceptance criterion. The table reproduces the specification kept in the repository (docs/SRS.md); the statuses after verification are given in Section 2.12 and Appendix A. The thresholds are engineering acceptance thresholds set for this release; they were not preregistered before the development.
+
+The specification follows the structure recommended by ISO/IEC/IEEE 29148: purpose and scope, overall description (product perspective, functions, users, operating environment, constraints), specific requirements (functional, usability, performance, interfaces, database, security) and verification; the full document in Russian accompanies this note. Figure <<fig:context>> shows the system as one object and its interaction with people and external services, and Figure <<fig:usecase>> shows the functions available to each actor.
+
+::figure ../build/diagrams/context.png | System context diagram | 16 | context
+
+::figure ../build/diagrams/usecase.png | Use case diagram | 16 | usecase
 
 ::table srs | Software requirements and acceptance criteria
 
 The thresholds for delivery time (R-05, R-06, R-08) were chosen so that a member of a group learns about a hazard, a separation or an SOS while still within a short walking distance: at 4 km/h a hiker covers about 5.6 m in 5 s. The baseline for comparison is polling the server every 30 s, which is a common simple implementation of a shared map and the behaviour of a group that refreshes a chat. The threshold for offline delivery (R-09) reflects the fact that a report lost in a queue is a silent failure. The Lighthouse thresholds (R-14) follow the "good" range of the Lighthouse scoring [@lighthouse].
 
-## 1.5 System Responsibility Boundaries
+## 1.6 System Responsibility Boundaries
 
 To keep the development focused and the safety functions reliable, the responsibility of the platform is limited explicitly.
 
 - **Within the system boundaries:** reception and validation of hazard reports with time, altitude and position; type-specific lifetime, reputation-weighted confirmation and moderation of reports; creation of a hike with a control return time and invitations; sharing of positions inside the group during an active hike; separation and off-track warnings; escalation of a missed return time to members and emergency contacts; SOS to the group with coordinates; the offline queue; the risk index and the seven-day comparison; the offline demonstration mode.
 - **Outside the system boundaries:** AlaTau does not call the rescue service automatically, does not replace official route registration (Almaty Hike), does not provide turn-by-turn navigation or certified avalanche forecasts, does not guarantee delivery of a push message to a locked phone, and does not process payments; the legacy marketplace (guides, equipment, transfers) is a secondary section outside the safety requirements.
 
-## 1.6 Crowdsourcing, Coordination and Risk Models
+## 1.7 Crowdsourcing, Coordination and Risk Models
 
-The platform relies on three small deterministic models that are implemented on the device and in PostgreSQL (Section 2). They are defined here so that every number shown to the user can be explained.
+The platform relies on three small deterministic models that are implemented on the device and in PostgreSQL (Section 2). They are defined here so that every number shown to the user can be explained. The states of a hazard report and the events that change them are shown in Figure <<fig:state>>; the vote formula is given in Section 2.4.
+
+::figure ../build/diagrams/state.png | State machine of a hazard report | 16 | state
 
 The risk index is a deterministic score from 0 to 100 for a route on a date, computed on the device by the function risk in src/trail/risk.js:
 
@@ -93,7 +117,7 @@ The level is red when R ≥ 65, when a thunderstorm is forecast or when a critic
 
 ::figure ../build/pair_risk_week.png | Risk index with its components (a) and comparison of seven start days (b) | 12.5 | shot-risk
 
-## 1.7 System Architecture
+## 1.8 System Architecture
 
 AlaTau has three tiers: the client application on the user's phone, the static hosting on Vercel and the backend on Supabase, plus external services (Figure <<fig:arch>>). The system boundary includes the client, the hosting and the Supabase project; weather, map tiles, push services and the telephone network are external.
 
@@ -115,6 +139,12 @@ A mountain safety application must assume that the network fails. The architectu
 
 ::table failures | Failure scenarios and designed behaviour
 
-Every requirement is implemented by one or more components and verified by a test case or a measurement (Table <<tab:rmap>>). The test case identifiers refer to Appendix B, the measurements M-1…M-7 to Section 2.9.
+Every requirement is implemented by one or more components and verified by a test case or a measurement (Table <<tab:rmap>>). The test case identifiers refer to Appendix B, the measurements M-1…M-7 to Section 2.12.
 
 ::table rmap | Requirements, implementing components and verification
+
+Figure <<fig:deploy>> shows where the components run and the trust boundaries, and Figure <<fig:er>> shows the core data model of the safety functions; the full list of tables and policies is in the migrations of the repository.
+
+::figure ../../architecture/deployment.png | Deployment diagram and trust boundaries | 16 | deploy
+
+::figure ../../architecture/er.png | Core data model (ER diagram) of the safety functions | 16 | er

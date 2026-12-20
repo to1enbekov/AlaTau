@@ -141,7 +141,7 @@ line('International Information Technology University', caps=True, before=12)
 line(DEPT, caps=True, before=12)
 for t_, b_ in (('Approved', True), ('Head of Department,', False), (TBF, False), ('______________________', False), ('«_____» ____________ 2027', False)):
     q = line(t_, 14, b_, before=(30 if t_ == 'Approved' else 2), align='left'); q.paragraph_format.left_indent = Cm(9)
-line('DIPLOMA PROJECT', 14, True, before=36)
+line('DIPLOMA PAPER', 14, True, before=36)
 line(m['title_en'], 14, True, before=10)
 line('Educational program: Software Engineering', 14, before=10)
 line('Done by:', 14, before=18, align='left')

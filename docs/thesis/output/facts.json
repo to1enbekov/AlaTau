@@ -4,7 +4,7 @@
   "title_ru": "Разработка мобильной платформы обеспечения безопасности горного туризма на основе краудсорсинга и координации туристических групп",
   "title_kz": "Краудсорсинг пен туристік топтарды үйлестіру негізінде тау туризмінің қауіпсіздігін қамтамасыз етуге арналған мобильді платформаны әзірлеу",
   "version": "v1.3.0",
-  "commit": "9e7cf06",
+  "commit": "99e1af0",
   "site": "https://alatau-diploma-nurdos.vercel.app",
   "repo": "https://github.com/to1enbekov/AlaTau",
   "release": "https://github.com/to1enbekov/AlaTau/releases/tag/v1.3.0",
@@ -349,9 +349,9 @@
   "apk_sha256": "0be664da15a417b20a0c8776a28c1019566ca42e7b71fc08320185621bbdad4a"
  },
  "doc_counts": {
-  "pages": 65,
-  "figures": 22,
-  "tables": 22
+  "pages": 75,
+  "figures": 30,
+  "tables": 25
  },
  "m_map": {
   "M1": "R-05",

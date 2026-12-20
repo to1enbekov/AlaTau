@@ -4,10 +4,12 @@ Every number in the documents was compared with the numbers in facts.json (and r
 
 | Document | Numbers checked | Unknown |
 |---|---:|---:|
-| Report.docx | 755 | 0 |
-| Presentation.pptx | 201 | 0 |
+| Report.docx | 808 | 0 |
+| Presentation.pptx | 142 | 0 |
+| Presentation_EN.pptx | 136 | 0 |
+| Speech_Defence.md | 124 | 0 |
 | Specification.docx | 119 | 0 |
-| Worksheet.docx | 180 | 0 |
+| Worksheet.docx | 189 | 0 |
 | AI_Declaration.docx | 3 | 0 |
 | Demo_script.md | 13 | 0 |
 | Measurements.xlsx (Summary) | 92 | 0 |
@@ -25,7 +27,7 @@ Every number in the documents was compared with the numbers in facts.json (and r
 
 ## Acceptance and exported files
 
-Evidence revision `9e7cf06`, release v1.3.0.
+Evidence revision `99e1af0`, release v1.3.0.
 
 Of 16 requirements, 13 were met, 2 partially met (R-01 and R-12) and 1 not verified (R-15).
 
@@ -34,7 +36,7 @@ Of 16 requirements, 13 were met, 2 partially met (R-01 and R-12) and 1 not verif
 The SRS table, status table, traceability matrix and requirement mapping of the report, the Russian specification, the worksheet, the Excel records and the backup slide agree by ID, status and test links.
 T-31 passed for R-16 at the notification queue; it sent no real messages.
 
-Report PDF: 65 pages. Presentation PDF: 20 slides. Printable passports: 2 pages (EN, RU).
+Report PDF: 75 pages. Presentation PDF (RU and EN, department template): 20 slides each. Printable passports: 2 pages (EN, RU).
 
 ## Weighted readiness under section 6 Г
 
