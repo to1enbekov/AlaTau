@@ -1,0 +1,1130 @@
+{
+ "meta": {
+  "title_en": "Development of a Mobile Platform for Mountain Tourism Safety Based on Crowdsourcing and Tourist Group Coordination",
+  "title_ru": "Разработка мобильной платформы обеспечения безопасности горного туризма на основе краудсорсинга и координации туристических групп",
+  "title_kz": "Краудсорсинг пен туристік топтарды үйлестіру негізінде тау туризмінің қауіпсіздігін қамтамасыз етуге арналған мобильді платформаны әзірлеу",
+  "version": "v1.3.0",
+  "commit": "87e67de",
+  "site": "https://alatau-diploma-nurdos.vercel.app",
+  "repo": "https://github.com/to1enbekov/AlaTau",
+  "release": "https://github.com/to1enbekov/AlaTau/releases/tag/v1.3.0",
+  "group": "IT2-2310",
+  "university": "International Information Technology University",
+  "department": "Department of Software Engineering",
+  "advisor": "Duzbayev N.",
+  "advisor_position": "[position, academic degree – TO BE FILLED BY THE TEAM]",
+  "city_year": "Almaty, 2026",
+  "built": "2026-12-21",
+  "measured_on": "20 December 2026",
+  "ai_tools": {
+   "code_agent": "GPT-6.3 Astra (OpenAI Codex)",
+   "text_assistant": "Claude (Anthropic)"
+  }
+ },
+ "team": [
+  {
+   "name": "Kanatbek N. S.",
+   "full": "Kanatbek Nurdos",
+   "file": "Kanatbek_Nurdos",
+   "role": "division of work, literature review, methodology and data plan"
+  },
+  {
+   "name": "Yeldossuly S.",
+   "full": "Yeldossuly Suleimen",
+   "file": "Yeldossuly_Suleimen",
+   "role": "backend, database and integrations"
+  },
+  {
+   "name": "Tajibayev A.",
+   "full": "Tajibayev Assylbek",
+   "file": "Tajibayev_Assylbek",
+   "role": "mobile front end and interactions"
+  },
+  {
+   "name": "Tazhgaliyev T.",
+   "full": "Tazhgaliyev Tair",
+   "file": "Tazhgaliyev_Tair",
+   "role": "requirements, tests and study instruments"
+  }
+ ],
+ "context": {
+  "rescue_ops": "410",
+  "rescue_year": "2025",
+  "rescued": "617",
+  "rescued_minors": "88",
+  "injured": "69",
+  "park_visits": "945.9 thousand",
+  "park_visits_year": "2025"
+ },
+ "stats": {
+  "migrations": 17,
+  "tables": 47,
+  "policies": 87,
+  "edge_functions": 3,
+  "edge_function_names": "guide, notify, weather"
+ },
+ "tests": {
+  "unit_files": 14,
+  "unit_cases": 21,
+  "e2e_files": 5,
+  "total": 30,
+  "by_status": {
+   "pass": 28,
+   "not run": 2
+  },
+  "passed": 28,
+  "summary_text": "Of 30 acceptance test cases, 28 passed, 2 not run. T-03 (External mail): Default mailer rejected template changes. No owner SMTP or physical iPhone. T-30 (Physical delivery): No physical device or delivery receipts available."
+ },
+ "versions": {
+  "react": "19.2.4",
+  "vite": "7.3.1",
+  "react-router-dom": "7.13.0",
+  "tailwindcss": "3.4.19",
+  "@supabase/supabase-js": "2.97.0",
+  "maplibre-gl": "5.24.2",
+  "three": "0.187.0",
+  "@react-three/fiber": "9.8.2",
+  "i18next": "27.2.13",
+  "idb": "8.0.4",
+  "motion": "15.0.3",
+  "@capacitor/core": "8.7.1",
+  "@capacitor/android": "8.7.1",
+  "vite-plugin-pwa": "2.0.0",
+  "vitest": "4.1.12",
+  "@playwright/test": "1.66.0",
+  "lighthouse": "12.8.2",
+  "eslint": "9.39.3",
+  "node": "v22.20.0",
+  "postgres": "managed by Supabase"
+ },
+ "code": {
+  "constants": [
+   {
+    "value": "1280",
+    "meaning": "maximum photo side, px",
+    "source": "src/trail/hazards.js"
+   },
+   {
+    "value": "8, 20, 45, 80",
+    "meaning": "severity weights of reports in H",
+    "source": "src/trail/risk.js"
+   },
+   {
+    "value": "0.35",
+    "meaning": "weight of an unconfirmed remote report",
+    "source": "src/trail/risk.js"
+   },
+   {
+    "value": "20, 55, 90",
+    "meaning": "difficulty component D",
+    "source": "src/trail/risk.js"
+   },
+   {
+    "value": "65, 35",
+    "meaning": "red and yellow thresholds of the risk index",
+    "source": "src/trail/risk.js"
+   },
+   {
+    "value": "150",
+    "meaning": "off-trail distance, m",
+    "source": "src/trail/separation.js"
+   },
+   {
+    "value": "500",
+    "meaning": "remote report distance, m",
+    "source": "supabase/migrations/20261220183354_remote_hazard_origin.sql"
+   },
+   {
+    "value": "5.6",
+    "meaning": "metres walked in 5 s at 4 km/h (derived: 4000 / 3600 × 5)",
+    "source": "calculation"
+   }
+  ],
+  "ttl": {
+   "avalanche": 24,
+   "rockfall": 48,
+   "water": 18,
+   "ice": 36,
+   "damage": 504,
+   "animals": 12,
+   "lost": 12,
+   "storm": 3,
+   "closed": 168,
+   "spring": 720,
+   "shelter": 720,
+   "signal": 168,
+   "offline": 168
+  },
+  "ttl_min": 3,
+  "ttl_max": 720,
+  "report_limit": 5,
+  "weights": {
+   "W": "0.32",
+   "H": "0.28",
+   "D": "0.16",
+   "G": "0.14",
+   "L": "0.10"
+  }
+ },
+ "method": {
+  "repeats": 30,
+  "bootstrap": 10000,
+  "seed": 130,
+  "zero_failure_n": 59,
+  "windows": 6
+ },
+ "m": {
+  "M1": {
+   "n": 30,
+   "success": 30,
+   "median": "0.90",
+   "p95": "1.10",
+   "min": "0.57",
+   "max": "1.16",
+   "mean": "0.89",
+   "sd": "0.13",
+   "median_ci": "0.75–0.96",
+   "within5": 30,
+   "share5": "30/30",
+   "share5_ci": "88.6–100.0",
+   "share_ci_low": "88.6",
+   "base_n": 30,
+   "base_median": "16.57",
+   "base_p95": "28.51",
+   "base_min": "4.35",
+   "base_max": "28.82",
+   "base_median_ci": "15.71–17.46",
+   "ratio": "18.4",
+   "text": "The Realtime path delivered all 30 reports to client B; the median delivery time was 0.90 s (95 % CI 0.75–0.96 s), p95 1.10 s, minimum 0.57 s and maximum 1.16 s. 30/30 reports arrived within 5 s (Wilson 95 % CI 88.6–100.0 %). With polling every 30 s the same reports became visible after a median of 16.57 s (p95 28.51 s, range 4.35–28.82 s). The median delivery time with Realtime is therefore 18.4 times shorter than with polling (Figure 5.1).",
+   "summary_en": "A hazard report reached a second group member in a median of 0.90 s (p95 1.10 s), 18.4 times faster than polling every 30 s (median 16.57 s); positions and SOS events also stayed within 5 s.",
+   "summary_ru": "Сообщение об опасности доходило до второго участника группы в среднем (медиана) за 0,90 с (p95 1,10 с), что в 18,4 раза быстрее опроса раз в 30 с (медиана 16,57 с); координаты и SOS также доставлялись не дольше 5 с.",
+   "summary_kz": "Қауіп туралы хабарлама топтың екінші мүшесіне медианасы 0,90 с ішінде жетті (p95 1,10 с), бұл 30 с сайынғы сұраудан 18,4 есе жылдам (медиана 16,57 с); координаттар мен SOS та 5 с ішінде жеткізілді."
+  },
+  "M2": {
+   "n": 30,
+   "success": 30,
+   "median": "0.83",
+   "p95": "0.98",
+   "min": "0.48",
+   "max": "1.01",
+   "mean": "0.77",
+   "sd": "0.17",
+   "median_ci": "0.67–0.86",
+   "within5": 30,
+   "share5": "30/30",
+   "share5_ci": "88.6–100.0",
+   "share_ci_low": "88.6",
+   "text": "Positions of member A reached member B in a median of 0.83 s (95 % CI 0.67–0.86 s), p95 0.98 s, maximum 1.01 s; 30/30 updates arrived within 5 s (95 % CI 88.6–100.0 %)."
+  },
+  "M3": {
+   "n": 30,
+   "success": 30,
+   "median": "0.53",
+   "p95": "1.04",
+   "min": "0.50",
+   "max": "1.07",
+   "mean": "0.58",
+   "sd": "0.15",
+   "median_ci": "0.52–0.53",
+   "within5": 30,
+   "share5": "30/30",
+   "share5_ci": "88.6–100.0",
+   "share_ci_low": "88.6",
+   "c_n": 30,
+   "c_success": 30,
+   "c_median": "0.52",
+   "c_p95": "0.97",
+   "c_min": "0.49",
+   "c_max": "1.02",
+   "c_mean": "0.55",
+   "c_sd": "0.12",
+   "c_median_ci": "0.52–0.53",
+   "c_within5": 30,
+   "c_share5": "30/30",
+   "c_share5_ci": "88.6–100.0",
+   "c_share_ci_low": "88.6",
+   "text": "An SOS event was readable by member B after a median of 0.53 s (p95 1.04 s, maximum 1.07 s) and its cancellation after a median of 0.52 s (p95 0.97 s, maximum 1.02 s); 30/30 activations and 30/30 cancellations arrived within 5 s (Figure 5.2)."
+  },
+  "M4": {
+   "n": 30,
+   "success": 30,
+   "median": "1.34",
+   "p95": "3.55",
+   "min": "1.23",
+   "max": "3.65",
+   "mean": "1.50",
+   "sd": "0.58",
+   "median_ci": "1.31–1.38",
+   "within5": 30,
+   "share5": "30/30",
+   "share5_ci": "88.6–100.0",
+   "share_ci_low": "88.6",
+   "delivered": "30/30",
+   "share": "100",
+   "share_ci": "88.6–100.0",
+   "text": "30/30 reports created while the browser context was offline were delivered after the network was restored, without duplicates and without being visible to client B before the recovery. The time from reconnection to the moment the outbox was empty and B could read the report had a median of 1.34 s (95 % CI 1.31–1.38 s), p95 3.55 s and maximum 3.65 s. The observed delivery rate is 100 % (Wilson 95 % CI 88.6–100.0 %).",
+   "summary_en": "30/30 reports created offline were delivered after reconnection (p95 3.55 s).",
+   "summary_ru": "Все 30/30 отчёта, созданные без сети, доставлены после её восстановления (p95 3,55 с).",
+   "summary_kz": "Желісіз жасалған 30/30 есептің барлығы байланыс қалпына келгеннен кейін жеткізілді (p95 3,55 с)."
+  },
+  "M5": {
+   "n": 30,
+   "detected": 30,
+   "false": 0,
+   "median": "0.52",
+   "p95": "0.54",
+   "max": "0.99",
+   "min": "0.48",
+   "median_ci": "0.51–0.53",
+   "sep_min": 1181,
+   "sep_max": 1375,
+   "text": "Simulated positions were sent through the live database on the Furmanov Peak track. In 30 separation trials (distance from the leader 1181–1375 m, threshold 300 m) the production warning function on client B produced the warning 30 times. The time from the write of the leader's position to the warning on B, including Realtime delivery and the authorised read, had a median of 0.52 s (95 % CI 0.51–0.53 s), p95 0.54 s and maximum 0.99 s. In 30 paired control runs, with all members close together, 0 false warnings were produced. GPS sampling delay and GPS error of real phones are not included."
+  },
+  "M6": {
+   "n": 30,
+   "identical": 30,
+   "score": "61",
+   "scores": [
+    "61"
+   ],
+   "median_ms": "0.1677",
+   "p95_ms": "0.2702",
+   "max_ms": "0.3818",
+   "sens_trials": 30,
+   "sens": {
+    "weather": {
+     "minus": "-3.20",
+     "plus": "+3.20"
+    },
+    "hazards": {
+     "minus": "-2.80",
+     "plus": "+2.80"
+    },
+    "difficult": {
+     "minus": "-1.60",
+     "plus": "+1.60"
+    },
+    "readiness": {
+     "minus": "-1.40",
+     "plus": "+1.40"
+    },
+    "daylight": {
+     "minus": "-1.00",
+     "plus": "+1.00"
+    }
+   },
+   "text": "In 30 runs on the same input the index returned the same score 61 each time (30/30 identical). The computation took a median of 0.1677 ms (p95 0.2702 ms, maximum 0.3818 ms) in Node.js. Changing one component by −10 / +10 points changed the unrounded score by weather: -3.20 / +3.20; hazards: -2.80 / +2.80; difficult: -1.60 / +1.60; readiness: -1.40 / +1.40; daylight: -1.00 / +1.00 points (Figure 5.3), i.e. exactly by ten times the weight of the component, which confirms that the implementation follows Equation (4.2) and that weather and hazards dominate the index."
+  },
+  "M7": {
+   "n": 5,
+   "performance": {
+    "mean": "89",
+    "min": "89",
+    "max": "89"
+   },
+   "accessibility": {
+    "mean": "100",
+    "min": "100",
+    "max": "100"
+   },
+   "best_practices": {
+    "mean": "100",
+    "min": "100",
+    "max": "100"
+   },
+   "seo": {
+    "mean": "100",
+    "min": "100",
+    "max": "100"
+   },
+   "text": "Five Lighthouse runs in the mobile configuration on the landing page of the production build served locally gave Performance 89 (range 89–89), Accessibility 100, Best Practices 100 and SEO 100.",
+   "before_split": "84.8"
+  }
+ },
+ "demo": {
+  "live_minutes": "2.5",
+  "demo_video_s": "63",
+  "live_video_s": "28",
+  "apk_sha256": "0be664da15a417b20a0c8776a28c1019566ca42e7b71fc08320185621bbdad4a"
+ },
+ "doc_counts": {
+  "pages": 68,
+  "figures": 22,
+  "tables": 22
+ },
+ "m_map": {
+  "M1": "R-05",
+  "M2": "R-06",
+  "M3": "R-08",
+  "M4": "R-09",
+  "M5": "R-07",
+  "M6": "R-10",
+  "M7": "R-14"
+ },
+ "hypothesis": {
+  "confirmed_lab": true,
+  "verdict_en": "The hypothesis is confirmed under laboratory conditions; it still has to be confirmed in the field.",
+  "verdict_ru": "Гипотеза подтверждена в лабораторных условиях; в полевых условиях её ещё предстоит проверить.",
+  "verdict_kz": "Гипотеза зертханалық жағдайда расталды; далалық жағдайда әлі тексерілуі керек.",
+  "text": "The hypothesis stated that Realtime delivery with an outbox keeps p95 ≤ 5 s for reports, positions and SOS events, at least five times faster than 30-s polling, and delivers at least 95 % of offline reports. Measured p95 values were 1.10 s (reports), 0.98 s (positions), 1.04 s (SOS) and 0.97 s (cancellation); all 30 + 30 + 30 + 30 events arrived within 5 s. The median for reports was 18.4 times shorter than with polling, and 30/30 offline reports were delivered. **The hypothesis is therefore confirmed for the tested conditions** — two authenticated clients on one computer, the hosted backend and an emulated offline mode. It is not yet confirmed for phones on mobile networks in the mountains; this is the purpose of the planned field test (FIELD_TEST.md). For the offline part the sample supports the claim for the tested series only: the lower confidence bound 88.6 % is below 95 %.",
+  "short": "Confirmed in laboratory conditions: p95 delivery of 1.10 s for reports, 0.98 s for positions and 1.04 s for SOS, 18.4 times faster than polling, 30/30 offline reports delivered; confirmation on phones in the mountains is pending."
+ },
+ "requirements": [
+  {
+   "id": "R-01",
+   "priority": "High",
+   "name": "Email identity",
+   "component": "Auth, EmailLogin",
+   "criterion": "Verify a six-digit code for each of two isolated accounts. Allow resend only after 60 s. Receive a real email in an external inbox and sign into an installed iOS PWA.",
+   "tests": "T-01, T-02, T-03",
+   "observed": "Two OTP sessions verified. Mocked send shows cooldown. External inbox and physical iOS pending.",
+   "status": "partially met",
+   "observed_thesis": "Two OTP sessions verified. Mocked send shows cooldown. External inbox and physical iOS pending."
+  },
+  {
+   "id": "R-02",
+   "priority": "High",
+   "name": "Access and privacy",
+   "component": "Auth, PostgreSQL RLS",
+   "criterion": "All public tables have RLS enabled. A guest cannot write a hazard or view private positions. Opening a guest report form must show a sign-in prompt.",
+   "tests": "T-04, T-05",
+   "observed": "47/47 tables have RLS. Guest prompt passed. Owner read one position, non-member saw zero, anonymous request denied.",
+   "status": "met",
+   "observed_thesis": "47/47 tables have RLS. Guest prompt passed. Owner read one position, non-member saw zero, anonymous request denied."
+  },
+  {
+   "id": "R-03",
+   "priority": "High",
+   "name": "Remote report handling",
+   "component": "PostGIS report RPC, Reports",
+   "criterion": "Classify a point over 500 m away as remote. Reject missing GPS and limit the acquisition wait to 8 seconds. An unconfirmed remote report contributes 35% of local weight.",
+   "tests": "T-06, T-07, T-08",
+   "observed": "Origin, missing GPS and risk weighting passed. Browser timeout tested using a stalled device callback.",
+   "status": "met",
+   "observed_thesis": "Origin, missing GPS and risk weighting passed. Browser timeout tested using a stalled device callback."
+  },
+  {
+   "id": "R-04",
+   "priority": "High",
+   "name": "Crowd validation",
+   "component": "vote RPC, hazards, risk",
+   "criterion": "A nearby independent confirmation adds exactly one point for a remote report. A sixth report within 10 min is refused. Expired reports cannot affect the active feed.",
+   "tests": "T-09, T-10",
+   "observed": "Remote +1 and rate rejection passed. TTL tests passed.",
+   "status": "met",
+   "observed_thesis": "Remote +1 and rate rejection passed. TTL tests passed."
+  },
+  {
+   "id": "R-05",
+   "priority": "High",
+   "name": "Realtime report delivery",
+   "component": "Realtime, Data API",
+   "criterion": "At least 95% of 30 accepted reports readable by client B within 5 s of submission. Median below matched 30 s polling.",
+   "tests": "T-11, T-12",
+   "observed": "30/30 within 5 s. Realtime p95 1.099 s. Polling median 16.571 s.",
+   "status": "met",
+   "observed_thesis": "30/30 within 5 s; median 0.90 s, p95 1.10 s; polling median 16.57 s (18.4 times slower)"
+  },
+  {
+   "id": "R-06",
+   "priority": "High",
+   "name": "Group membership and location",
+   "component": "Group RPC, live_locations",
+   "criterion": "Two distinct accounts join the same private group. At least 95% of 30 updates readable by B within 5 s.",
+   "tests": "T-13, T-14",
+   "observed": "Two sessions joined. 30/30 within 5 s, p95 0.980 s.",
+   "status": "met",
+   "observed_thesis": "Two accounts joined one private group; 30/30 positions within 5 s, p95 0.98 s"
+  },
+  {
+   "id": "R-07",
+   "priority": "High",
+   "name": "Separation warning",
+   "component": "Realtime, separation module",
+   "criterion": "Detect at least 29 of 30 simulated separations over 300 m within 5 s. At most one false alert in 30 controls.",
+   "tests": "T-15, T-16",
+   "observed": "30/30 detected, p95 0.544 s. Zero false alerts.",
+   "status": "met",
+   "observed_thesis": "30/30 separations detected, p95 0.54 s; 0 false warnings in 30 controls"
+  },
+  {
+   "id": "R-08",
+   "priority": "High",
+   "name": "SOS creation and cancellation",
+   "component": "SosPage, sos_events",
+   "criterion": "Require a 3 s hold. At least 95% each of 30 activations and cancellations readable by group client B within 5 s. Provide two manual fallback channels.",
+   "tests": "T-17, T-18, T-19",
+   "observed": "Browser hold and telephone/SMS checks passed. p95 1.038 s and 0.971 s.",
+   "status": "met",
+   "observed_thesis": "3-s hold, call and SMS links checked; SOS p95 1.04 s, cancellation p95 0.97 s; 30/30 and 30/30 within 5 s"
+  },
+  {
+   "id": "R-09",
+   "priority": "High",
+   "name": "Offline submission",
+   "component": "IndexedDB outbox, dispatcher",
+   "criterion": "At least 29 of 30 queued reports reach the second client within 5 s of reconnect. Zero visible before recovery.",
+   "tests": "T-20, T-21",
+   "observed": "30/30 delivered. p95 3.548 s. No premature read.",
+   "status": "met",
+   "observed_thesis": "30/30 delivered after reconnection, p95 3.55 s; none visible before recovery"
+  },
+  {
+   "id": "R-10",
+   "priority": "High",
+   "name": "Risk model",
+   "component": "risk, weather, usePlan",
+   "criterion": "Identical inputs yield identical scores in 30/30 runs. p95 below 10 ms. Each +10 factor perturbation increases the unrounded score by 10 times the configured weight.",
+   "tests": "T-22, T-23",
+   "observed": "30/30 identical. p95 0.2702 ms. All five factor tests passed.",
+   "status": "met",
+   "observed_thesis": "30/30 identical; p95 0.2702 ms; each ±10 change = 10 × weight"
+  },
+  {
+   "id": "R-11",
+   "priority": "High",
+   "name": "Forecast integrity",
+   "component": "weather cache, Routes, Week",
+   "criterion": "If a current forecast is unavailable, do not recommend a departure or return a green verdict. Show update time and start time separately in Almaty time.",
+   "tests": "T-24",
+   "observed": "Outage, quota and risk tests passed. Time labels captured.",
+   "status": "met",
+   "observed_thesis": "Outage, quota and risk tests passed. Time labels captured."
+  },
+  {
+   "id": "R-12",
+   "priority": "Medium",
+   "name": "Languages and data transparency",
+   "component": "i18next, catalog, landing",
+   "criterion": "Three nonempty translations per UI key. Localize three device previews in each of three languages. Identify training content and exclude examples from numeric risk.",
+   "tests": "T-25",
+   "observed": "Phrase and risk tests passed. Nine localized previews captured. Native proofreading not measured.",
+   "status": "met",
+   "observed_thesis": "Phrase and risk tests passed. Nine localized previews captured. Native proofreading not measured."
+  },
+  {
+   "id": "R-13",
+   "priority": "Medium",
+   "name": "Moderation",
+   "component": "Admin, RLS",
+   "criterion": "Exactly three disjoint queues. The seeded demo starts with one review item, fourteen active and zero closed. Guest cannot acquire a moderator role.",
+   "tests": "T-26",
+   "observed": "1 / 14 / 0 checked on both browser profiles. Guest guard passed.",
+   "status": "met",
+   "observed_thesis": "1 / 14 / 0 checked on both browser profiles. Guest guard passed."
+  },
+  {
+   "id": "R-14",
+   "priority": "Medium",
+   "name": "Mobile delivery",
+   "component": "Vite, Workbox, browser shell",
+   "criterion": "Mean mobile Lighthouse Performance at least 85 and Accessibility, Best Practices and SEO at least 90 each across five runs. Precache under 2 MiB. Offline shell must reopen.",
+   "tests": "T-27, T-28",
+   "observed": "89 / 100 / 100 / 100. 1220.03 KiB. Offline cold start passed.",
+   "status": "met",
+   "observed_thesis": "Mean 89 / 100 / 100 / 100 (5 runs, local production build); offline cold start passed"
+  },
+  {
+   "id": "R-15",
+   "priority": "High",
+   "name": "Physical push delivery",
+   "component": "notify, browser push service",
+   "criterion": "A subscribed physical Android device and an installed iOS PWA each receive and open one test alert within 60 s.",
+   "tests": "T-29, T-30",
+   "observed": "Only a synthetic Chromium worker event was exercised. No two physical device receipts.",
+   "status": "not verified",
+   "observed_thesis": "Only a synthetic Chromium worker event was exercised. No two physical device receipts."
+  }
+ ],
+ "req": {
+  "counts": {
+   "partially met": 1,
+   "met": 13,
+   "not verified": 1
+  },
+  "met": 13,
+  "partial": 1,
+  "not_verified": 1,
+  "total": 15,
+  "summary_text": "Of 15 requirements, 13 are met in the tested environment, 1 partially met and 1 not verified. R-01 (Email identity) is partially met: Two OTP sessions verified. Mocked send shows cooldown. External inbox and physical iOS pending. R-15 (Physical push delivery) is not verified: Only a synthetic Chromium worker event was exercised. No two physical device receipts.",
+  "conclusion_text": "13 of 15 requirements are met in the tested environment, 1 partially met and 1 not verified; the open items concern external e-mail delivery and push delivery to physical phones."
+ },
+ "testcases": [
+  {
+   "id": "T-01",
+   "req": "R-01",
+   "scenario": "Live OTP",
+   "steps": "Generate two test signup codes and submit each via verifyOtp.",
+   "expected": "Two six-digit tokens accepted.",
+   "actual": "Two different authenticated IDs.",
+   "status": "pass"
+  },
+  {
+   "id": "T-02",
+   "req": "R-01",
+   "scenario": "Auth errors",
+   "steps": "Parse expired hash and query callbacks, offline and HTTP 429. Mock an OTP send.",
+   "expected": "Localized error keys, resend disabled at 60 s.",
+   "actual": "Unit and guest browser checks passed. Delivery not exercised.",
+   "status": "pass"
+  },
+  {
+   "id": "T-03",
+   "req": "R-01",
+   "scenario": "External mail",
+   "steps": "Request signup and returning-user emails in an installed iOS PWA.",
+   "expected": "Open inbox, enter code and reopen a signed-in app.",
+   "actual": "Default mailer rejected template changes. No owner SMTP or physical iPhone.",
+   "status": "not run"
+  },
+  {
+   "id": "T-04",
+   "req": "R-02",
+   "scenario": "Guest report",
+   "steps": "Open Report from the live guest map.",
+   "expected": "Prompt appears before GPS or submit.",
+   "actual": "Sign-in prompt visible.",
+   "status": "pass"
+  },
+  {
+   "id": "T-05",
+   "req": "R-02",
+   "scenario": "Privacy probe",
+   "steps": "Attempt direct INSERT, then read private positions as a guest. Inspect public RLS coverage.",
+   "expected": "Writes refused, zero exposed positions, 100% RLS.",
+   "actual": "Direct insertion refused. Guest has no positions. 47/47 RLS.",
+   "status": "pass"
+  },
+  {
+   "id": "T-06",
+   "req": "R-03",
+   "scenario": "Remote acceptance",
+   "steps": "Submit a distant low-severity mark through the report RPC. Resubmit with null GPS.",
+   "expected": "Remote flag true. Missing coordinates refused.",
+   "actual": "Classified remote. Invalid GPS rejected.",
+   "status": "pass"
+  },
+  {
+   "id": "T-07",
+   "req": "R-03",
+   "scenario": "GPS timeout",
+   "steps": "Stall the geolocation callback and open a logged-in form.",
+   "expected": "Inline prompt within 8 s.",
+   "actual": "[Prompt at 7511 ms, submit disabled](evidence/functional-checks.json).",
+   "status": "pass"
+  },
+  {
+   "id": "T-08",
+   "req": "R-03",
+   "scenario": "Origin weighting",
+   "steps": "Compare a severity-2 hazard nearby, remote, confirmed remote and example.",
+   "expected": "20, 7, 20, 0 hazard points.",
+   "actual": "All four assertions passed.",
+   "status": "pass"
+  },
+  {
+   "id": "T-09",
+   "req": "R-04",
+   "scenario": "Witness vote",
+   "steps": "Client B votes at the reported point. Read author reputation.",
+   "expected": "Confirmed and 50 to 51.",
+   "actual": "Confirmed, score 51.",
+   "status": "pass"
+  },
+  {
+   "id": "T-10",
+   "req": "R-04",
+   "scenario": "Abuse and expiry",
+   "steps": "Submit a sixth mark in each five-report batch. Advance a unit fixture beyond TTL.",
+   "expected": "Sixth mark refused and expired mark inactive.",
+   "actual": "Six rejections and TTL assertions passed.",
+   "status": "pass"
+  },
+  {
+   "id": "T-11",
+   "req": "R-05",
+   "scenario": "Report event",
+   "steps": "Write from A, await matching change and re-read as B 30 times.",
+   "expected": "At least 29 within 5 s.",
+   "actual": "30/30, p95 1098.94 ms.",
+   "status": "pass"
+  },
+  {
+   "id": "T-12",
+   "req": "R-05",
+   "scenario": "Polling baseline",
+   "steps": "Read the same IDs on six 30 s boundaries.",
+   "expected": "30 IDs observed and slower median.",
+   "actual": "30/30, median 16570.93 ms.",
+   "status": "pass"
+  },
+  {
+   "id": "T-13",
+   "req": "R-06",
+   "scenario": "Invitation",
+   "steps": "Create one private hike and redeem its invite with another account.",
+   "expected": "Identical group ID for two users.",
+   "actual": "IDs matched on both runners.",
+   "status": "pass"
+  },
+  {
+   "id": "T-14",
+   "req": "R-06",
+   "scenario": "Live GPS",
+   "steps": "Upsert a different coordinate and verify the exact longitude on B.",
+   "expected": "At least 29 of 30 within 5 s.",
+   "actual": "30/30, p95 979.98 ms.",
+   "status": "pass"
+  },
+  {
+   "id": "T-15",
+   "req": "R-07",
+   "scenario": "Lag detection",
+   "steps": "Move leader beyond 300 m, read group positions and evaluate warnings.",
+   "expected": "At least 29 of 30 warnings within 5 s.",
+   "actual": "30/30, p95 543.83 ms.",
+   "status": "pass"
+  },
+  {
+   "id": "T-16",
+   "req": "R-07",
+   "scenario": "Close formation",
+   "steps": "Keep both simulated members together on track before each split.",
+   "expected": "At most one false alert.",
+   "actual": "0/30.",
+   "status": "pass"
+  },
+  {
+   "id": "T-17",
+   "req": "R-08",
+   "scenario": "Manual escalation",
+   "steps": "Hold the demo SOS button for 3 s. Check telephone and encoded SMS links.",
+   "expected": "Alarm available, no automatic call or text.",
+   "actual": "Demo and manual fallback tests passed.",
+   "status": "pass"
+  },
+  {
+   "id": "T-18",
+   "req": "R-08",
+   "scenario": "Alarm event",
+   "steps": "Insert a test SOS in the private group and match the ID on B.",
+   "expected": "At least 29 of 30 within 5 s.",
+   "actual": "30/30, p95 1037.95 ms.",
+   "status": "pass"
+  },
+  {
+   "id": "T-19",
+   "req": "R-08",
+   "scenario": "Cancellation event",
+   "steps": "Set cancelled_at on the same alarm and match its update on B.",
+   "expected": "At least 29 of 30 within 5 s.",
+   "actual": "30/30, p95 971.10 ms.",
+   "status": "pass"
+  },
+  {
+   "id": "T-20",
+   "req": "R-09",
+   "scenario": "Offline recovery",
+   "steps": "Disable Chromium networking, enqueue, confirm absence, reconnect and retry.",
+   "expected": "At least 29 of 30 within 5 s after recovery.",
+   "actual": "30/30, p95 3547.63 ms.",
+   "status": "pass"
+  },
+  {
+   "id": "T-21",
+   "req": "R-09",
+   "scenario": "Queue order",
+   "steps": "Inject a transient failure, duplicate and a queued cancellation in fake IndexedDB.",
+   "expected": "Owner isolation, retry and cancellation ordering preserved.",
+   "actual": "Both outbox unit tests passed.",
+   "status": "pass"
+  },
+  {
+   "id": "T-22",
+   "req": "R-10",
+   "scenario": "Repeatability",
+   "steps": "Freeze weather, group, report, route and time. Evaluate 30 times.",
+   "expected": "Same output and p95 under 10 ms.",
+   "actual": "61/100 each time, p95 0.2702 ms.",
+   "status": "pass"
+  },
+  {
+   "id": "T-23",
+   "req": "R-10",
+   "scenario": "Factor sensitivity",
+   "steps": "Change one normalized component from 50 to 40 and 60 for each of five factors.",
+   "expected": "Signed differences match weights.",
+   "actual": "Absolute changes 3.2, 2.8, 1.6, 1.4, 1.0.",
+   "status": "pass"
+  },
+  {
+   "id": "T-24",
+   "req": "R-11",
+   "scenario": "Weather outage",
+   "steps": "Cache a dated forecast, simulate failure and exhaust quota.",
+   "expected": "Stale label and no suggested day when unavailable.",
+   "actual": "Weather E2E and no-green risk unit checks passed.",
+   "status": "pass"
+  },
+  {
+   "id": "T-25",
+   "req": "R-12",
+   "scenario": "Language coverage",
+   "steps": "Check phrase arrays and switch marketplace between KK and EN. Inspect all nine preview assets.",
+   "expected": "No missing language, localized preview and heading.",
+   "actual": "Automated assertions passed. Nine previews saved.",
+   "status": "pass"
+  },
+  {
+   "id": "T-26",
+   "req": "R-13",
+   "scenario": "Moderation filters",
+   "steps": "Visit admin as guest, enter demo and switch each queue.",
+   "expected": "Role remains restricted. Counts 1, 14, 0.",
+   "actual": "Passed on WebKit and Chromium profiles.",
+   "status": "pass"
+  },
+  {
+   "id": "T-27",
+   "req": "R-14",
+   "scenario": "Mobile audit",
+   "steps": "Run five fresh English mobile Lighthouse sessions.",
+   "expected": "Means at least 85, 90, 90 and 90.",
+   "actual": "89, 100, 100, 100.",
+   "status": "pass"
+  },
+  {
+   "id": "T-28",
+   "req": "R-14",
+   "scenario": "Offline startup",
+   "steps": "Install the shell, disconnect, reopen and navigate the demo. Inspect the precache.",
+   "expected": "Shell reusable. Precache below 2 MiB.",
+   "actual": "Both browser profiles passed. 1220.03 KiB.",
+   "status": "pass"
+  },
+  {
+   "id": "T-29",
+   "req": "R-15",
+   "scenario": "Worker routing",
+   "steps": "Dispatch a local test push and inspect the notification destination.",
+   "expected": "Worker routes SOS to its page.",
+   "actual": "Chromium passed. WebKit worker injection skipped.",
+   "status": "pass"
+  },
+  {
+   "id": "T-30",
+   "req": "R-15",
+   "scenario": "Physical delivery",
+   "steps": "Subscribe two real devices, trigger one test event and record receipts.",
+   "expected": "Android and installed iOS PWA each within 60 s.",
+   "actual": "No physical device or delivery receipts available.",
+   "status": "not run"
+  }
+ ],
+ "defects": {
+  "list": [
+   {
+    "id": "D-01",
+    "date": "2026-12-20",
+    "severity": "Critical",
+    "description": "External signup email unavailable",
+    "cause": "Default mailer cannot deliver arbitrary addresses or accept custom templates",
+    "resolution": "Owner SMTP needed",
+    "commit": "82822fb",
+    "status": "open"
+   },
+   {
+    "id": "D-02",
+    "date": "2026-12-20",
+    "severity": "High",
+    "description": "Expired redirect silently returns a guest",
+    "cause": "Only one query parameter handled",
+    "resolution": "Parse query and hash, show translated recovery",
+    "commit": "82822fb",
+    "status": "fixed"
+   },
+   {
+    "id": "D-03",
+    "date": "2026-12-20",
+    "severity": "High",
+    "description": "Installed PWA loses browser login context",
+    "cause": "Only browser links were offered",
+    "resolution": "Verify a six-digit code inside the app",
+    "commit": "82822fb",
+    "status": "partial, external inbox pending"
+   },
+   {
+    "id": "D-04",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Raw mail and connection errors",
+    "cause": "Unmapped Auth responses",
+    "resolution": "Localized errors and 60-second resend cooldown",
+    "commit": "82822fb",
+    "status": "fixed in client"
+   },
+   {
+    "id": "D-05",
+    "date": "2026-12-20",
+    "severity": "High",
+    "description": "Guest report stalls on location",
+    "cause": "GPS requested before identity check",
+    "resolution": "Authenticate first and enforce an 8-second timer",
+    "commit": "82822fb",
+    "status": "fixed"
+   },
+   {
+    "id": "D-06",
+    "date": "2026-12-20",
+    "severity": "High",
+    "description": "Distant observations rejected",
+    "cause": "RPC treated all origins beyond 500 m as invalid",
+    "resolution": "Server flag, lower unverified weight and smaller reputation adjustment",
+    "commit": "82822fb",
+    "status": "fixed"
+   },
+   {
+    "id": "D-07",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Hint overlaps submission",
+    "cause": "Sticky button shared the scrolling content",
+    "resolution": "Separate scroll area and safe-area footer",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-08",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Guest group lacks context",
+    "cause": "Only actions rendered without a group",
+    "resolution": "Explain coordination, offer sign-in and demo",
+    "commit": "82822fb",
+    "status": "fixed"
+   },
+   {
+    "id": "D-09",
+    "date": "2026-12-20",
+    "severity": "High",
+    "description": "Landing conditions differ from route",
+    "cause": "Confirmed-only feed and premature risk estimate",
+    "resolution": "Shared sync, current track, forecast loading and active feed",
+    "commit": "82822fb / 06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-10",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Review includes active items",
+    "cause": "Single list mixed statuses",
+    "resolution": "Disjoint queues and selected-route pin",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-11",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Map controls and labels collide",
+    "cause": "Fixed reserved strip and overlapping annotations",
+    "resolution": "Full map, compact flag and exclusive placement hint",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-12",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Examples appear to count as risk",
+    "cause": "Missing explanatory note",
+    "resolution": "Explicit exclusion from risk computation and UI label",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-13",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Forecast appears updated in the future",
+    "cause": "End of hike used as update timestamp",
+    "resolution": "Separate cache timestamp and start time in Almaty",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-14",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Feed loses destination",
+    "cause": "Generic route links",
+    "resolution": "Track and report query parameters",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-15",
+    "date": "2026-12-20",
+    "severity": "Low",
+    "description": "No sample hikes with hosted backend",
+    "cause": "Only local board supplied examples",
+    "resolution": "Append four labeled read-only examples",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-16",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Mixed language in seeded data and mockups",
+    "cause": "Database strings bypassed the dictionary",
+    "resolution": "Map seeded fields and render per-language previews",
+    "commit": "06103e8",
+    "status": "fixed, linguistic review pending"
+   },
+   {
+    "id": "D-17",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Guide identity and ratings appear authentic",
+    "cause": "Generated avatars and unqualified mock ratings",
+    "resolution": "Initials, no guide rating, fictional catalog notice",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-18",
+    "date": "2026-12-20",
+    "severity": "Low",
+    "description": "Challenge completion unverified",
+    "cause": "Self-reported button",
+    "resolution": "Label tasks as practice",
+    "commit": "06103e8",
+    "status": "disclosed"
+   },
+   {
+    "id": "D-19",
+    "date": "2026-12-20",
+    "severity": "Low",
+    "description": "FAQ cards waste vertical space",
+    "cause": "Summary and panel both added spacing",
+    "resolution": "Single padding layer",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-20",
+    "date": "2026-12-20",
+    "severity": "Medium",
+    "description": "Large offline install",
+    "cause": "Precache included map and relief libraries",
+    "resolution": "Load optional libraries on demand",
+    "commit": "06103e8",
+    "status": "fixed"
+   },
+   {
+    "id": "D-21",
+    "date": "2026-12-20",
+    "severity": "Low",
+    "description": "Database may sleep during inactivity",
+    "cause": "No scheduled check",
+    "resolution": "Daily read of one public type",
+    "commit": "06103e8",
+    "status": "mitigated"
+   }
+  ],
+  "total": 21,
+  "by_severity": "1 critical, 5 high, 11 medium, 4 low",
+  "open": 4,
+  "open_text": "17 are fixed and 4 remain open or partially resolved: D-01 – external signup email unavailable (open); D-03 – installed pwa loses browser login context (partial, external inbox pending); D-18 – challenge completion unverified (disclosed); D-21 – database may sleep during inactivity (mitigated).",
+  "examples_text": "Examples of fixed defects are D-02 – expired redirect silently returns a guest (fixed in 82822fb); D-04 – raw mail and connection errors (fixed in 82822fb); D-05 – guest report stalls on location (fixed in 82822fb); D-06 – distant observations rejected (fixed in 82822fb); D-07 – hint overlaps submission (fixed in 06103e8); D-08 – guest group lacks context (fixed in 82822fb); D-09 – landing conditions differ from route (fixed in 82822fb / 06103e8); D-10 – review includes active items (fixed in 06103e8); D-11 – map controls and labels collide (fixed in 06103e8); D-12 – examples appear to count as risk (fixed in 06103e8)."
+ },
+ "readiness": {
+  "sections": [
+   {
+    "name": "Introduction (relevance, aim, objectives, hypothesis)",
+    "weight": 5,
+    "ready": 90,
+    "contrib": "4.50",
+    "note": "complete; roles of the authors to be confirmed by the team"
+   },
+   {
+    "name": "Review of sources, analogues, novelty",
+    "weight": 15,
+    "ready": 85,
+    "contrib": "12.75",
+    "note": "verified sources and four analogues; Kazakh-language literature can be extended"
+   },
+   {
+    "name": "Requirements (SRS) and system architecture",
+    "weight": 20,
+    "ready": 95,
+    "contrib": "19.00",
+    "note": "SRS, architecture figure, failure behaviour and mapping complete"
+   },
+   {
+    "name": "Methodology, platforms, environment, ethics",
+    "weight": 10,
+    "ready": 85,
+    "contrib": "8.50",
+    "note": "measurement method complete; participant study protocol not yet approved"
+   },
+   {
+    "name": "Implementation: algorithm, prototype, code",
+    "weight": 20,
+    "ready": 95,
+    "contrib": "19.00",
+    "note": "release deployed; physical push delivery not verified"
+   },
+   {
+    "name": "Verification and results",
+    "weight": 20,
+    "ready": 75,
+    "contrib": "15.00",
+    "note": "laboratory measurements and tests done; field test and user study pending"
+   },
+   {
+    "name": "Conclusion",
+    "weight": 5,
+    "ready": 80,
+    "contrib": "4.00",
+    "note": "draft; to be updated after the field test"
+   },
+   {
+    "name": "References, appendices, formatting",
+    "weight": 5,
+    "ready": 90,
+    "contrib": "4.50",
+    "note": "GOST 7.32 layout; plagiarism report pending"
+   }
+  ],
+  "total": "87",
+  "total_exact": "87.25",
+  "verdict": "which is above the required 70 %"
+ },
+ "sources": {
+  "total": 48,
+  "ok": 48
+ },
+ "shots": {
+  "map": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/map.png",
+  "report_form": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/report-form.png",
+  "risk": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/risk-weather.png",
+  "group": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/group.png",
+  "sos": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/sos.png",
+  "sos_active": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/sos-active.png",
+  "routes": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/routes.png",
+  "weekly": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/weekly-forecast.png",
+  "moderation": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/moderation.png",
+  "statistics": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/statistics.png",
+  "first_aid": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/first-aid.png",
+  "offline": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/offline-package.png",
+  "checkpoints": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/checkpoints.png",
+  "live": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/live-overview.png",
+  "landing": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/landing.png",
+  "installation": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/installation.png",
+  "emergency": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/manual-emergency.png",
+  "reports": "C:/Users/knt/Desktop/ALA/AlaTau-thesis/docs/screenshots/thesis/reports.png"
+ }
+}

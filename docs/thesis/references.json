@@ -1,0 +1,526 @@
+[
+ {
+  "key": "mchs_mountains",
+  "kind": "web",
+  "author": "Ministry of Emergency Situations of the Republic of Kazakhstan",
+  "title": "Спасатели МЧС напоминают о мерах предосторожности в горах",
+  "year": "2026",
+  "url": "https://www.gov.kz/org/emer/press/news/details/1325530?lang=ru",
+  "expect": [
+   "гор"
+  ]
+ },
+ {
+  "key": "mchs_112",
+  "kind": "web",
+  "author": "Ministry of Emergency Situations of the Republic of Kazakhstan",
+  "title": "На экстренный номер 112 с начала года поступило порядка 5 миллионов звонков",
+  "year": "",
+  "url": "https://www.gov.kz/memleket/entities/emer/press/news/details/438709?lang=ru",
+  "expect": [
+   "112"
+  ]
+ },
+ {
+  "key": "almaty_hike",
+  "kind": "web",
+  "author": "Department of Emergency Situations of Almaty",
+  "title": "Almaty Hike: туристы могут заранее зарегистрировать поход в горы через специальный сайт",
+  "year": "2026",
+  "url": "https://www.gov.kz/org/emer-almaty/press/news/details/1321032?lang=ru",
+  "expect": [
+   "Almaty Hike",
+   "регистрац"
+  ],
+  "date": "30.10.2026"
+ },
+ {
+  "key": "rescue_2025",
+  "kind": "web",
+  "author": "Kazinform",
+  "title": "Более 600 человек спасли в горах Алматы в этом году",
+  "year": "2025",
+  "url": "https://www.inform.kz/ru/bolee-600-chelovek-spasli-v-gorah-almati-v-etom-godu-e65a88",
+  "expect": [
+   "617",
+   "410"
+  ],
+  "date": "23.12.2025",
+  "browser_verified": true
+ },
+ {
+  "key": "ile_alatau_visits",
+  "kind": "web",
+  "author": "Committee for Forestry and Wildlife of the Republic of Kazakhstan",
+  "title": "Состоялась пресс-конференция, посвящённая официальному открытию 30-летнего юбилея РГП «Иле-Алатауский государственный национальный природный парк»",
+  "year": "2026",
+  "url": "https://www.gov.kz/org/forest/press/news/details/1166655?lang=ru",
+  "expect": [
+   "Иле-Алатау"
+  ]
+ },
+ {
+  "key": "pd_law",
+  "kind": "web",
+  "author": "Republic of Kazakhstan",
+  "title": "О персональных данных и их защите: Закон Республики Казахстан от 21 мая 2013 года № 94-V (с изменениями и дополнениями)",
+  "year": "2013",
+  "url": "https://adilet.zan.kz/rus/docs/Z1300000094",
+  "expect": [
+   "персональных данных"
+  ],
+  "browser_verified": true
+ },
+ {
+  "key": "schwietering",
+  "kind": "doi",
+  "doi": "10.1007/s12662-023-00927-1",
+  "author": "Schwietering A., Steinbauer M., Mangold M., Sand M., Audorff V.",
+  "title": "Digitalization of planning and navigating recreational outdoor activities",
+  "container": "German Journal of Exercise and Sport Research",
+  "year": "2024",
+  "pages": "Vol. 54, No. 1. – P. 107–114"
+ },
+ {
+  "key": "calbimonte",
+  "kind": "doi",
+  "doi": "10.1007/978-3-030-65785-7_9",
+  "author": "Calbimonte J.-P., Martin S., Calvaresi D., Cotting A.",
+  "title": "A platform for difficulty assessment and recommendation of hiking trails",
+  "container": "Information and Communication Technologies in Tourism 2021. – Cham: Springer",
+  "year": "2021",
+  "pages": "P. 109–122"
+ },
+ {
+  "key": "gvidi",
+  "kind": "doi",
+  "doi": "10.1016/j.softx.2023.101586",
+  "author": "García I., Albusac J. A., Castro-Schez J. J., Herrera V., Vallejo D.",
+  "title": "GVIDI: A system to improve the safety of groups of hikers based on real-time monitoring and dataset generation",
+  "container": "SoftwareX",
+  "year": "2023",
+  "pages": "Vol. 24. – Art. 101586"
+ },
+ {
+  "key": "krevs",
+  "kind": "doi",
+  "doi": "10.48088/ejg.m.kre.14.2.044.063",
+  "author": "Krevs M., Repe B., Mazej T.",
+  "title": "Reconsidering the basics of mountain trail categorisation: Case study in Slovenia",
+  "container": "European Journal of Geography",
+  "year": "2023",
+  "pages": "Vol. 14, No. 2. – P. 44–63"
+ },
+ {
+  "key": "lim",
+  "kind": "web",
+  "author": "Lim Y. C., Hamid Ali F. A.",
+  "title": "Smart Safety Hikers Application",
+  "container": "Applied Information Technology and Computer Science",
+  "year": "2023",
+  "pages": "Vol. 4, No. 2. – P. 1807–1823",
+  "url": "https://penerbit.uthm.edu.my/periodicals/index.php/aitcs/article/view/12027",
+  "expect": [
+   "Smart Safety Hikers"
+  ]
+ },
+ {
+  "key": "hendrikx",
+  "kind": "doi",
+  "doi": "10.1016/j.apgeog.2022.102729",
+  "author": "Hendrikx J., Johnson J., Mannberg A.",
+  "title": "Tracking decision-making of backcountry users using GPS tracks and participant surveys",
+  "container": "Applied Geography",
+  "year": "2022",
+  "pages": "Vol. 144. – Art. 102729"
+ },
+ {
+  "key": "kortenkamp",
+  "kind": "doi",
+  "doi": "10.1016/j.jort.2021.100415",
+  "author": "Kortenkamp K. V., Moore C. F., Miller E. M., Truell K. V.",
+  "title": "DANGER! NO HIKING! Risky hiking decisions, framing of normative warning messages, and self-exempting beliefs",
+  "container": "Journal of Outdoor Recreation and Tourism",
+  "year": "2021",
+  "pages": "Vol. 35. – Art. 100415"
+ },
+ {
+  "key": "dallo",
+  "kind": "doi",
+  "doi": "10.1016/j.ijdrr.2021.102197",
+  "author": "Dallo I., Marti M.",
+  "title": "Why should I use a multi-hazard app? Assessing the public's information needs and app feature preferences in a participatory process",
+  "container": "International Journal of Disaster Risk Reduction",
+  "year": "2021",
+  "pages": "Vol. 57. – Art. 102197"
+ },
+ {
+  "key": "goodchild",
+  "kind": "doi",
+  "doi": "10.1007/s10708-007-9111-y",
+  "author": "Goodchild M. F.",
+  "title": "Citizens as sensors: the world of volunteered geography",
+  "container": "GeoJournal",
+  "year": "2007",
+  "pages": "Vol. 69, No. 4. – P. 211–221"
+ },
+ {
+  "key": "cicek",
+  "kind": "doi",
+  "doi": "10.3390/s23031699",
+  "author": "Cicek D., Kantarci B.",
+  "title": "Use of mobile crowdsensing in disaster management: A systematic review, challenges, and open issues",
+  "container": "Sensors",
+  "year": "2023",
+  "pages": "Vol. 23, No. 3. – Art. 1699"
+ },
+ {
+  "key": "sukhwani",
+  "kind": "doi",
+  "doi": "10.1016/j.pdisas.2019.100052",
+  "author": "Sukhwani V., Shaw R.",
+  "title": "Operationalizing crowdsourcing through mobile applications for disaster management in India",
+  "container": "Progress in Disaster Science",
+  "year": "2020",
+  "pages": "Vol. 5. – Art. 100052"
+ },
+ {
+  "key": "esparza",
+  "kind": "doi",
+  "doi": "10.1016/j.ijdrr.2023.103825",
+  "author": "Esparza M., Farahmand H., Brody S., Mostafavi A.",
+  "title": "Examining data imbalance in crowdsourced reports for improving flash flood situational awareness",
+  "container": "International Journal of Disaster Risk Reduction",
+  "year": "2023",
+  "pages": "Vol. 95. – Art. 103825"
+ },
+ {
+  "key": "zink",
+  "kind": "doi",
+  "doi": "10.1016/j.jort.2024.100835",
+  "author": "Zink J., Mangold M., Porst F., Steinbauer M., Heurich M.",
+  "title": "Towards a digital ranger: Using data from outdoor platforms to detect rule violations in protected areas and improve visitor management",
+  "container": "Journal of Outdoor Recreation and Tourism",
+  "year": "2024",
+  "pages": "Vol. 48. – Art. 100835"
+ },
+ {
+  "key": "campbell",
+  "kind": "doi",
+  "doi": "10.1016/j.compenvurbsys.2022.101866",
+  "author": "Campbell M. J., Dennison P. E., Thompson M. P.",
+  "title": "Predicting the variability in pedestrian travel rates and times using crowdsourced GPS data",
+  "container": "Computers, Environment and Urban Systems",
+  "year": "2022",
+  "pages": "Vol. 97. – Art. 101866"
+ },
+ {
+  "key": "vecchiato",
+  "kind": "doi",
+  "doi": "10.3390/medicina61010115",
+  "author": "Vecchiato M. et al.",
+  "title": "Are suggested hiking times accurate? A validation of hiking time estimations for preventive measures in mountains",
+  "container": "Medicina",
+  "year": "2025",
+  "pages": "Vol. 61, No. 1. – Art. 115"
+ },
+ {
+  "key": "barron",
+  "kind": "doi",
+  "doi": "10.1111/tgis.12073",
+  "author": "Barron C., Neis P., Zipf A.",
+  "title": "A comprehensive framework for intrinsic OpenStreetMap quality analysis",
+  "container": "Transactions in GIS",
+  "year": "2014",
+  "pages": "Vol. 18, No. 6. – P. 877–895"
+ },
+ {
+  "key": "lai",
+  "kind": "doi",
+  "doi": "10.1080/13467581.2026.2678030",
+  "author": "Lai P.-T., Chen S.-C., Zhan Y., Zheng M.-C.",
+  "title": "From risk perception to safer navigation: User-centered optimization of slope information in hiking guide maps",
+  "container": "Journal of Asian Architecture and Building Engineering",
+  "year": "2026",
+  "pages": "P. 1–17"
+ },
+ {
+  "key": "bleton",
+  "kind": "doi",
+  "doi": "10.1111/tgis.70418",
+  "author": "Bleton-Pascal A. et al.",
+  "title": "Mapping trail networks from crowdsourced hiking GPS traces",
+  "container": "Transactions in GIS",
+  "year": "2026",
+  "pages": "Vol. 30, No. 7. – Art. e70418"
+ },
+ {
+  "key": "efron",
+  "kind": "doi",
+  "doi": "10.1201/9780429246593",
+  "author": "Efron B., Tibshirani R. J.",
+  "title": "An Introduction to the Bootstrap",
+  "container": "New York: Chapman and Hall/CRC",
+  "year": "1994",
+  "pages": "456 p."
+ },
+ {
+  "key": "alltrails",
+  "kind": "web",
+  "author": "AllTrails",
+  "title": "How to use Live Share",
+  "year": "",
+  "url": "https://support.alltrails.com/hc/en-us/articles/37212858771348-How-to-use-Live-Share",
+  "expect": [
+   "Live Share"
+  ],
+  "browser_verified": true
+ },
+ {
+  "key": "friendhike",
+  "kind": "web",
+  "author": "FriendHike",
+  "title": "FriendHike: find hiking buddies near you",
+  "year": "",
+  "url": "https://friendhike.com/en/",
+  "expect": [
+   "FriendHike"
+  ],
+  "browser_verified": true
+ },
+ {
+  "key": "regobs",
+  "kind": "web",
+  "author": "Norwegian Water Resources and Energy Directorate (NVE)",
+  "title": "Varsom app and Regobs system",
+  "year": "",
+  "url": "https://varsom.no/en/about/regobs/",
+  "expect": [
+   "Regobs"
+  ]
+ },
+ {
+  "key": "eqonaq",
+  "kind": "web",
+  "author": "Kazinform",
+  "title": "В Казахстане усилили контроль за регистрацией туристов через систему eQonaq",
+  "year": "2025",
+  "url": "https://www.inform.kz/ru/v-kazahstane-usilili-kontrol-za-registratsiey-turistov-cherez-sistemu-eqonaq-8063db",
+  "expect": [
+   "eQonaq"
+  ],
+  "date": "08.04.2025",
+  "browser_verified": true
+ },
+ {
+  "key": "iso29148",
+  "kind": "doi",
+  "author": "ISO/IEC/IEEE",
+  "title": "ISO/IEC/IEEE International Standard - Systems and software engineering -- Life cycle processes -- Requirements engineering",
+  "year": "2018",
+  "expect": [
+   "29148"
+  ],
+  "doi": "10.1109/IEEESTD.2018.8559686",
+  "container": "ISO/IEC/IEEE 29148:2018(E)",
+  "pages": "104 p."
+ },
+ {
+  "key": "iso25010",
+  "kind": "web",
+  "author": "ISO/IEC",
+  "title": "ISO/IEC 25010:2023. Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model",
+  "year": "2023",
+  "url": "https://webstore.iec.ch/en/publication/90024",
+  "expect": [
+   "25010"
+  ]
+ },
+ {
+  "key": "rfc6455",
+  "kind": "web",
+  "author": "Fette I., Melnikov A.",
+  "title": "RFC 6455. The WebSocket Protocol",
+  "year": "2011",
+  "url": "https://www.rfc-editor.org/rfc/rfc6455",
+  "expect": [
+   "WebSocket"
+  ]
+ },
+ {
+  "key": "rfc8030",
+  "kind": "web",
+  "author": "Thomson M., Damaggio E., Raymor B.",
+  "title": "RFC 8030. Generic Event Delivery Using HTTP Push",
+  "year": "2016",
+  "url": "https://www.rfc-editor.org/rfc/rfc8030",
+  "expect": [
+   "Push"
+  ]
+ },
+ {
+  "key": "rfc8292",
+  "kind": "web",
+  "author": "Thomson M., Beverloo P.",
+  "title": "RFC 8292. Voluntary Application Server Identification (VAPID) for Web Push",
+  "year": "2017",
+  "url": "https://www.rfc-editor.org/rfc/rfc8292",
+  "expect": [
+   "VAPID"
+  ]
+ },
+ {
+  "key": "supabase_realtime",
+  "kind": "web",
+  "author": "Supabase",
+  "title": "Realtime: Postgres Changes",
+  "year": "",
+  "url": "https://supabase.com/docs/guides/realtime/postgres-changes",
+  "expect": [
+   "Postgres"
+  ]
+ },
+ {
+  "key": "supabase_rls",
+  "kind": "web",
+  "author": "Supabase",
+  "title": "Row Level Security",
+  "year": "",
+  "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+  "expect": [
+   "Row Level Security"
+  ]
+ },
+ {
+  "key": "postgis",
+  "kind": "web",
+  "author": "PostGIS Project",
+  "title": "PostGIS Documentation",
+  "year": "",
+  "url": "https://postgis.net/documentation/",
+  "expect": [
+   "PostGIS"
+  ]
+ },
+ {
+  "key": "maplibre",
+  "kind": "web",
+  "author": "MapLibre",
+  "title": "MapLibre GL JS",
+  "year": "",
+  "url": "https://maplibre.org/maplibre-gl-js/docs/",
+  "expect": [
+   "MapLibre"
+  ]
+ },
+ {
+  "key": "openfreemap",
+  "kind": "web",
+  "author": "OpenFreeMap",
+  "title": "OpenFreeMap: free and open-source map hosting",
+  "year": "",
+  "url": "https://openfreemap.org/",
+  "expect": [
+   "OpenFreeMap"
+  ]
+ },
+ {
+  "key": "terrain_tiles",
+  "kind": "web",
+  "author": "Amazon Web Services",
+  "title": "Terrain Tiles — Registry of Open Data on AWS",
+  "year": "",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "expect": [
+   "Terrain"
+  ]
+ },
+ {
+  "key": "openmeteo",
+  "kind": "web",
+  "author": "Open-Meteo",
+  "title": "Weather Forecast API",
+  "year": "",
+  "url": "https://open-meteo.com/en/docs",
+  "expect": [
+   "Open-Meteo"
+  ]
+ },
+ {
+  "key": "workbox",
+  "kind": "web",
+  "author": "Google Chrome Developers",
+  "title": "Workbox: workbox-background-sync",
+  "year": "",
+  "url": "https://developer.chrome.com/docs/workbox/modules/workbox-background-sync",
+  "expect": [
+   "background"
+  ]
+ },
+ {
+  "key": "lighthouse",
+  "kind": "web",
+  "author": "Google Chrome Developers",
+  "title": "Lighthouse performance scoring",
+  "year": "",
+  "url": "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring",
+  "expect": [
+   "Lighthouse"
+  ]
+ },
+ {
+  "key": "capacitor",
+  "kind": "web",
+  "author": "Ionic",
+  "title": "Capacitor Documentation",
+  "year": "",
+  "url": "https://capacitorjs.com/docs",
+  "expect": [
+   "Capacitor"
+  ]
+ },
+ {
+  "key": "nhs_hypothermia",
+  "kind": "web",
+  "author": "NHS",
+  "title": "Hypothermia",
+  "year": "",
+  "url": "https://www.nhs.uk/conditions/hypothermia/",
+  "expect": [
+   "ypothermia"
+  ]
+ },
+ {
+  "key": "nhs_altitude",
+  "kind": "web",
+  "author": "NHS",
+  "title": "Altitude sickness",
+  "year": "",
+  "url": "https://www.nhs.uk/conditions/altitude-sickness/",
+  "expect": [
+   "ltitude"
+  ]
+ },
+ {
+  "key": "avalanche_rescue",
+  "kind": "web",
+  "author": "Avalanche.org",
+  "title": "Avalanche Safety: Perform a Rescue",
+  "year": "",
+  "url": "https://avalanche.org/avalanche-tutorial/avalanche-rescue.php",
+  "expect": [
+   "valanche"
+  ]
+ },
+ {
+  "key": "nws_lightning",
+  "kind": "web",
+  "author": "National Weather Service",
+  "title": "Lightning Safety: When a Safe Building or Vehicle is Nearby",
+  "year": "",
+  "url": "https://www.weather.gov/safety/lightning-outdoors",
+  "expect": [
+   "ightning"
+  ]
+ }
+]

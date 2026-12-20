@@ -1,0 +1,12 @@
+# generated intermediates
+build/
+diagram/.render.html
+# inputs (course material and the team's private draft) stay local
+input/
+# large binaries that are copies of repository files or of the GitHub release
+output/demo/*.apk
+output/demo/*.mp4
+output/AlaTau_predefense_package.zip
+
+# the root .gitignore ignores output/ (build folders); the thesis package must be versioned
+!output/

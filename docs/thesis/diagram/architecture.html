@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AlaTau architecture</title>
+<style>
+:root{--g:#34C759;--gd:#1E7F3B;--b:#007AFF;--bd:#0B4F9C;--r:#FF3B30;--o:#FF9500;--ink:#1A1A1A;--mut:#5B5B60;--line:#3A3A3C}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:975px;background:#fff;font-family:Arial,Helvetica,sans-serif;color:var(--ink);position:relative;overflow:hidden}
+.abs{position:absolute}
+h1{position:absolute;left:40px;top:22px;font-size:30px;letter-spacing:-.3px}
+.sub{position:absolute;left:42px;top:62px;font-size:16px;color:var(--mut)}
+.zone{position:absolute;border-radius:22px;padding:14px 18px}
+.zone>.t{font-size:19px;font-weight:700;margin-bottom:2px}
+.zone>.s{font-size:13.5px;color:var(--mut);margin-bottom:10px}
+.phone{background:#EEF8F1;border:2.5px solid var(--g)}
+.supa{background:#EEF4FC;border:2.5px solid var(--b)}
+.vercel{background:#F4F4F6;border:2.5px solid #8E8E93}
+.ext{position:absolute;background:#FFF8EC;border:2px solid var(--o);border-radius:16px;padding:10px 14px}
+.ext .t{font-size:16px;font-weight:700}.ext .s{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.3}
+.card{background:#fff;border:1.5px solid #C7C7CC;border-radius:12px;padding:8px 11px;margin-bottom:9px;position:relative}
+.card .t{font-size:15.5px;font-weight:700}
+.card .s{font-size:13px;color:#3A3A3C;line-height:1.32;margin-top:2px}
+.tags{position:absolute;right:8px;top:7px;display:flex;gap:4px}
+.tag{font-size:11.5px;font-weight:700;color:#fff;background:var(--gd);border-radius:6px;padding:2px 5px}
+.supa .tag{background:var(--bd)}
+.boundary{position:absolute;left:24px;top:222px;width:1552px;height:578px;border:3px dashed #1A1A1A;border-radius:28px}
+.blabel{position:absolute;left:46px;top:210px;background:#fff;padding:0 10px;font-size:15px;font-weight:700;letter-spacing:.4px}
+svg{position:absolute;left:0;top:0}
+.lbl{font-size:13.5px;font-weight:700;fill:#1A1A1A;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.lbl2{font-size:12.5px;fill:#3A3A3C;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.legend{position:absolute;left:1270px;top:842px;width:300px;font-size:12.5px;color:#3A3A3C;line-height:1.45}
+</style></head><body>
+<h1>AlaTau — system architecture</h1>
+<div class="sub">Components, connections and protocols, system boundary and requirements (R-…) implemented by each component · release {{version}}</div>
+
+<!-- external, top row -->
+<div class="ext" style="left:60px;top:96px;width:540px;height:84px"><div class="t">Map data (external)</div><div class="s">OpenFreeMap vector tiles · AWS Terrain Tiles (DEM, Terrarium) — fetched by the client, cached for downloaded routes</div></div>
+<div class="ext" style="left:1000px;top:96px;width:270px;height:84px"><div class="t">Open-Meteo API</div><div class="s">Hourly forecast for 3 altitudes per route, no key</div></div>
+<div class="ext" style="left:1290px;top:96px;width:270px;height:84px;border-style:dashed"><div class="t">LLM API (optional)</div><div class="s">OpenAI-compatible; rule-based fallback without a key</div></div>
+
+<div class="boundary"></div><div class="blabel">SYSTEM BOUNDARY · AlaTau</div>
+
+<!-- phone -->
+<div class="zone phone" style="left:52px;top:246px;width:600px;height:530px">
+ <div class="t">User's phone</div>
+ <div class="s">PWA in Safari / Chrome (iOS, Android) or Android APK (Capacitor 8) · one React 19 code base</div>
+ <div class="card"><div class="tags"><span class="tag">R-01</span><span class="tag">R-12</span><span class="tag">R-13</span></div><div class="t">User interface</div><div class="s">Map · Group · SOS · Routes · Profile · /admin<br>MapLibre GL 3D map, i18next RU / KZ / EN</div></div>
+ <div class="card"><div class="tags"><span class="tag">R-07</span><span class="tag">R-10</span><span class="tag">R-11</span></div><div class="t">On-device safety logic</div><div class="s">risk.js – risk index · separation.js – separation and off-track<br>hazards.js – TTL, vote assessment, reputation</div></div>
+ <div class="card"><div class="tags"><span class="tag">R-09</span><span class="tag">R-14</span></div><div class="t">Offline layer</div><div class="s">Service worker (Workbox): app shell, route packages<br>IndexedDB outbox + dispatcher (outbox.js, dispatch.js): retry with back-off</div></div>
+ <div class="card"><div class="tags"><span class="tag">R-08</span></div><div class="t">SOS and device sensors</div><div class="s">3-s hold, GPS (Geolocation / background on Android), vibration,<br>local notifications, coordinates DD / DMS, tel:112 and sms: links</div></div>
+ <div class="card" style="margin-bottom:0"><div class="tags"><span class="tag">R-05</span><span class="tag">R-06</span></div><div class="t">Realtime client</div><div class="s">supabase-js: WebSocket subscription to reports, positions,<br>messages and SOS of the user's group</div></div>
+</div>
+
+<!-- vercel -->
+<div class="zone vercel" style="left:700px;top:246px;width:250px;height:186px">
+ <div class="t">Vercel</div><div class="s">Static hosting + CDN (Hobby)</div>
+ <div class="card" style="margin:0"><div class="tags"><span class="tag" style="background:#636366">R-14</span></div><div class="t">Web app</div><div class="s">Vite build, code-split<br>chunks, SPA rewrites</div></div>
+</div>
+
+<!-- supabase -->
+<div class="zone supa" style="left:1000px;top:246px;width:560px;height:530px">
+ <div class="t">Supabase project (cloud)</div>
+ <div class="s">Managed backend · all requests authorised by JWT and row-level security</div>
+ <div class="card"><div class="tags"><span class="tag">R-01</span><span class="tag">R-02</span></div><div class="t">Auth</div><div class="s">E-mail one-time code → JWT session</div></div>
+ <div class="card"><div class="tags"><span class="tag">R-03</span><span class="tag">R-04</span><span class="tag">R-06</span></div><div class="t">Data API (PostgREST) and RPC</div><div class="s">report, vote, start_hike, join_hike, board …; positions (live_locations)</div></div>
+ <div class="card"><div class="tags"><span class="tag">R-02</span><span class="tag">R-03</span><span class="tag">R-13</span></div><div class="t">PostgreSQL + PostGIS + RLS</div><div class="s">Reports, votes, reputation, groups, positions, SOS, contacts;<br>spatial queries; policy on every table</div></div>
+ <div class="card"><div class="tags"><span class="tag">R-05</span><span class="tag">R-06</span><span class="tag">R-08</span></div><div class="t">Realtime</div><div class="s">postgres_changes over WebSocket to subscribed members</div></div>
+ <div class="card"><div class="t">pg_cron · every minute</div><div class="s">maintenance(): expiry, position cleanup, missed return escalation</div></div>
+ <div class="card" style="margin-bottom:0"><div class="tags"><span class="tag">R-11</span><span class="tag">R-15</span></div><div class="t">Edge Functions (Deno) · Storage</div><div class="s">notify (Web Push), weather (cache 1 h), guide · private photo bucket</div></div>
+</div>
+
+<!-- bottom external -->
+<div class="ext" style="left:60px;top:846px;width:540px;height:96px;border-color:var(--r);background:#FFF1F0"><div class="t">Mobile network (GSM) · 112 / SMS</div><div class="s">Call and SMS draft with coordinates are opened by the user; works without mobile data. The platform never calls rescue services itself.</div></div>
+<div class="ext" style="left:700px;top:846px;width:540px;height:96px"><div class="t">Push services (FCM, Apple, Mozilla) <span class="tag" style="background:#C25E00;font-size:11.5px">R-15</span></div><div class="s">Deliver Web Push messages (RFC 8030, VAPID) to subscribed devices of members and emergency contacts</div></div>
+<div class="legend"><b>Legend</b><br>Solid line – data flow, label = protocol<br>Dashed line – optional connection<br>Green tags – requirements on the phone, blue – in Supabase<br>All network links use TLS (HTTPS, WSS)</div>
+
+<svg width="1600" height="975" viewBox="0 0 1600 975">
+ <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3A3A3C"/></marker></defs>
+ <g stroke="#3A3A3C" stroke-width="2.4" fill="none">
+  <!-- phone <-> vercel -->
+  <path d="M652,330 L700,330" marker-end="url(#a)" marker-start="url(#a)"/>
+  <!-- phone <-> supabase three links -->
+  <path d="M652,470 L1000,470" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M652,600 L1000,600" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M652,730 L1000,730" marker-end="url(#a)" marker-start="url(#a)"/>
+  <!-- phone -> map tiles -->
+  <path d="M330,246 L330,180" marker-end="url(#a)"/>
+  <!-- supabase -> open-meteo -->
+  <path d="M1135,246 L1135,180" marker-end="url(#a)"/>
+  <!-- supabase -> llm (dashed) -->
+  <path d="M1425,246 L1425,180" marker-end="url(#a)" stroke-dasharray="7 6"/>
+  <!-- notify -> push services -->
+  <path d="M1170,776 L1170,846" marker-end="url(#a)"/>
+  <!-- push services -> phone -->
+  <path d="M760,846 L760,824 L560,824 L560,776" marker-end="url(#a)"/>
+  <!-- phone -> GSM -->
+  <path d="M250,776 L250,846" marker-end="url(#a)"/>
+ </g>
+ <text class="lbl" x="658" y="318">HTTPS</text>
+ <text class="lbl2" x="658" y="352">app shell</text>
+ <text class="lbl" x="676" y="458">HTTPS · REST / RPC + JWT</text>
+ <text class="lbl2" x="676" y="490">reports, votes, groups, check-ins, SOS</text>
+ <text class="lbl" x="676" y="588">WSS · Realtime (WebSocket)</text>
+ <text class="lbl2" x="676" y="620">change events of the user's group</text>
+ <text class="lbl" x="676" y="718">HTTPS · Storage, Edge Functions</text>
+ <text class="lbl2" x="676" y="750">photos, weather, guide</text>
+ <text class="lbl" x="342" y="202">HTTPS · tiles</text>
+ <text class="lbl" x="1147" y="202">HTTPS</text>
+ <text class="lbl" x="1437" y="202">HTTPS</text>
+ <text class="lbl" x="1182" y="830">Web Push · VAPID</text>
+ <text class="lbl" x="575" y="816">push message</text>
+ <text class="lbl" x="262" y="830">tel: / sms: (user action)</text>
+</svg>
+</body></html>
