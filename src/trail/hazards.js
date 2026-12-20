@@ -20,10 +20,24 @@ export function assessment(votes, previous = 'new') {
   const sum = votes.reduce((sum, v) => sum + (v.present ? 1 : -1) * (0.5 + v.trust / 100), 0)
   return sum >= 1 ? 'confirmed' : sum <= -2 ? 'closed' : previous
 }
-export function reputation(score, from, to) {
+export function reputation(score, from, to, distant = false) {
   return Math.max(
     0,
-    Math.min(100, score + (from === to ? 0 : to === 'confirmed' ? 3 : to === 'closed' ? -5 : 0)),
+    Math.min(
+      100,
+      score +
+        (from === to
+          ? 0
+          : to === 'confirmed'
+            ? distant
+              ? 1
+              : 3
+            : to === 'closed'
+              ? distant
+                ? -2
+                : -5
+              : 0),
+    ),
   )
 }
 export const active = (report, time = Date.now()) =>

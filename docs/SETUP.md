@@ -1,3 +1,13 @@
+## Email sign-in in v1.3
+
+The project uses six digits and a 60-second resend timer. The hosted free default mailer refused custom templates (HTTP 400, entitlement_required). Until SMTP is enabled, only project team mailboxes can receive the default browser link. A successful API request does not prove inbox delivery.
+
+1. The owner enables two-step verification in the sending Google account, then opens [App passwords](https://myaccount.google.com/apppasswords) and creates a dedicated AlaTau password. Do not send it to a developer or store it in a repository, a screenshot or client settings.
+2. Open the diploma project's [Authentication → Emails → SMTP Settings](https://supabase.com/dashboard/project/ercvcitjddmiwrwmydnm/auth/smtp). Enable custom SMTP. Enter the same full Gmail address as sender and username, sender name AlaTau, host smtp.gmail.com, port 465 with SSL, minimum interval 60 seconds. Enter the app password directly in the dashboard and save.
+3. Under Authentication → Emails → Templates, copy the **entire** contents of [magic_link.html](../supabase/templates/magic_link.html) into Magic Link, then [confirmation.html](../supabase/templates/confirmation.html) into Confirm signup. Save each. Both contain {{ .Token }} and {{ .ConfirmationURL }}. Alternatively run supabase config diff followed by supabase config push in the linked repository after checking the target and diff. Verify OTP length 6 in Email provider settings.
+4. In Authentication → Rate Limits increase email sends to a modest value such as 30 per hour if needed within the mailbox quota. Keep per-address cooldown and verification limits. Check Auth logs for rejection. A Gmail app password may be unavailable under managed account policies.
+5. With two external mailboxes test both a first signup and a returning account. Enter each code inside the same installed PWA, verify the signed-in profile after reopening and test the backup link separately. An expired link should show a localized prompt. Never record an active code. See [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp) and [passwordless email](https://supabase.com/docs/guides/auth/auth-email-passwordless).
+
 # Установка AlaTau
 
 ## 1. Демо и локальный запуск

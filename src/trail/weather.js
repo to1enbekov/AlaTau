@@ -133,5 +133,5 @@ export function useWeather(track, start, end, demo) {
     }
   }, [track, start, end, demo, stamp])
   if (demo) return demoForecast(track, start)
-  return data?.stamp === stamp ? data.rows : []
+  return data?.stamp === stamp ? data.rows : Object.assign([], { loading: true })
 }

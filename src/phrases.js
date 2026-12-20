@@ -1,4 +1,72 @@
 export const phrases = {
+  otpSend: ['Отправить код', 'Код жіберу', 'Send code'],
+  otpResend: ['Отправить код ещё раз', 'Кодты қайта жіберу', 'Resend code'],
+  otpSent: [
+    'Введите код из письма на {{email}}',
+    '{{email}} мекенжайына жіберілген кодты енгізіңіз',
+    'Enter the code sent to {{email}}',
+  ],
+  otpPrompt: ['6 цифр', '6 сан', '6-digit code'],
+  otpVerify: ['Войти', 'Кіру', 'Sign in'],
+  changeEmail: ['Изменить почту', 'Поштаны өзгерту', 'Change email'],
+  linkBackup: [
+    'Если в письме только ссылка, откройте её для входа в браузере.',
+    'Хатта тек сілтеме болса, оны браузерде ашыңыз.',
+    'If the email only contains a link, open it to sign in through your browser.',
+  ],
+  otpLimit: [
+    'Слишком много попыток. Повторите через 60 минут.',
+    'Тым көп әрекет жасалды. 60 минуттан кейін қайталаңыз.',
+    'Too many attempts. Try again in 60 minutes.',
+  ],
+  otpExpired: [
+    'Код или ссылка устарели. Запросите новый код.',
+    'Кодтың немесе сілтеменің мерзімі өтті. Жаңа код сұраңыз.',
+    'Code or link expired. Request a new code.',
+  ],
+  otpWrong: [
+    'Проверьте код. Если срок истёк, запросите новый.',
+    'Кодты тексеріңіз. Мерзімі өтсе, жаңасын сұраңыз.',
+    'Check the code. If it expired, request a new one.',
+  ],
+  otpOffline: [
+    'Нет связи. Проверьте интернет и повторите.',
+    'Байланыс жоқ. Интернетті тексеріп, қайталаңыз.',
+    'No connection. Check your internet and retry.',
+  ],
+  badEmail: ['Проверьте адрес почты.', 'Пошта мекенжайын тексеріңіз.', 'Check your email address.'],
+  otpError: [
+    'Не удалось войти. Проверьте адрес и попробуйте позже.',
+    'Кіру мүмкін болмады. Мекенжайды тексеріп, кейін қайталаңыз.',
+    'Sign-in failed. Check your email and try again later.',
+  ],
+  remoteReport: ['Удалённая, не проверена', 'Қашықтан жіберілген, тексерілмеген', 'Remote · unverified'],
+  remoteOrigin: ['Удалённая отметка', 'Қашықтан жіберілген белгі', 'Remote report'],
+  reportSign: [
+    'Чтобы отправить отметку, войдите',
+    'Белгі жіберу үшін жүйеге кіріңіз',
+    'Sign in to submit a report',
+  ],
+  gpsFinding: ['Определяем местоположение…', 'Орныңызды анықтап жатырмыз…', 'Finding your location…'],
+  gpsRetry: [
+    'Включите геолокацию и повторите',
+    'Геолокацияны қосып, қайталаңыз',
+    'Enable location and try again',
+  ],
+  reportHelp: [
+    'Точки дальше 500 м получат метку «удалённая». Фото проверит модератор.',
+    '500 м-ден алыс нүктелер қашықтан жіберілген деп белгіленеді. Фотосуретті модератор тексереді.',
+    'Points over 500 m away are marked as remote. A moderator reviews photos.',
+  ],
+  groupGuest: [
+    'Создайте поход, пригласите друзей и задайте время возвращения. Во время похода на карте видно, кто отстал.',
+    'Жорық құрып, достарыңызды шақырыңыз және қайту уақытын белгілеңіз. Жорықта кімнің артта қалғанын картадан көресіз.',
+    'Plan a hike, invite friends and set a return deadline. During the hike, see who falls behind on the map.',
+  ],
+  groupLogin: ['Войти, чтобы создать поход', 'Жорық құру үшін кіру', 'Sign in to create a hike'],
+  seeDemo: ['Посмотреть в демо', 'Демо нұсқасын көру', 'Explore the demo'],
+  feedLoading: ['Обновляем данные…', 'Деректер жаңартылуда…', 'Updating conditions…'],
+
   archiveWeather: ['Учебный снимок Open-Meteo', 'Open-Meteo оқу болжамы', 'Open-Meteo training snapshot'],
 
   firstBreak: ['Первый привал', 'Бірінші аялдама', 'First rest stop'],

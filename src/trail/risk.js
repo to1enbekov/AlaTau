@@ -28,6 +28,7 @@ export function risk({
   const scores = forecasts.map(weatherRisk)
   const samples = reports.filter(
     (p) =>
+      !p.example &&
       active(p, start) &&
       !['signal', 'shelter', 'spring'].includes(p.kind) &&
       trailDistance(p, track.line) <= 300,
@@ -37,6 +38,7 @@ export function risk({
       (sum, r) =>
         sum +
         [0, 8, 20, 45, 80][r.severity] *
+          (r.is_remote && r.status !== 'confirmed' ? 0.35 : 1) *
           Math.exp(-Math.max(0, start - Date.parse(r.created_at)) / (ttl[r.kind] * 3600000)) *
           (0.5 + (r.trust ?? 50) / 100),
       0,

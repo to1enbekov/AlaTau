@@ -4,6 +4,7 @@ import { dateTime, measure, ago } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, MapPin, LocateFixed } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Sheet from './Sheet'
 import { attempt, useTrail, locate, uid, remote, notify, now } from './state'
 import { levels, ttl, label, compress } from './hazards'
@@ -14,13 +15,32 @@ function Form({ draft, update, close, pick }) {
   const { t } = useTranslation(),
     [busy, wait] = useState(false)
   const { kind, severity, description, point, file } = draft
+  const s = useTrail(),
+    guest = !!remote() && !s.userId
+  const [position, fix] = useState(null),
+    [error, fail] = useState(''),
+    [request, retry] = useState(0)
+  useEffect(() => {
+    if (guest) return
+    let live = true
+    locate()
+      .then((p) => {
+        if (live) fix(p)
+      })
+      .catch(() => {
+        if (live) fail(t('gpsRetry'))
+      })
+    return () => {
+      live = false
+    }
+  }, [guest, request, t])
   const change = (v) => update({ ...draft, ...v })
   async function send() {
     wait(true)
     try {
-      const gps = await locate(),
+      const gps = !s.demo && Date.now() - Date.parse(position.updated_at) < 30000 ? position : await locate(),
         p = point || gps
-      if (distance(gps, p) > 500) throw Error(t('range'))
+      const distant = distance(gps, p) > 500
       const data = {
         photoAI: !!file && !!draft.photoAI,
         id: crypto.randomUUID(),
@@ -31,18 +51,42 @@ function Form({ draft, update, close, pick }) {
         lat: p.lat,
         gpsLon: gps.lon,
         gpsLat: gps.lat,
-        altitude: p.altitude ?? gps.altitude,
+        is_remote: distant,
+        altitude: p.altitude ?? (distant ? null : gps.altitude),
         created_at: now(),
       }
       const result = await submit('report', data, await compress(file))
       close()
       notify(t(result))
+    } catch (e) {
+      fail(e.message === t('gpsError') ? t('gpsRetry') : t('failed'))
     } finally {
       wait(false)
     }
   }
   return (
     <Sheet title={t('reportTitle')} close={close}>
+      {guest ? (
+        <Link className="btn tint" to="/app/profile">
+          {t('reportSign')}
+        </Link>
+      ) : error ? (
+        <button
+          className="btn tint"
+          role="alert"
+          onClick={() => {
+            fail('')
+            fix(null)
+            retry(request + 1)
+          }}
+        >
+          {error}
+        </button>
+      ) : !position ? (
+        <p role="status">{t('gpsFinding')}</p>
+      ) : point && distance(position, point) > 500 ? (
+        <strong>{t('remoteReport')}</strong>
+      ) : null}
       <div className="hazardGrid">
         {Object.keys(ttl).map((k) => (
           <button
@@ -110,12 +154,18 @@ function Form({ draft, update, close, pick }) {
           {t('photoConsent')}
         </label>
       )}
-      <small>
-        {t('range')} · {t('photo')} → {t('review')}
-      </small>
-      <button className="btn primary stickySend" disabled={!kind || busy} onClick={() => attempt(send)}>
-        {busy ? '…' : t('send')}
-      </button>
+      <small>{t('reportHelp')}</small>
+      <div className="stickySend">
+        {guest ? (
+          <Link to="/app/profile" className="btn primary">
+            {t('login')}
+          </Link>
+        ) : (
+          <button className="btn primary" disabled={!kind || busy || !position || !!error} onClick={send}>
+            {busy ? '…' : error || t('send')}
+          </button>
+        )}
+      </div>
     </Sheet>
   )
 }
@@ -189,6 +239,7 @@ export default function Reports({ sheet, show, focus, reports }) {
             {t(label(p.kind))}
             <small>
               {p.example && t('example') + ' · '}
+              {p.is_remote && t(p.status === 'confirmed' ? 'remoteOrigin' : 'remoteReport') + ' · '}
               {t(p.status)} · {ago(p.created_at, s.demo ? s.demoTime : undefined)}
             </small>
           </button>
@@ -208,6 +259,7 @@ export default function Reports({ sheet, show, focus, reports }) {
           {t('example')} · ✓ {p.votes.length}
         </small>
       )}
+      {p.is_remote && <b>{t(p.status === 'confirmed' ? 'remoteOrigin' : 'remoteReport')}</b>}
       <p>{p.note ? t(p.note) : p.description}</p>
       <Photo photo={p.photo} />
       <small>

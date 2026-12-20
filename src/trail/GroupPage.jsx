@@ -46,6 +46,16 @@ export default function GroupPage() {
     return (
       <main className="page stack">
         <h1>{t('group')}</h1>
+        {remote() && !s.userId && (
+          <section className="panel stack">
+            <UsersRound size={36} />
+            <p>{t('groupGuest')}</p>
+            <Setup token={token} />
+            <button className="btn" onClick={() => demoMode(true, '/app/group')}>
+              {t('seeDemo')}
+            </button>
+          </section>
+        )}
         <Link to="/trips" className="btn primary">
           {t('findPeople')}
         </Link>
@@ -55,13 +65,15 @@ export default function GroupPage() {
             {t('sampleHike')} · {t('example')}
           </button>
         )}
-        <Setup
-          token={token}
-          done={() => {
-            query({})
-            show('')
-          }}
-        />
+        {(!remote() || s.userId) && (
+          <Setup
+            token={token}
+            done={() => {
+              query({})
+              show('')
+            }}
+          />
+        )}
         {(g || token) && (
           <button
             className="btn"

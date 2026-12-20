@@ -86,3 +86,6 @@ README на трёх языках, SETUP с командами Supabase CLI 3.7.
 Счётчик и список используют одну выборку. Примеры видны отдельно от расчёта риска. Демо начинается в 08:00 по Алматы, события соотносятся со временем похода. Контрольные точки показывают названия и прогресс. Карта получает подписи OpenFreeMap, учитывает панели, сохраняет подложку и поддерживает режим без WebGL. Обновлены реальные экраны в макетах на лендинге и оба видео.
 
 Проверка на двух разных сессиях выполнена повторно после удаления старых каналов входа и уведомлений. Групповой SOS виден второму пользователю и исчезает после отмены. Набор данных очищен. Доставка через операторов, реальный GPS, установка на iPhone и поступление уведомлений при заблокированном экране остаются полевыми проверками.
+
+## ETAP4 P0
+Implemented localized email-code flow, 60 s cooldown, recovery for expired callbacks, guest guidance, shared feed and forecast logic, distance weighting and a server-side PostGIS check. Applied migration 20261220183354. Lint, 21 tests, production build and guest screenshots passed. The code screen uses a mocked send in guest-proof. Hosted OTP length changed to 6. Supabase refused email template changes until the owner enables custom SMTP. Instructions and HTML are in SETUP and supabase/templates.
