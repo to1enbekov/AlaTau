@@ -1,5 +1,7 @@
 import { precacheAndRoute, cleanupOutdatedCaches, createHandlerBoundToURL } from 'workbox-precaching'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
+import { CacheFirst } from 'workbox-strategies'
+import { ExpirationPlugin } from 'workbox-expiration'
 import { clientsClaim } from 'workbox-core'
 self.addEventListener('push', (event) => {
   const { body } = event.data?.json() || {}
@@ -34,4 +36,13 @@ self.skipWaiting()
 clientsClaim()
 cleanupOutdatedCaches()
 precacheAndRoute(self.__WB_MANIFEST)
+registerRoute(
+  ({ url, sameOrigin }) =>
+    sameOrigin &&
+    /^\/(assets\/.*\.(js|css)|relief\.bin|art\/.*\.svg|preview\/.*\.webp|ridge\.webp)$/.test(url.pathname),
+  new CacheFirst({
+    cacheName: 'alatau-static-v4',
+    plugins: [new ExpirationPlugin({ maxEntries: 65, maxAgeSeconds: 2592000 })],
+  }),
+)
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')))

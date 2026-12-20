@@ -4,13 +4,13 @@ import { refresh } from './refresh'
 import { tracks } from './tracks'
 import { wallTime, parseWall } from './format'
 export function publicHikes(s, base) {
-  if (remote()) return s.listings
   const examples = [4, 0, 9, 2].map((n, i) => ({
     group_id: 'open-' + i,
     track: tracks[n].id,
     example: true,
     starts_at: new Date(parseWall(wallTime(base + 86400000 * (i + 1)).slice(0, 10) + 'T08:00')).toISOString(),
   }))
+  if (remote()) return [...s.listings, ...examples]
   return [
     ...s.listings.filter((l) => s.groups.some((g) => g.id === l.group_id && !g.returned_at)),
     ...examples,

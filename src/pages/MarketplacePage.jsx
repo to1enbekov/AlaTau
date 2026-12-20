@@ -1,4 +1,5 @@
-import { marketText } from '../marketText'
+import { useTranslation } from 'react-i18next'
+import { marketText, localizeRow } from '../marketText'
 import { useEffect, useState } from 'react'
 import Guide from '../components/marketplace/GuideCard'
 import Equipment from '../components/marketplace/EquipmentCard'
@@ -12,15 +13,25 @@ import { transfers } from '../data/transfers'
 import { housing } from '../data/housing'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-function getCatalog() { return {
-  get guides() { return [marketText('Гиды'), Guide, 'guide', getGuides, guides] },
-  get equipment() { return [marketText('Снаряжение'), Equipment, 'item', getEquipment, equipment] },
-  get transfers() { return [marketText('Трансферы'), Transfer, 'transfer', getTransfers, transfers] },
-  get housing() { return [marketText('Жильё'), Housing, 'housing', getHousing, housing] },
-}
+function getCatalog() {
+  return {
+    get guides() {
+      return [marketText('Гиды'), Guide, 'guide', getGuides, guides]
+    },
+    get equipment() {
+      return [marketText('Снаряжение'), Equipment, 'item', getEquipment, equipment]
+    },
+    get transfers() {
+      return [marketText('Трансферы'), Transfer, 'transfer', getTransfers, transfers]
+    },
+    get housing() {
+      return [marketText('Жильё'), Housing, 'housing', getHousing, housing]
+    },
+  }
 }
 export default function MarketplacePage() {
   const catalog = getCatalog()
+  const { t } = useTranslation()
   const { user } = useAuth()
   const [category, choose] = useState('guides'),
     [item, select] = useState(),
@@ -30,7 +41,7 @@ export default function MarketplacePage() {
   useEffect(() => {
     if (supabase)
       load()
-        .then((items) => set((old) => ({ ...old, [category]: items })))
+        .then((items) => set((old) => ({ ...old, [category]: items.map(localizeRow) })))
         .catch(console.error)
   }, [load, category])
   return (
@@ -43,7 +54,7 @@ export default function MarketplacePage() {
           </button>
         ))}
       </div>
-      <small>{marketText('Учебный каталог · оплата имитируется. Проверьте наличие услуг у организатора.')}</small>
+      <small>{t('catalogNote')}</small>
       {(rows[category] || examples).map((row) => (
         <Card key={row.id} {...{ [prop]: row }} onClick={() => select(row)} />
       ))}

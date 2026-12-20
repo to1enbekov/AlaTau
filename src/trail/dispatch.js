@@ -30,7 +30,7 @@ function localChange(s, type, data, photo) {
     return {
       reports: s.reports.map((p) =>
         p.id === r.id
-          ? { ...r, status, votes, voted: true, trust: reputation(r.trust, r.status, status) }
+          ? { ...r, status, votes, voted: true, trust: reputation(r.trust, r.status, status, r.is_remote) }
           : p,
       ),
     }

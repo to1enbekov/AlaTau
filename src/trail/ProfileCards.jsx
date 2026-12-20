@@ -12,7 +12,7 @@ export function ProfileCards({ user }) {
   const { t } = useTranslation(),
     s = useTrail()
   const name = s.demo
-    ? 'Нур'
+    ? s.members.find((m) => m.user_id === uid())?.name || t('sampleName')
     : s.profile.name ||
       s.members.find((x) => x.user_id === uid())?.name ||
       user?.email?.split('@')[0] ||

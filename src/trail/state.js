@@ -75,10 +75,18 @@ export function locate() {
     return Promise.resolve({ ...p, accuracy: 8 })
   }
   return new Promise((resolve, reject) => {
-    const fail = () => reject(new Error(i18n.t('gpsError')))
+    let done = false
+    const fail = () => {
+      done = true
+      clearTimeout(timer)
+      reject(new Error(i18n.t('gpsError')))
+    }
+    const timer = setTimeout(fail, 7500)
     if (!navigator.geolocation) return fail()
     navigator.geolocation.getCurrentPosition(
       ({ coords: c }) => {
+        if (done) return
+        clearTimeout(timer)
         const gps = {
           lon: c.longitude,
           lat: c.latitude,
@@ -91,16 +99,19 @@ export function locate() {
         resolve(gps)
       },
       fail,
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 },
+      { enableHighAccuracy: true, timeout: 7500, maximumAge: 15000 },
     )
   })
 }
 export function resetSession(userId) {
   if (state.recording !== undefined) navigator.geolocation?.clearWatch(state.recording)
-  state = { ...initial, userId, demo: false, network: navigator.onLine }
+  state = {
+    ...initial,
+    trackId: localStorage.getItem('track') || initial.trackId,
+    userId,
+    demo: false,
+    network: navigator.onLine,
+  }
   listeners.forEach((fn) => fn())
 }
-export function demoMode(enable, path = '/app') {
-  sessionStorage.setItem('demo', enable ? '1' : '0')
-  location.assign(enable ? path : '/')
-}
+export {demoMode} from './links'

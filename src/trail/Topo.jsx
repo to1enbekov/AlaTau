@@ -62,7 +62,7 @@ export default function Topo({
   return (
     <div className={fixed ? 'topo' : 'topo schematic'} ref={el}>
       {features.length > 0 && (
-        <VectorLabels features={features} projection={projection} width={width} height={height} />
+        <VectorLabels pins={pins} features={features} projection={projection} width={width} height={height} />
       )}
       <svg
         viewBox="0 0 1000 900"
@@ -94,7 +94,11 @@ export default function Topo({
           ))}
       </svg>
       {cluster(
-        [...(layers.hazards ? dots : []), ...pins, ...(focus ? [{ ...focus, label: '+' }] : [])],
+        [
+          ...(layers.hazards ? dots : []),
+          ...pins,
+          ...(focus && !focus.kind ? [{ ...focus, label: '+' }] : []),
+        ],
         (p) => {
           const [x, y] = projection(xy(p))
           return [(x * width) / 1000, (y * height) / 900]

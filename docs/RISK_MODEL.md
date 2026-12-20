@@ -15,3 +15,6 @@ R = 0,32 W + 0,28 H + 0,16 D + 0,14 G + 0,10 L. Веса и вычисления
 ## Сравнение семи дней
 
 Для каждого из семи следующих стартов в 08:00 по Алматы применяем одну формулу с одинаковыми длительностью, группой и доступными наблюдениями. Возраст и истечение TTL учитываются на момент старта. Прогноз загружается одним запросом для трёх высот. Учитываются место старта, местные восход и закат. Выделяется минимум среди дней с данными всех трёх точек, без красного уровня и с возвращением до заката. При равенстве выбирается более ранний день. Если условия не выполнены, рекомендация отсутствует. Изменения погоды и появление новых опасностей могут поменять результат.
+
+### Remote reports in v1.3
+PostGIS determines whether the supplied GPS is over 500 m from the point. The position is not stored as a second coordinate. Unconfirmed remote reports contribute 35% of their numeric hazard weight. A nearby independent confirmation restores the weight. The reputation award/penalty is +1/-2 instead of +3/-5. The critical safety override remains in force. These are design choices, not calibrated probabilities. Examples are excluded. GPS is supplied by the device and is not proof of physical presence.

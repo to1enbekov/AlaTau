@@ -1,13 +1,12 @@
 import { Publish } from './Community'
 import { ProfileCards, GuestDetails, Preferences } from './ProfileCards'
 import { dateTime } from '../trail/format'
-import { appOrigin } from './links'
-import { useState } from 'react'
+import EmailLogin from './EmailLogin'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { remove, pending } from './outbox'
 import Controls from '../Controls'
-import { useTrail, remote, attempt, unwrap, uid, demoMode } from './state'
+import { useTrail, remote, attempt, uid, demoMode } from './state'
 import { useAuth } from '../context/AuthContext'
 import { Personal } from './Account'
 
@@ -17,35 +16,16 @@ export default function Profile() {
     s = useTrail(),
     db = remote(),
     [params] = useSearchParams()
-  const [notice, change] = useState(''),
-    join = params.get('join') || sessionStorage.getItem('join')
-  async function sign(e) {
-    e.preventDefault()
-    if (params.get('contact')) sessionStorage.setItem('contact', params.get('contact'))
-    if (params.get('join')) sessionStorage.setItem('join', params.get('join'))
-    await unwrap(
-      db.auth.signInWithOtp({
-        email: e.target.email.value,
-        options: {
-          emailRedirectTo:
-            appOrigin +
-            '/app/profile' +
-            (window.Capacitor?.isNativePlatform?.() ? '/native' : location.search),
-        },
-      }),
-    )
-    change(t('signed'))
-  }
+  const join = params.get('join') || sessionStorage.getItem('join')
   return (
     <main className="page stack">
       <div className="row spread">
         <h1>{t('profile')}</h1>
         <Controls />
       </div>
+      {db && !user && <EmailLogin params={params} />}
       <ProfileCards user={user} />
-      {(params.get('auth') === 'expired' || location.pathname.endsWith('/native')) && !user && (
-        <p role="alert">{t('authRetry')}</p>
-      )}
+      {location.pathname.endsWith('/native') && !user && <p role="alert">{t('authRetry')}</p>}
       {s.groups
         .filter((g) => g.returned_at)
         .map((g) => (
@@ -63,15 +43,7 @@ export default function Profile() {
               {t('join')}
             </Link>
           )}
-          {!user ? (
-            <form className="panel stack" onSubmit={(e) => attempt(() => sign(e))}>
-              <input type="email" name="email" required placeholder="Email" />
-              <button className="btn tint">{t('login')}</button>
-              {notice}
-            </form>
-          ) : (
-            <Personal />
-          )}
+          {user && <Personal />}
         </>
       )}
       <Preferences />

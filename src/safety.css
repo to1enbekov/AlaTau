@@ -572,7 +572,11 @@ small,
   position: sticky;
   bottom: 0;
   z-index: 3;
-  box-shadow: 0 0 0 6px var(--panel);
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  background: var(--panel);
+}
+.sheet .stickySend .btn {
+  width: 100%;
 }
 .member {
   display: flex;

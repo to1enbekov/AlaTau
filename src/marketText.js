@@ -2,6 +2,75 @@ import i18n from './i18n'
 
 // Only bundled catalogue examples and UI labels go through this dictionary.
 export const marketLabels = {
+  'Марат Касымов': ['Марат Қасымов', 'Marat Kassymov'],
+  'Высокогорный туризм': ['Биік таудағы туризм', 'High-altitude trekking'],
+  'Алия Бекмуратова': ['Әлия Бекмұратова', 'Aliya Bekmuratova'],
+  'Фото-туры': ['Фотосаяхаттар', 'Photography tours'],
+  'Лёгкие алюминиевые палки с системой антишок. Регулируемая длина 65–135 см. Пара.': [
+    'Соққыны бәсеңдететін жеңіл алюминий таяқтар. Ұзындығы 65–135 см. Бір жұп.',
+    'Pair of lightweight, shock-absorbing aluminium poles. Adjustable from 65 to 135 cm.',
+  ],
+  Палки: ['Таяқтар', 'Poles'],
+  'Профессиональный туристический рюкзак с системой подвески и дождевым чехлом.': [
+    'Арқа тірегі мен жаңбырдан қорғайтын қабы бар туристік рюкзак.',
+    'Trekking pack with a suspension system and rain cover.',
+  ],
+  Рюкзаки: ['Арқасөмкелер', 'Backpacks'],
+  'Лёгкая трёхсезонная палатка для треккинга. Вес 1.8 кг, установка за 5 минут.': [
+    'Үш маусымдық жеңіл шатыр. Салмағы 1,8 кг, 5 минутта тігіледі.',
+    'Light three-season trekking tent. Weighs 1.8 kg and takes five minutes to pitch.',
+  ],
+  Палатки: ['Шатырлар', 'Tents'],
+  'Спальник −10°C': ['Ұйықтайтын қап −10°C', 'Sleeping bag −10°C'],
+  'Тёплый пуховый спальник для горных походов. Температура комфорта −10°C.': [
+    'Тауға арналған мамық қап. Жайлы температурасы −10°C.',
+    'Down sleeping bag for mountain hikes. Comfort rating −10°C.',
+  ],
+  Спальники: ['Ұйықтайтын қаптар', 'Sleeping bags'],
+  'Горные ботинки (р. 36–46)': ['Тау аяқкиімі (36–46)', 'Hiking boots (36–46)'],
+  'Водонепроницаемые ботинки с высоким голенищем. Подходят для треккинга и лёгкого альпинизма.': [
+    'Су өткізбейтін қонышы биік аяқкиім. Жаяу жорық пен жеңіл өрмелеуге арналған.',
+    'High-cut waterproof boots for trekking and easy climbs.',
+  ],
+  Обувь: ['Аяқкиім', 'Footwear'],
+  'Каска туристическая': ['Тау дулығасы', 'Climbing helmet'],
+  'Лёгкая каска для горного треккинга и альпинизма. Регулируемый размер.': [
+    'Жорық пен альпинизмге арналған жеңіл дулыға. Өлшемі реттеледі.',
+    'Lightweight adjustable helmet for hiking and climbing.',
+  ],
+  Защита: ['Қорғаныс', 'Protection'],
+  'Налобный фонарь': ['Маңдай шамы', 'Headlamp'],
+  'Светодиодный фонарь 300 люмен. 3 режима яркости. Работает 12 часов на одном заряде.': [
+    '300 люмендік жарықдиодты шам. Үш жарық режимі бар, бір қуатта 12 сағат жұмыс істейді.',
+    '300-lumen LED light. Three brightness levels and 12 hours per charge.',
+  ],
+  Электроника: ['Электроника', 'Electronics'],
+  'Газовая горелка': ['Газ оттығы', 'Gas stove'],
+  'Компактная горелка для приготовления пищи в горах. Мощность 2800 Вт. Вес 95 г. Баллон в комплекте.': [
+    'Тауда тамақ пісіруге арналған шағын оттық. Қуаты 2800 Вт, салмағы 95 г. Баллон қоса беріледі.',
+    'Compact 2,800 W camping stove. Weighs 95 g. Includes a gas canister.',
+  ],
+  'Юрта у Большого Алматинского озера': [
+    'Үлкен Алматы көлінің жанындағы киіз үй',
+    'Yurt near Big Almaty Lake',
+  ],
+  'Постельное бельё': ['Төсек-орын', 'Bed linen'],
+  'Горный эко-отель «Чарын»': ['«Шарын» экоқонақүйі', 'Charyn mountain eco-hotel'],
+  Бассейн: ['Бассейн', 'Pool'],
+  'Гостевой дом «Фурманова»': ['«Фурманов» қонақ үйі', 'Furmanov guesthouse'],
+  Баня: ['Монша', 'Sauna'],
+  'Кемпинг «Кольсай»': ['«Көлсай» кемпингі', 'Kolsai campsite'],
+  'Кольсайские озёра': ['Көлсай көлдері', 'Kolsai Lakes'],
+  'Глэмпинг «Алатау»': ['«Алатау» глэмпингі', 'Alatau glamping'],
+  'Алматинская область': ['Алматы облысы', 'Almaty Region'],
+  Джакузи: ['Джакузи', 'Hot tub'],
+  'Романтический ужин': ['Романтикалық кешкі ас', 'Dinner for two'],
+  Медеу: ['Медеу', 'Medeu'],
+  'Алматы (центр)': ['Алматы орталығы', 'Central Almaty'],
+  'Пик Фурманова (нижняя станция)': ['Фурманов шыңы (төменгі станция)', 'Furmanov Peak (lower station)'],
+  'Пик Талгар (базовый лагерь)': ['Талғар шыңы (базалық лагерь)', 'Talgar Peak (base camp)'],
+  'Медеу / Шымбулак': ['Медеу / Шымбұлақ', 'Medeu / Shymbulak'],
+  'Тургенское ущелье': ['Түрген шатқалы', 'Turgen Gorge'],
   Гид: ['Гид', 'Guide'],
   Снаряжение: ['Жабдық', 'Gear'],
   Трансфер: ['Трансфер', 'Transfer'],
@@ -375,3 +444,21 @@ export function marketText(source) {
 
 // Chromium for Android sometimes falls back to American grouping in kk-KZ.
 export const priceLocale = () => (i18n.language === 'en' ? 'en-GB' : 'ru-RU')
+
+export function localizeRow(row) {
+  const translate = (v) => {
+    if (Array.isArray(v)) return v.map(translate)
+    if (typeof v !== 'string' || i18n.language === 'ru') return v
+    const kk = i18n.language === 'kk'
+    return v
+      .split(' → ')
+      .map((s) =>
+        marketText(s)
+          .replace(/^(\d+) (?:лет|года) опыта$/, kk ? '$1 жыл тәжірибе' : '$1 years of experience')
+          .replace(/^(\d+) человека?$/, kk ? '$1 адам' : '$1 people')
+          .replace(/^(\d+(?:\.\d+)?) ч$/, kk ? '$1 сағ' : '$1 h'),
+      )
+      .join(' → ')
+  }
+  return Object.fromEntries(Object.entries(row).map(([k, v]) => [k, translate(v)]))
+}

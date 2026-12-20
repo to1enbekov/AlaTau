@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-20T19:01:06.272Z",
+  "url": "http://127.0.0.1:4175/",
+  "version": "12.8.2",
+  "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
+  "formFactor": "mobile",
+  "mode": "simulate",
+  "scores": {
+    "performance": 89,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "failed": [],
+  "timing": {
+    "first-contentful-paint": 1788.7527499999999,
+    "largest-contentful-paint": 3682.4022000000004,
+    "cumulative-layout-shift": 0,
+    "speed-index": 1788.7527499999999,
+    "total-blocking-time": 26.149450000000115
+  }
+}

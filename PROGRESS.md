@@ -86,3 +86,12 @@ README на трёх языках, SETUP с командами Supabase CLI 3.7.
 Счётчик и список используют одну выборку. Примеры видны отдельно от расчёта риска. Демо начинается в 08:00 по Алматы, события соотносятся со временем похода. Контрольные точки показывают названия и прогресс. Карта получает подписи OpenFreeMap, учитывает панели, сохраняет подложку и поддерживает режим без WebGL. Обновлены реальные экраны в макетах на лендинге и оба видео.
 
 Проверка на двух разных сессиях выполнена повторно после удаления старых каналов входа и уведомлений. Групповой SOS виден второму пользователю и исчезает после отмены. Набор данных очищен. Доставка через операторов, реальный GPS, установка на iPhone и поступление уведомлений при заблокированном экране остаются полевыми проверками.
+
+## ETAP4 P0
+Implemented localized email-code flow, 60 s cooldown, recovery for expired callbacks, guest guidance, shared feed and forecast logic, distance weighting and a server-side PostGIS check. Applied migration 20261220183354. Lint, 21 tests, production build and guest screenshots passed. The code screen uses a mocked send in guest-proof. Hosted OTP length changed to 6. Supabase refused email template changes until the owner enables custom SMTP. Instructions and HTML are in SETUP and supabase/templates.
+
+## ETAP4 P1
+Separated review, active and closed reports. Updated map layout, route and report links, forecast timestamps, sample hikes, localized titles and catalog data. Regenerated EN/KK/RU device previews. Added a daily public read workflow. Precache reduced from 5134.19 to 1220.03 KiB. Mobile Lighthouse Performance averaged 84.8 initially, then 89 after deferring the data client. Accessibility, Best Practices and SEO each reached 100. Lint, 21 unit tests, build, guest and UI captures passed. Native field tests remain outside the browser check.
+
+## ETAP4 P2
+Collected 30 hosted trials per event, a matched 30-second polling baseline, 30 separation/control pairs and 30 frozen risk evaluations. Final UI run verified live report confirmation, both positions, SOS and cancellation in two separate browsers. GPS timer now reserves half a second for UI scheduling. The stalled GPS prompt appeared at 7511 ms. There are 37 English thesis screen captures, five architecture views in PDF and PNG, four charts, 15 requirements and 30 acceptance cases. Lint, build and 21 unit tests passed. Browser suite passed 21 with one WebKit worker skip. The official scope and exceptions are in docs/ETAP4_REPORT.md. Physical notification delivery and external SMTP remain unverified.

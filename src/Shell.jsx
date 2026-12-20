@@ -1,3 +1,5 @@
+import { tracks } from './trail/tracks'
+import { selectTrack } from './trail/state'
 import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { animate } from 'motion/mini'
@@ -36,8 +38,12 @@ const Admin = lazy(() => import('./trail/Admin'))
 const Profile = lazy(() => import('./trail/Profile'))
 const SosPage = lazy(() => import('./trail/SosPage'))
 function Content() {
-  const { pathname } = useLocation(),
+  const { pathname, search } = useLocation(),
     viewport = useRef(null)
+  useLayoutEffect(() => {
+    const id = new URLSearchParams(search).get('track')
+    if (tracks.some((t) => t.id === id)) selectTrack(id)
+  }, [search])
   useLayoutEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const animation = animate(

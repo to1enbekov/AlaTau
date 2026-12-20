@@ -18,6 +18,8 @@ function start() {
     (window.Capacitor?.isNativePlatform?.() || location.hash.includes('access_token='))
   )
     history.replaceState(null, '', '/app' + location.search + location.hash)
+  if (location.pathname === '/' && /[?#&](error|error_code)=/.test(location.search + location.hash))
+    history.replaceState(null, '', '/app/profile' + location.search + location.hash)
   initTheme()
   createRoot(document.getElementById('root')).render(
     <StrictMode>

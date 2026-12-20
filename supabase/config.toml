@@ -10,6 +10,16 @@ enable_anonymous_sign_ins = false
 [auth.email]
 enabled = true
 enable_confirmations = true
+otp_length = 6
+max_frequency = "1m"
+
+[auth.email.template.magic_link]
+subject = "AlaTau · Sign-in code / Код для входа / Кіру коды"
+content_path = "./supabase/templates/magic_link.html"
+
+[auth.email.template.confirmation]
+subject = "AlaTau · Confirm account / Подтверждение / Растау"
+content_path = "./supabase/templates/confirmation.html"
 
 [functions.notify]
 verify_jwt = false

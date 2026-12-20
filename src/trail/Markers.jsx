@@ -52,7 +52,11 @@ export function Avatar({ name, index = 0, status = '', count = 0 }) {
 }
 export function Point({ p, activate }) {
   const { t } = useTranslation()
-  const text = p.kind ? t(label(p.kind)) + (p.example ? ' · ' + t('example') : '') : p.names || p.label
+  const text = p.kind
+    ? t(label(p.kind)) +
+      (p.is_remote ? ' · ' + t(p.status === 'confirmed' ? 'remoteOrigin' : 'remoteReport') : '') +
+      (p.example ? ' · ' + t('example') : '')
+    : p.names || p.label
   return (
     <button
       aria-label={text}
@@ -65,7 +69,7 @@ export function Point({ p, activate }) {
       {p.kind ? (
         <span className={'hazardShape lvl' + p.severity}>
           <HazardIcon kind={p.kind} />
-          {p.count > 1 && <em>{p.count}</em>}
+          {p.count > 1 ? <em>{p.count}</em> : p.is_remote && <em>{p.status === 'confirmed' ? '↗' : '?'}</em>}
         </span>
       ) : p.index ? (
         <Avatar name={p.label} index={p.index} count={(p.count || 1) - 1} status={p.status} />
@@ -78,7 +82,7 @@ export function Point({ p, activate }) {
           <Radio size={18} />
         </span>
       ) : (
-        <span className="pin">{p.label}</span>
+        <span className={p.startPin ? 'pin trailStart' : 'pin'}>{p.startPin ? '⚑' : p.label}</span>
       )}
     </button>
   )

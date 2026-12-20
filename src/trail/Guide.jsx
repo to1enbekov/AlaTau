@@ -37,7 +37,9 @@ export default function Guide({ mode = 'guide', preview = false }) {
     ' · ' +
     measure(track.meters / 1000, 'km') +
     '. ' +
-    t(r.level) +
+    (forecasts.loading || (preview && remote() && !s.updated && s.network)
+      ? t('feedLoading')
+      : r.score + '/100 · ' + t(r.level)) +
     '. ' +
     t('reportCount') +
     ' · ' +

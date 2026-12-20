@@ -1,3 +1,15 @@
+## Architecture figures for version 1.3.0
+
+| View | PNG, 2800 × 1750 | Vector PDF |
+|---|---|---|
+| Components and failure modes | [PNG](architecture/architecture.png) | [PDF](architecture/architecture.pdf) |
+| Deployment boundaries | [PNG](architecture/deployment.png) | [PDF](architecture/deployment.pdf) |
+| Core entity relationships | [PNG](architecture/er.png) | [PDF](architecture/er.pdf) |
+| Hazard delivery | [PNG](architecture/report-realtime.png) | [PDF](architecture/report-realtime.pdf) |
+| SOS and cancellation | [PNG](architecture/sos.png) | [PDF](architecture/sos.pdf) |
+
+The browser and Capacitor app share a client-side implementation. Hosted Supabase provides authorization, persistent state, spatial queries and live events. The application reads the authorized rows again after a change. Six-digit email verification, browser fallback links and deployment prerequisites are covered in [SETUP](SETUP.md). Measurement scope is described in [SUMMARY](evidence/SUMMARY.md).
+
 # Архитектура AlaTau
 
 Один клиент React собирается в PWA и локальные ресурсы Capacitor. Вход по email использует Supabase Auth, на Android код защищён PKCE. На корневом адресе браузер показывает лендинг. Android начинает с карты. React Router открывает глубокие ссылки, Vercel возвращает index.html, Service Worker делает то же без сети. Карта и модель высот загружаются отдельными модулями.

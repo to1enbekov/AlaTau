@@ -56,7 +56,7 @@ function Elevation({ track }) {
 export default function RoutesPage() {
   const { t } = useTranslation(),
     s = useTrail(),
-    { track, forecasts, result, members, along } = usePlan()
+    { track, forecasts, result, members, along, start } = usePlan()
   const [fly, show] = useState(false)
   return (
     <main className="page stack">
@@ -153,32 +153,45 @@ export default function RoutesPage() {
         <small>
           {t([10, 11, 0, 1, 2, 3].includes(new Date().getMonth()) ? 'seasonSnow' : 'seasonFlood')}
         </small>
-        {(result.factors.weather >= 65 || forecasts.some((f) => f.code >= 95 || f.gust >= 60)) && (
-          <p className="danger">{t('decline')}</p>
+        {forecasts.loading ? (
+          <p>{t('feedLoading')}</p>
+        ) : (
+          <>
+            {(result.factors.weather >= 65 || forecasts.some((f) => f.code >= 95 || f.gust >= 60)) && (
+              <p className="danger">{t('decline')}</p>
+            )}
+            <div className={'riskBand ' + result.level}>
+              <h2>
+                {t('risk')} · {result.score}/100
+              </h2>
+              <strong>{t(result.level)}</strong>
+            </div>
+            {!result.complete && <small>{t('partial')}</small>}
+            {Object.entries(result.factors).map(([k, v]) => (
+              <div key={k} className="row spread">
+                <span>
+                  {t(k)} {result.assumed.includes(k) && <small>· {t('estimate')}</small>}
+                </span>
+                <b>{v == null ? '—' : Math.round(v)}</b>
+              </div>
+            ))}
+            {along.some((p) => p.example) && <small>{t('noExamples')}</small>}
+            <small>{t('experimental')}</small>
+          </>
         )}
-        <div className={'riskBand ' + result.level}>
-          <h2>
-            {t('risk')} · {result.score}/100
-          </h2>
-          <strong>{t(result.level)}</strong>
-        </div>
-        {!result.complete && <small>{t('partial')}</small>}
-        {Object.entries(result.factors).map(([k, v]) => (
-          <div key={k} className="row spread">
-            <span>
-              {t(k)} {result.assumed.includes(k) && <small>· {t('estimate')}</small>}
-            </span>
-            <b>{v == null ? '—' : Math.round(v)}</b>
-          </div>
-        ))}
-        <small>{t('experimental')}</small>
       </article>
       <section className="panel stack">
         <h2>{t('forecast')}</h2>
         <small>
-          {forecasts.snapshot
-            ? t('archiveWeather') + ' · ' + dateTime(forecasts.snapshot)
-            : (s.demo ? t('demoOnly') : 'Open-Meteo') + ' · ' + dateTime(forecasts.period || result.end)}
+          {forecasts.snapshot ? t('archiveWeather') : s.demo ? t('demoOnly') : 'Open-Meteo'} · Almaty (UTC+5)
+        </small>
+        {(forecasts.saved || forecasts.snapshot) && (
+          <small>
+            {t('updatedWeather')} · {dateTime(forecasts.saved || forecasts.snapshot)}
+          </small>
+        )}
+        <small>
+          {t('plannedWeather')} · {dateTime(forecasts.period || start)}
         </small>
         {forecasts.stale && (
           <b>

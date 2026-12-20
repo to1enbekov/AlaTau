@@ -2,6 +2,9 @@ import { active, ttl } from './hazards'
 import { trailDistance } from './geo'
 export const weights = { weather: 0.32, hazards: 0.28, difficult: 0.16, readiness: 0.14, daylight: 0.1 }
 const clamp = (n) => Math.min(100, Math.max(0, n))
+export function weightedScore(factors) {
+  return Object.keys(weights).reduce((n, k) => n + weights[k] * factors[k], 0)
+}
 export function weatherRisk(f) {
   if (
     !f ||
@@ -28,6 +31,7 @@ export function risk({
   const scores = forecasts.map(weatherRisk)
   const samples = reports.filter(
     (p) =>
+      !p.example &&
       active(p, start) &&
       !['signal', 'shelter', 'spring'].includes(p.kind) &&
       trailDistance(p, track.line) <= 300,
@@ -37,6 +41,7 @@ export function risk({
       (sum, r) =>
         sum +
         [0, 8, 20, 45, 80][r.severity] *
+          (r.is_remote && r.status !== 'confirmed' ? 0.35 : 1) *
           Math.exp(-Math.max(0, start - Date.parse(r.created_at)) / (ttl[r.kind] * 3600000)) *
           (0.5 + (r.trust ?? 50) / 100),
       0,
@@ -63,7 +68,7 @@ export function risk({
     readiness,
     daylight: weatherKnown ? (start < sun.sunrise ? 100 : clamp((end + 7200000 - sun.sunset) / 72000)) : 100,
   }
-  const score = Math.round(Object.keys(weights).reduce((n, k) => n + weights[k] * factors[k], 0))
+  const score = Math.round(weightedScore(factors))
   const severe = samples.some((r) => r.severity === 4) || forecasts.some((f) => f.code >= 95)
   const level =
     severe || score >= 65

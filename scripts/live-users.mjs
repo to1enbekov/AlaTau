@@ -49,7 +49,7 @@ export async function actors() {
   for (const email of ${JSON.stringify(users)}) {
    const {data,error}=await db.auth.admin.generateLink({type:'signup',email,password:crypto.randomUUID()+'A1a!'})
    if(error)return new Response(error.message,{status:400})
-   result.push(data.properties.hashed_token)
+   result.push(data.properties.email_otp)
   }
   return Response.json(result)
  })`,
@@ -70,9 +70,10 @@ export async function actors() {
     if (!r.ok) throw Error('Provisioning ' + r.status + ' ' + (await r.text()).slice(0, 180))
     const hashes = await r.json()
     return await Promise.all(
-      hashes.map(async (token_hash) => {
+      hashes.map(async (token, i) => {
+        assert.match(token, /^[0-9]{6}$/)
         const db = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } })
-        const { data, error } = await db.auth.verifyOtp({ token_hash, type: 'email' })
+        const { data, error } = await db.auth.verifyOtp({ email: users[i], token, type: 'email' })
         if (error) throw error
         return { db, session: data.session, id: data.user.id }
       }),
@@ -80,6 +81,31 @@ export async function actors() {
   } finally {
     if (deployed) cli(['functions', 'delete', name])
   }
+}
+const policy = 'bench_' + suffix
+export function isolate([a, b], reset = false) {
+  assert([a, b].every((p) => /^[0-9a-f-]{36}$/.test(p.id)))
+  const sql = join(root, 'isolate.sql')
+  const guard = "user_id in (select id from auth.users where email in ('" + users.join("','") + "'))"
+  writeFileSync(
+    sql,
+    reset
+      ? 'begin;delete from public.hazard_reports where ' +
+          guard +
+          ';delete from public.sos_events where cancelled_at is not null and ' +
+          guard +
+          ';commit;'
+      : 'create policy ' +
+          policy +
+          " on public.hazard_reports as restrictive for select using(user_id<>'" +
+          a.id +
+          "'::uuid or (select auth.uid()) in ('" +
+          a.id +
+          "'::uuid,'" +
+          b.id +
+          "'::uuid));",
+  )
+  cli(['db', 'query', '--file', sql])
 }
 export async function cleanup(actors) {
   await Promise.allSettled((actors || []).map((a) => a.db.auth.signOut()))
@@ -97,6 +123,7 @@ export async function cleanup(actors) {
  delete from public.groups where leader in (select id from proof_ids);
  delete from public.users where id in (select id from proof_ids);
  delete from auth.users where id in (select id from proof_ids);
+ drop policy if exists ${policy} on public.hazard_reports;
  commit;`,
   )
   try {

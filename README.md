@@ -1,5 +1,10 @@
 # AlaTau · Горы Алматы
 
+**[AlaTau 1.3.0](https://github.com/to1enbekov/AlaTau/releases/tag/v1.3.0)** · [Web app](https://alatau-diploma-nurdos.vercel.app/app) · [English evidence](docs/evidence/SUMMARY.md) · [Requirements](docs/SRS.md) · [Traceability](docs/TRACEABILITY.md) · [Architecture](docs/ARCHITECTURE.md) · [Screenshots](docs/screenshots/thesis/)
+
+The six-digit sign-in flow is implemented. External email delivery requires owner-managed [SMTP and template activation](docs/SETUP.md). A pending SOS is not a delivery receipt. The application does not automatically contact emergency services.
+
+
 [Сайт](https://alatau-diploma-nurdos.vercel.app/) · [Открыть карту](https://alatau-diploma-nurdos.vercel.app/app) · [Android APK и SHA-256](https://github.com/to1enbekov/AlaTau/releases/latest) · [История работы](PROGRESS.md)
 
 **RU** · Мобильная платформа для безопасности горного туризма в окрестностях Алматы. Туристы отмечают опасности и сверяют наблюдения, группа видит участников и контролирует время возвращения. При происшествии можно продиктовать координаты, открыть набор 112 или подготовить SMS.

@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { UsersRound, Check, ImagePlus } from 'lucide-react'
 import { useTrail, attempt, uid, remote, selectTrack } from './state'
-import { byId } from './tracks'
+import { trailDistance } from './geo'
+import { byId, tracks } from './tracks'
 import { Photo } from './Reports'
 import { board, publicHikes, statusKey, isLeader } from './board'
 import { thumbnail } from './photos'
@@ -94,12 +95,16 @@ export function Board() {
             <b>
               {dateTime(l.starts_at)} · {measure(track.meters / 1000, 'km')}
             </b>
-            {!remote() && (
+            {(l.example || !remote()) && (
               <small>
                 {t('example')} · {t('trial')}
               </small>
             )}
-            {isLeader(l.group_id) || s.groups.some((g) => g.id === l.group_id) ? (
+            {l.example && remote() ? (
+              <Link className="btn" to={'/app/routes?track=' + track.id}>
+                {t('routes')}
+              </Link>
+            ) : isLeader(l.group_id) || s.groups.some((g) => g.id === l.group_id) ? (
               <Link className="btn" to="/app/group">
                 {t('group')}
               </Link>
@@ -146,7 +151,17 @@ export function TrailFeed() {
     ...s.reports.filter((r) => r.status === 'confirmed' && active(r)),
     ...s.returns,
     ...s.history.map((h) => ({ ...h, group_id: h.id, example: true })),
-  ].sort((a, b) => Date.parse(b.created_at || b.returned_at) - Date.parse(a.created_at || a.returned_at))
+  ]
+    .map((r) =>
+      r.track || !r.kind
+        ? r
+        : {
+            ...r,
+            track: tracks.map((t) => ({ id: t.id, d: trailDistance(r, t.line) })).sort((a, b) => a.d - b.d)[0]
+              ?.id,
+          },
+    )
+    .sort((a, b) => Date.parse(b.created_at || b.returned_at) - Date.parse(a.created_at || a.returned_at))
   return (
     <section className="stack" id="feed">
       <h2>{t('feedTitle')}</h2>
@@ -158,8 +173,13 @@ export function TrailFeed() {
             <small>{ago(r.created_at || r.returned_at)}</small>
           </div>
           {r.track && (
-            <Link className="muted" to="/app/routes" onClick={() => selectTrack(r.track)}>
+            <Link className="muted" to={'/app/routes?track=' + r.track} onClick={() => selectTrack(r.track)}>
               {byId(r.track).title} ↗
+            </Link>
+          )}
+          {r.kind && (
+            <Link className="btn tint" to={'/app?track=' + r.track + '&report=' + encodeURIComponent(r.id)}>
+              {t('map')} · {r.lat.toFixed(4)}, {r.lon.toFixed(4)} ↗
             </Link>
           )}
           {r.example && <small>{t('example')}</small>}

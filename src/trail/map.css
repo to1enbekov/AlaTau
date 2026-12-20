@@ -400,7 +400,7 @@ input[type='checkbox'] {
   bottom: 1px;
 }
 .mapPage .mapFoot {
-  bottom: 36px;
+  bottom: calc(var(--bar) + 30px);
 }
 .mapPage .maplibregl-ctrl-attrib {
   font-size: 10px;
@@ -433,7 +433,7 @@ input[type='checkbox'] {
   --road: #ffd687;
 }
 .mapPage > .topo {
-  height: calc(100% - 116px);
+  height: 100%;
   top: 0;
   overflow: hidden;
 }
@@ -441,7 +441,7 @@ input[type='checkbox'] {
   background: linear-gradient(180deg, var(--mint), var(--color-bg-secondary));
 }
 .mapPage > .topo .credit {
-  bottom: 42px;
+  bottom: calc(var(--bar) + 4px);
   max-width: 100%;
 }
 .mapPage > .topo .anchor {
@@ -459,4 +459,51 @@ input[type='checkbox'] {
 }
 .maplibregl-marker.outsideMap button {
   pointer-events: none;
+}
+
+.viewport:has(.mapPage) {
+  height: 100%;
+  overflow: hidden;
+}
+.mapPage .maplibregl-ctrl-bottom-right {
+  bottom: var(--bar);
+}
+.mapPage .maplibregl-ctrl-bottom-left {
+  bottom: var(--bar);
+}
+.mapPage .trailStart {
+  font-size: 17px;
+  padding: 4px 6px;
+  position: relative;
+  top: -21px;
+}
+.mapPage .mapFoot .glass {
+  background: color-mix(in srgb, var(--panel) 86%, transparent);
+}
+.mapPage .pick {
+  z-index: 8;
+  top: calc(var(--top) + 56px);
+  max-width: calc(100% - 78px);
+}
+
+.sheet.sheetFixed[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+  background: var(--color-card);
+}
+.sheet.sheetFixed > .stack {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 2px 14px;
+  overscroll-behavior: contain;
+}
+.sheet.sheetFixed .stickySend {
+  position: static;
+  flex-shrink: 0;
+  padding-bottom: max(env(safe-area-inset-bottom), 14px);
+}
+.sheet.sheetFixed header {
+  flex-shrink: 0;
 }

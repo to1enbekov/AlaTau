@@ -1,36 +1,38 @@
 import { dateTime } from '../trail/format'
 import { useTranslation } from 'react-i18next'
-import { useEffect } from 'react'
+import Sync from './Sync'
+import { AuthProvider } from '../context/AuthContext.jsx'
 import { useTrail, remote } from './state'
-import { refresh } from './refresh'
 import Topo from './Topo'
-import { tracks } from './tracks'
+import { byId } from './tracks'
 import Guide from './Guide'
 import { active } from './hazards'
 import './map.css'
 export default function Explore() {
   const s = useTrail(),
     { t } = useTranslation()
-  useEffect(() => {
-    if (!remote()) return
-    const run = () => refresh().catch(() => {})
-    run()
-    const timer = setInterval(run, 60000)
-    return () => clearInterval(timer)
-  }, [])
-  const reports = s.reports.filter((r) => r.status === 'confirmed' && active(r))
+  const reports = s.reports.filter((r) => active(r, s.demoTime))
   return (
     <section className="explore">
+      <AuthProvider>
+        <Sync />
+      </AuthProvider>
       <article className="panel stack">
-        <h2>{reports.length ? t('confirmed') + ' · ' + reports.length : t('hazards')}</h2>
+        <h2>{reports.length ? t('hazards') + ' · ' + reports.length : t('hazards')}</h2>
         <div className="mini">
-          <Topo track={tracks[0]} reports={reports} layers={{ hazards: true, routes: true }} />
+          <Topo
+            track={byId(s.trackId)}
+            reports={reports}
+            layers={{ hazards: true, routes: true, coverage: true }}
+          />
         </div>
         <small>
           {reports.some((p) => p.example)
             ? t('examples')
             : !reports.length
-              ? t('noReports')
+              ? remote() && !s.updated && s.network
+                ? t('feedLoading')
+                : t('noReports')
               : s.updated && dateTime(s.updated)}
         </small>
       </article>
