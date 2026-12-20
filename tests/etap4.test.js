@@ -9,6 +9,7 @@ it('handles auth failures from hash, query, rate limits and offline sessions', (
   expect(authError({ status: 429 })).toBe('otpLimit')
   expect(authError({ message: 'Failed to fetch' })).toBe('otpOffline')
   expect(authError({ message: 'invalid token' }, true)).toBe('otpWrong')
+  expect(authError({ code: 'otp_expired', message: 'Token has expired or is invalid' }, true)).toBe('otpWrong')
 })
 it('discounts unverified distant observations and excludes examples', () => {
   const track = {

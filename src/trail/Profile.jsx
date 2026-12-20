@@ -12,7 +12,7 @@ import { Personal } from './Account'
 
 export default function Profile() {
   const { t } = useTranslation(),
-    { user } = useAuth(),
+    { user, accountLabel, loading } = useAuth(),
     s = useTrail(),
     db = remote(),
     [params] = useSearchParams()
@@ -23,8 +23,8 @@ export default function Profile() {
         <h1>{t('profile')}</h1>
         <Controls />
       </div>
-      {db && !user && <EmailLogin params={params} />}
-      <ProfileCards user={user} />
+      {db && !user && !loading && <EmailLogin params={params} />}
+      <ProfileCards user={user} accountLabel={accountLabel} />
       {location.pathname.endsWith('/native') && !user && <p role="alert">{t('authRetry')}</p>}
       {s.groups
         .filter((g) => g.returned_at)

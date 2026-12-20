@@ -14,11 +14,11 @@ otp_length = 6
 max_frequency = "1m"
 
 [auth.email.template.magic_link]
-subject = "AlaTau · Sign-in code / Код для входа / Кіру коды"
+subject = "AlaTau · Код для входа / Кіру коды / Sign-in code"
 content_path = "./supabase/templates/magic_link.html"
 
 [auth.email.template.confirmation]
-subject = "AlaTau · Confirm account / Подтверждение / Растау"
+subject = "AlaTau · Код регистрации / Тіркелу коды / Registration code"
 content_path = "./supabase/templates/confirmation.html"
 
 [functions.notify]

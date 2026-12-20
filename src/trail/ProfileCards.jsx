@@ -8,15 +8,16 @@ import { Avatar } from './Markers'
 import { byId } from './tracks'
 import { Picker, Segments } from './Widgets'
 import './map.css'
-export function ProfileCards({ user }) {
+export function ProfileCards({ user, accountLabel }) {
   const { t } = useTranslation(),
     s = useTrail()
   const name = s.demo
     ? s.members.find((m) => m.user_id === uid())?.name || t('sampleName')
     : s.profile.name ||
       s.members.find((x) => x.user_id === uid())?.name ||
-      user?.email?.split('@')[0] ||
-      t('sampleName')
+      user?.first_name ||
+      user?.username ||
+      (user ? accountLabel || t('myAccount') : t('sampleName'))
   const score = s.profile.score ?? 50
   const hikes = [...s.groups.filter((g) => g.returned_at), ...(s.history || [])]
   const total = (field) => hikes.reduce((v, h) => v + byId(h.track)[field], 0)

@@ -22,7 +22,10 @@ export const phrases = {
     'Practice challenges · completion is self-reported.',
   ],
 
+  otpTitle: ['Вход или регистрация по почте', 'Пошта арқылы кіру немесе тіркелу', 'Sign in or register by email'],
   otpSend: ['Отправить код', 'Код жіберу', 'Send code'],
+  otpAlready: ['У меня уже есть код', 'Менде код бар', 'I already have a code'],
+  otpHelp: ['Код не пришёл?', 'Код келмеді ме?', 'Didn’t get a code?'],
   otpResend: ['Отправить код ещё раз', 'Кодты қайта жіберу', 'Resend code'],
   otpSent: [
     'Введите код из письма на {{email}}',
@@ -30,17 +33,17 @@ export const phrases = {
     'Enter the code sent to {{email}}',
   ],
   otpPrompt: ['6 цифр', '6 сан', '6-digit code'],
-  otpVerify: ['Войти', 'Кіру', 'Sign in'],
+  otpVerify: ['Подтвердить код', 'Кодты растау', 'Verify code'],
   changeEmail: ['Изменить почту', 'Поштаны өзгерту', 'Change email'],
   linkBackup: [
-    'Если в письме только ссылка, откройте её для входа в браузере.',
-    'Хатта тек сілтеме болса, оны браузерде ашыңыз.',
-    'If the email only contains a link, open it to sign in through your browser.',
+    'Проверьте адрес и папку «Спам». Если в письме только ссылка, для этого письма доступен вход по ссылке. Вставлять её вместо кода не нужно.',
+    'Мекенжай мен «Спам» қалтасын тексеріңіз. Хатта тек сілтеме болса, сол арқылы кіріңіз. Оны кодтың орнына енгізбеңіз.',
+    'Check the address and your spam folder. If the email only contains a link, use it to sign in. Do not paste the link into the code field.',
   ],
   otpLimit: [
-    'Слишком много попыток. Повторите через 60 минут.',
-    'Тым көп әрекет жасалды. 60 минуттан кейін қайталаңыз.',
-    'Too many attempts. Try again in 60 minutes.',
+    'Превышен лимит запросов. Попробуйте позже или введите уже полученный код.',
+    'Сұрау шегіне жеттіңіз. Кейін қайталаңыз немесе алған кодыңызды енгізіңіз.',
+    'Request limit reached. Try again later or enter a code you already received.',
   ],
   otpExpired: [
     'Код или ссылка устарели. Запросите новый код.',
@@ -286,6 +289,7 @@ export const phrases = {
   trainingEvent: ['Событие похода', 'Жорық оқиғасы', 'Hike event'],
   demoRocks: ['Камни на тропе', 'Соқпақта тастар бар', 'Rocks on the trail'],
   sampleName: ['Гость', 'Қонақ', 'Guest'],
+  myAccount: ['Мой аккаунт', 'Менің аккаунтым', 'My account'],
   personalData: [
     'Данные только на этом устройстве. Не вводите сведения на чужом телефоне.',
     'Деректер тек осы құрылғыда сақталады. Өзгенің телефонына жеке мәлімет енгізбеңіз.',
@@ -403,11 +407,6 @@ export const phrases = {
     'Проверьте предупреждения о селях и состояние переправ.',
     'Сел қаупі мен өткелдердің жағдайын тексеріңіз.',
     'Check official mudflow warnings and crossings.',
-  ],
-  signed: [
-    'Вход по ссылке отправлен на почту',
-    'Кіру сілтемесі поштаға жіберілді',
-    'Check your email for a sign-in link',
   ],
   photoConsent: [
     'Разрешить внешней модели анализ этого фото',

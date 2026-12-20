@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { appOrigin } from './links'
 import { remote } from './state'
@@ -12,12 +12,22 @@ export default function EmailLogin({ params }) {
   const [busy, wait] = useState(false)
   const [until, setUntil] = useState(() => Number(localStorage.getItem('otpUntil')) || 0)
   const [time, tick] = useState(() => Date.now())
+  const codeInput = useRef(null)
   const seconds = Math.max(0, Math.ceil((until - time) / 1000))
   useEffect(() => {
-    if (!until) return
-    const interval = setInterval(() => tick(Date.now()), 500)
-    return () => clearInterval(interval)
-  }, [until])
+    if (!seconds) return
+    const timer = setTimeout(() => tick(Date.now()), 1000)
+    return () => clearTimeout(timer)
+  }, [time, seconds])
+  useEffect(() => {
+    if (address && !busy) codeInput.current?.focus()
+  }, [address, busy])
+  function showCode(target) {
+    sessionStorage.setItem('otpAddress', target)
+    change(target)
+    enter('')
+    fail('')
+  }
   async function handle(verify) {
     if (busy || (!verify && seconds)) return
     if (!navigator.onLine) return fail('otpOffline')
@@ -25,18 +35,25 @@ export default function EmailLogin({ params }) {
     wait(true)
     try {
       const db = remote()
+      for (const key of ['contact', 'join']) if (params.has(key)) sessionStorage.setItem(key, params.get(key))
       if (verify) {
-        const { error } = await db.auth.verifyOtp({ email: address, token, type: 'email' })
+        if (!/^[0-9]{6}$/.test(token)) return fail('otpWrong')
+        const { data, error } = await db.auth.verifyOtp({
+          email: address,
+          token,
+          type: 'email',
+        })
         if (error) throw error
+        if (!data.session) return fail('otpError')
         sessionStorage.removeItem('otpAddress')
         localStorage.removeItem('otpUntil')
         return
       }
-      for (const key of ['contact', 'join']) if (params.has(key)) sessionStorage.setItem(key, params.get(key))
       const target = address || email.trim()
       const { error } = await db.auth.signInWithOtp({
         email: target,
         options: {
+          shouldCreateUser: true,
           emailRedirectTo:
             appOrigin +
             '/app/profile' +
@@ -48,9 +65,7 @@ export default function EmailLogin({ params }) {
       localStorage.setItem('otpUntil', String(next))
       tick(Date.now())
       setUntil(next)
-      sessionStorage.setItem('otpAddress', target)
-      change(target)
-      enter('')
+      showCode(target)
     } catch (e) {
       fail(authError(e, verify))
     } finally {
@@ -67,13 +82,27 @@ export default function EmailLogin({ params }) {
     >
       {address ? (
         <>
-          <strong>{t('otpSent', { email: address })}</strong>
+          <strong id="email-code-label">{t('otpSent', { email: address })}</strong>
           <input
+            key="code"
+            ref={codeInput}
+            aria-describedby="email-code-label"
             aria-label={t('otpPrompt')}
             placeholder={t('otpPrompt')}
             value={token}
-            onChange={(e) => enter(e.target.value.replace(/\D/g, '').slice(0, 6))}
+            disabled={busy}
+            onChange={(e) => {
+              const digits = e.target.value.replace(/[\s-]/g, '')
+              if (!/^[0-9]{0,6}$/.test(digits)) {
+                enter('')
+                fail('otpWrong')
+                return
+              }
+              enter(digits)
+              fail('')
+            }}
             inputMode="numeric"
+            enterKeyHint="done"
             autoComplete="one-time-code"
             required
             pattern="[0-9]{6}"
@@ -102,25 +131,45 @@ export default function EmailLogin({ params }) {
           >
             {t('changeEmail')}
           </button>
+          <details>
+            <summary>{t('otpHelp')}</summary>
+            <small>{t('linkBackup')}</small>
+          </details>
         </>
       ) : (
         <>
+          <strong>{t('otpTitle')}</strong>
           <input
+            key="email"
             type="email"
             value={email}
             autoComplete="email"
-            onChange={(e) => setEmail(e.target.value)}
+            autoCapitalize="none"
+            disabled={busy}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              fail('')
+            }}
             required
             placeholder="Email"
             aria-label="Email"
           />
-          <button className="btn tint" disabled={busy || seconds > 0}>
+          <button className="btn primary" disabled={busy || seconds > 0}>
             {t('otpSend')} {seconds > 0 ? ' · ' + seconds : ''}
+          </button>
+          <button
+            type="button"
+            className="btn tint"
+            disabled={busy}
+            onClick={(e) => {
+              if (e.currentTarget.form.reportValidity()) showCode(email.trim())
+            }}
+          >
+            {t('otpAlready')}
           </button>
         </>
       )}
       {error && <p role="alert">{t(error)}</p>}
-      <small>{t('linkBackup')}</small>
     </form>
   )
 }

@@ -1,12 +1,12 @@
-## Email sign-in in v1.3
+## Email registration and sign-in with a six-digit code
 
 The project uses six digits and a 60-second resend timer. The hosted free default mailer refused custom templates (HTTP 400, entitlement_required). Until SMTP is enabled, only project team mailboxes can receive the default browser link. A successful API request does not prove inbox delivery.
 
 1. The owner enables two-step verification in the sending Google account, then opens [App passwords](https://myaccount.google.com/apppasswords) and creates a dedicated AlaTau password. Do not send it to a developer or store it in a repository, a screenshot or client settings.
 2. Open the diploma project's [Authentication → Emails → SMTP Settings](https://supabase.com/dashboard/project/ercvcitjddmiwrwmydnm/auth/smtp). Enable custom SMTP. Enter the same full Gmail address as sender and username, sender name AlaTau, host smtp.gmail.com, port 465 with SSL, minimum interval 60 seconds. Enter the app password directly in the dashboard and save.
-3. Under Authentication → Emails → Templates, copy the **entire** contents of [magic_link.html](../supabase/templates/magic_link.html) into Magic Link, then [confirmation.html](../supabase/templates/confirmation.html) into Confirm signup. Save each. Both contain {{ .Token }} and {{ .ConfirmationURL }}. Alternatively run supabase config diff followed by supabase config push in the linked repository after checking the target and diff. Verify OTP length 6 in Email provider settings.
+3. Under Authentication → Emails → Templates, copy the **entire** contents of [magic_link.html](../supabase/templates/magic_link.html) into Magic Link, then [confirmation.html](../supabase/templates/confirmation.html) into Confirm signup. Save each. Both show only `{{ .Token }}`. Do not add a confirmation URL. Supabase uses Confirm signup for new addresses and Magic Link for existing accounts. Alternatively run `npx supabase config diff` and then `npx supabase config push` after checking the linked project and the exact changes. The diff can show just the subjects, so verify both message bodies in the dashboard after saving. Verify OTP length 6 in Email provider settings.
 4. In Authentication → Rate Limits increase email sends to a modest value such as 30 per hour if needed within the mailbox quota. Keep per-address cooldown and verification limits. Check Auth logs for rejection. A Gmail app password may be unavailable under managed account policies.
-5. With two external mailboxes test both a first signup and a returning account. Enter each code inside the same installed PWA, verify the signed-in profile after reopening and test the backup link separately. An expired link should show a localized prompt. Never record an active code. See [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp) and [passwordless email](https://supabase.com/docs/guides/auth/auth-email-passwordless).
+5. With two external mailboxes test both a first signup and a returning account. Check that each new message has a six-digit code and no link. Enter the code inside the installed PWA. Check the profile after reopening, sign out and repeat with the same address. The same account should open. If the code screen closes, enter the same email and select “I already have a code” without requesting another message. Previously issued links remain supported. Never record an active code. See [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp) and [passwordless email](https://supabase.com/docs/guides/auth/auth-email-passwordless).
 
 # Установка AlaTau
 
@@ -58,7 +58,7 @@ select tablename from pg_publication_tables where pubname='supabase_realtime';
 select id, public, file_size_limit from storage.buckets where id='hazards';
 ```
 
-В Auth разрешите Email OTP / Magic Link. Укажите Site URL сайта и разрешённые адреса возврата https://alatau-diploma-nurdos.vercel.app/app/profile и `https://alatau-diploma-nurdos.vercel.app/app/profile**` для приглашений. Для разработки добавьте соответствующие адреса на 127.0.0.1. Отключите неиспользуемые способы входа. Создайте тестовый аккаунт через ссылку из письма. Для назначения модератора выполните под владельцем базы, подставив его реальный UUID.
+В Auth разрешите Email OTP / Magic Link. Укажите Site URL сайта и разрешённые адреса возврата https://alatau-diploma-nurdos.vercel.app/app/profile и `https://alatau-diploma-nurdos.vercel.app/app/profile**` для приглашений. Для разработки добавьте соответствующие адреса на 127.0.0.1. Отключите неиспользуемые способы входа. Создайте тестовый аккаунт, введя шестизначный код из письма в профиле. Для назначения модератора выполните под владельцем базы, подставив его реальный UUID.
 
 ```sql
 insert into public.moderators(user_id) values ('<UUID из раздела пользователей Auth>') on conflict do nothing;
@@ -66,7 +66,7 @@ insert into public.moderators(user_id) values ('<UUID из раздела пол
 
 Строгий RLS применён к пользовательским данным. Не публикуйте схему trail_private через Data API. Для тестового экземпляра с пустой лентой выполните psql "$env:DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/safety.sql. Повторите для supabase/tests/board.sql, чтобы проверить доступ к заявкам, приём в группу и публикацию. Обе проверки создают синтетические записи и завершаются откатом. Проверка в новом проекте охватывает две учётные записи, видимость позиций в группе, создание и подтверждение отчётов, SOS и отмену. Для проверки доставки писем и системных оповещений используйте реальные устройства с согласия участников.
 
-В Auth задайте Site URL своего домена, разрешите /app/profile, /app/profile?** и /app/profile/native. Включите подтверждение по email. Для общедоступной регистрации нужен [собственный SMTP](https://supabase.com/docs/guides/auth/auth-smtp). Стандартная отправка ограничена участниками команды проекта. Для Android укажите SHA-256 сертификата подписи в public/.well-known/assetlinks.json. Открывайте письмо на телефоне, с которого начат вход. Сценарий проверки двух пользователей описан в [LIVE.md](LIVE.md).
+В Auth задайте Site URL своего домена, разрешите /app/profile, /app/profile?** и /app/profile/native. Включите подтверждение по email. Для общедоступной регистрации нужен [собственный SMTP](https://supabase.com/docs/guides/auth/auth-smtp). Стандартная отправка ограничена участниками команды проекта. Для Android укажите SHA-256 сертификата подписи в public/.well-known/assetlinks.json. Для входа достаточно прочитать письмо на любом устройстве и ввести код в приложении. Сценарий проверки двух пользователей описан в [LIVE.md](LIVE.md).
 
 ## 3. Клиент и сервер
 

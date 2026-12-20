@@ -101,3 +101,11 @@ Collected 30 hosted trials per event, a matched 30-second polling baseline, 30 s
 R-16 covers the scheduled return checks and queue cancellation. R-13 now follows a specific report through moderation and tests guest visibility with a readable control. The SQL tests ran in rolled-back Supabase transactions. R-12 remains partial until a native speaker has reviewed the Kazakh text. The evidence now separates the experiment limits from the method.
 
 Current totals supersede the original P2 inventory. Of 16 requirements, 13 are met, R-01 and R-12 are partially met and R-15 is unverified. Of 32 acceptance cases, 29 passed. T-03, T-30 and T-32 remain open. Application code, deployed functions and database policies are unchanged.
+
+## Email registration and sign-in after v1.3.0
+
+Both email templates now contain one six-digit token and no link. The profile can accept an existing code after the user returns from their inbox. The account label comes from the signed-in session when no display name is available. It is never written to the public profile or group membership.
+
+In an isolated local Supabase project with all 17 migrations, Mailpit received a registration code and a different sign-in code. Neither email contained a link. In Chromium at 390 × 844 the wrong code kept the user signed out. A valid code opened the same confirmed account after sign-out and reload. The two emails were local test messages only.
+
+Hosted Auth rejected the two template updates with HTTP 400 (entitlement_required) while using the default sender. The project owner must connect custom SMTP before the templates can be applied. R-01 remains partially met and T-03 remains open until actual external delivery and installed iOS PWA sign-in are verified. See docs/SETUP.md.

@@ -3,6 +3,7 @@ import { supabase as db } from '../lib/supabase'
 import { AuthContext } from './AuthContext.js'
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
+  const [accountLabel, setAccountLabel] = useState('')
   const [loading, setLoading] = useState(!!db)
   useEffect(() => {
     if (!db || sessionStorage.getItem('demo') === '1') return
@@ -14,6 +15,8 @@ export function AuthProvider({ children }) {
         ? (await db.from('users').select('*').eq('id', session.user.id).maybeSingle()).data
         : null
       if (active && generation === id) {
+        // Keep the private email label separate from the public profile and group data.
+        setAccountLabel(session?.user.email?.split('@')[0] || '')
         setUser(row || (session ? { id: session.user.id } : null))
         setLoading(false)
       }
@@ -30,5 +33,7 @@ export function AuthProvider({ children }) {
       subscription.unsubscribe()
     }
   }, [])
-  return <AuthContext.Provider value={{ user, setUser, loading }}>{children}</AuthContext.Provider>
+  return (
+    <AuthContext.Provider value={{ user, setUser, loading, accountLabel }}>{children}</AuthContext.Provider>
+  )
 }
