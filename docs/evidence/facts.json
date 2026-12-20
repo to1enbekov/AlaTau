@@ -1,0 +1,132 @@
+{
+  "version": "1.3.0",
+  "req": {
+    "total": 16,
+    "counts": {
+      "met": 13,
+      "partially met": 2,
+      "not verified": 1
+    }
+  },
+  "requirements": [
+    {
+      "id": "R-01",
+      "name": "Email identity",
+      "status": "partially met",
+      "tests": "T-01, T-02, T-03",
+      "observed": "Two OTP sessions verified. Mocked send shows cooldown. External inbox and physical iOS pending."
+    },
+    {
+      "id": "R-02",
+      "name": "Access and privacy",
+      "status": "met",
+      "tests": "T-04, T-05",
+      "observed": "47/47 tables have RLS. Guest prompt passed. Owner read one position, non-member saw zero, anonymous request denied."
+    },
+    {
+      "id": "R-03",
+      "name": "Remote report handling",
+      "status": "met",
+      "tests": "T-06, T-07, T-08",
+      "observed": "Origin, missing GPS and risk weighting passed. Browser timeout tested using a stalled device callback."
+    },
+    {
+      "id": "R-04",
+      "name": "Crowd validation",
+      "status": "met",
+      "tests": "T-09, T-10",
+      "observed": "Remote +1 and rate rejection passed. TTL tests passed."
+    },
+    {
+      "id": "R-05",
+      "name": "Realtime report delivery",
+      "status": "met",
+      "tests": "T-11, T-12",
+      "observed": "30/30 within 5 s. Realtime p95 1.099 s. Polling median 16.571 s."
+    },
+    {
+      "id": "R-06",
+      "name": "Group membership and location",
+      "status": "met",
+      "tests": "T-13, T-14",
+      "observed": "Two sessions joined. 30/30 within 5 s, p95 0.980 s."
+    },
+    {
+      "id": "R-07",
+      "name": "Separation warning",
+      "status": "met",
+      "tests": "T-15, T-16",
+      "observed": "30/30 detected, p95 0.544 s. Zero false alerts."
+    },
+    {
+      "id": "R-08",
+      "name": "SOS creation and cancellation",
+      "status": "met",
+      "tests": "T-17, T-18, T-19",
+      "observed": "Browser hold and telephone/SMS checks passed. p95 1.038 s and 0.971 s."
+    },
+    {
+      "id": "R-09",
+      "name": "Offline submission",
+      "status": "met",
+      "tests": "T-20, T-21",
+      "observed": "30/30 delivered. p95 3.548 s. No premature read."
+    },
+    {
+      "id": "R-10",
+      "name": "Risk model",
+      "status": "met",
+      "tests": "T-22, T-23",
+      "observed": "30/30 identical. p95 0.2702 ms. All five factor tests passed."
+    },
+    {
+      "id": "R-11",
+      "name": "Forecast integrity",
+      "status": "met",
+      "tests": "T-24",
+      "observed": "Outage, quota and risk tests passed. Time labels captured."
+    },
+    {
+      "id": "R-12",
+      "name": "Languages and data transparency",
+      "status": "partially met",
+      "tests": "T-25, T-32",
+      "observed": "Automated language and risk checks passed. Nine localized previews captured. Native Kazakh review is pending."
+    },
+    {
+      "id": "R-13",
+      "name": "Moderation",
+      "status": "met",
+      "tests": "T-26",
+      "observed": "Both browser profiles excluded the review item from Active. After hiding, the guest could read the active control but could not read the hidden item in Supabase. Guest admin access was denied."
+    },
+    {
+      "id": "R-14",
+      "name": "Mobile delivery",
+      "status": "met",
+      "tests": "T-27, T-28",
+      "observed": "89 / 100 / 100 / 100. 1220.03 KiB. Offline cold start passed."
+    },
+    {
+      "id": "R-15",
+      "name": "Physical push delivery",
+      "status": "not verified",
+      "tests": "T-29, T-30",
+      "observed": "Only a synthetic Chromium worker event was exercised. No two physical device receipts."
+    },
+    {
+      "id": "R-16",
+      "name": "Return deadline escalation",
+      "status": "met",
+      "tests": "T-31",
+      "observed": "The first check after each threshold queued members, then linked contacts at +15 min. Retries produced no duplicates. Return suppressed later stages and removed pending alerts while preserving sent history."
+    }
+  ],
+  "tests": {
+    "total": 32,
+    "by_status": {
+      "pass": 29,
+      "not run": 3
+    }
+  }
+}

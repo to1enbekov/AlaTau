@@ -59,15 +59,26 @@ The [initial five runs](../lighthouse/before-split.csv) averaged 84.8 for Perfor
 
 ![Mobile audit](lighthouse.png)
 
-## Method and limits
+## Method
 
-- Runs started on 20 December 2026 UTC on one Windows host. Two independent Supabase Auth sessions used the hosted diploma database in ap-south-1. A generated six-digit signup token verified each identity without sending an email. The test group was private. A temporary restrictive RLS policy isolated synthetic low-severity signal reports from other accounts. No emergency number was dialled. Fixtures, sessions and the temporary policy were cleaned up.
+- Runs started on 20 December 2026 UTC. Two independent Supabase Auth sessions joined a private group. A generated six-digit signup token verified each identity without sending email. No emergency number was dialled. Test sessions and fixtures were removed.
 - [Network runner](../../scripts/measure.mjs) times events using one monotonic host clock. Timing starts before the client write and ends after B receives its matching WebSocket event and confirms the record by an authorized REST read. This includes network and read time. It excludes DOM rendering, human action, GPS acquisition and operating-system notification display. SOS cancellation is a verified change to cancelled_at.
 - The same 30 reports were read by two paths. Six 30-second polling windows each contain five staggered submissions. The polling path ignores WebSocket events. A whole window is resampled as one block for the confidence interval. Test-owned rows were cleared between batches and the sixth report was checked for rate rejection. No rate-limit configuration was changed.
 - Chromium went offline before each report entered the application IndexedDB outbox. B checked absence. Timing began at network restoration, included an explicit retry through the application dispatcher and ended at the authorized read. This does not measure a closed browser or unattended background delivery.
 - [Separation and risk runner](../../scripts/field-measure.mjs) sends simulated positions through the live database. Each pair uses a close control and a separation over 300 m on the Furmanov track. Timing starts at the leader position write and ends after B receives, reads and evaluates the production warning function. The experiment excludes device sampling delay. Risk CPU time uses the application function with a fixed forecast from the hosted weather cache, two group records and a synthetic observation derived from a training row.
 - Median averages the middle pair. p95 is the nearest rank (29th of 30). Intervals use 10,000 percentile bootstrap resamples with seed 130. Six groups of five trials are resampled for the network batches. Separation, CPU and Lighthouse use individual trials. The small number of independent windows limits precision. Proportions use 95% Wilson intervals.
+
+## Limits
+
+- Both clients ran on one Windows computer. They shared the host clock and network connection.
+- The hosted Supabase server was in ap-south-1. Latencies describe this network path and region.
+- Group positions were simulated on a route. The experiments exclude real GPS sampling and mountain connectivity.
+- A temporary restrictive RLS policy limited reads of synthetic reports to the two test accounts during the latency experiment. The policy was removed after the test. The moderation check used the normal guest policy.
 - **Not measured** — Gmail delivery and iOS Home Screen session handoff require owner SMTP and a physical device. Real mountain GPS accuracy, battery drain, carrier SMS delivery, rescue response, device-level Web Push and clinical safety outcomes are outside these experiments.
+
+## Hosted SQL checks
+
+[T-26 and T-31](sql-checks.json) ran in separate transactions that were rolled back. T-26 tested guest access with an active control. T-31 moved synthetic deadlines around the fixed transaction time and called trail_private.maintenance() directly. The minute job uses strict time comparisons. The first check after deadline + reserve queues members, and the first check after that threshold + 15 minutes queues linked contacts. A return clears pending alerts and stops later stages. The test covers queue state only. Physical delivery remains open under R-15.
 
 ## Reproduction
 

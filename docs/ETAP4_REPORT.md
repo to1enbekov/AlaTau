@@ -29,9 +29,9 @@
 | 21 | No separation controls | 30 paired simulations, p95 0.544 s. Zero false alerts in close formation. |
 | 22 | No repeatability or sensitivity log | 30 identical results. Computation p95 0.2702 ms. Five components tested in both directions. |
 | 23 | Single historical mobile audit | Five fresh profiles for each series. Final means and ranges in the evidence summary. |
-| 24 | No measured acceptance specification | [15 requirements](SRS.md) with thresholds and priorities. |
-| 25 | No requirements-to-results map | [Traceability](TRACEABILITY.md) with 13 met, one partially met and one not verified. |
-| 26 | Dispersed automated tests | [30 cases](TEST_CASES.md) with steps and observations. Two external tests remain unexecuted. |
+| 24 | No measured acceptance specification | [16 requirements](SRS.md) with thresholds and priorities. |
+| 25 | No requirements-to-results map | [Traceability](TRACEABILITY.md) with 13 met, two partially met (R-01 and R-12) and one not verified (R-15). |
+| 26 | Dispersed automated tests | [32 cases](TEST_CASES.md) including hosted moderation and return escalation. 29 passed. External email, physical push and native Kazakh review remain open. |
 | 27 | Unstructured defect list | [21 records](DEFECTS.md) with dates, severity, root causes and commits. |
 | 28 | Inline diagrams only | [Five views](architecture/) as 2800 px PNG and vector PDF, including deployment, core ER and two sequences. |
 | 29 | No current inventory | [Source and service counts](STATS.md), dependency versions and test inventory. |
@@ -57,4 +57,4 @@ The 95th percentile is the nearest rank. The 95% intervals cover the median. The
 
 1. Enable the custom mail sender and paste both templates following [SETUP](SETUP.md). The hosted free default sender rejected template updates. The public sign-in path still depends on this step.
 2. Test signup, returning-user login and cold launch on an installed iOS PWA. Check notification permission and receipt on Android and iOS. Keep results separate from automated browser checks.
-3. Review the Kazakh translations and [AI contribution record](AI_USAGE.md). Add actual student verification details only after completing the checks. The latency study is not field validation or a user study.
+3. Have a native Kazakh speaker review the translations. Check the [AI contribution record](AI_USAGE.md). Add actual student verification details only after completing the checks. The latency study is not field validation or a user study.
