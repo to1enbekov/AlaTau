@@ -29,7 +29,7 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
   }, [layers.tilt])
   useEffect(() => {
     if (focus) map.current?.easeTo({ center: xy(focus), duration: 500 })
-  }, [focus])
+  }, [focus, mounted])
   useEffect(() => {
     const timer = setTimeout(() => {
       if (!map.current?.getMap().isStyleLoaded() && !map.current?.getStyle()?.layers?.length) fallback()
@@ -72,7 +72,7 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
           [Math.min(...track.line.map((p) => p[0])), Math.min(...track.line.map((p) => p[1]))],
           [Math.max(...track.line.map((p) => p[0])), Math.max(...track.line.map((p) => p[1]))],
         ],
-        fitBoundsOptions: { padding: { top: 132, left: 74, right: 80, bottom: 192 }, maxZoom: 15 },
+        fitBoundsOptions: { padding: { top: 132, left: 74, right: 80, bottom: 248 }, maxZoom: 15 },
         pitch: layers.tilt ? 55 : 0,
       }}
       mapStyle="https://tiles.openfreemap.org/styles/liberty"
@@ -109,7 +109,7 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
         source-layer="mountain_peak"
         minzoom={10}
         layout={{
-          'text-field': ['coalesce', ['get', 'name:ru'], ['get', 'name'], ''],
+          'text-field': ['coalesce', ['get', 'name:' + document.documentElement.lang], ['get', 'name'], ''],
           'text-font': ['Noto Sans Regular'],
           'text-size': 12,
           'text-padding': 5,
@@ -154,7 +154,11 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
         <Layer id="heat" type="heatmap" layout={{ visibility: layers.heat ? 'visible' : 'none' }} />
       </Source>
       {cluster(
-        [...(layers.hazards ? dots : []), ...pins, ...(focus ? [{ ...focus, label: '+' }] : [])],
+        [
+          ...(layers.hazards ? dots : []),
+          ...pins,
+          ...(focus && !focus.kind ? [{ ...focus, label: '+' }] : []),
+        ],
         (p) => {
           const scale = (512 * 2 ** camera.zoom) / 360
           return [p.lon * scale, (p.lat * scale * Math.cos((camera.pitch * Math.PI) / 180)) / 0.73]

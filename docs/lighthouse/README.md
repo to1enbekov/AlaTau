@@ -1,3 +1,7 @@
+## Version 1.3.0
+
+[Final mobile runs](v4/) and [initial series](before-split.csv). Five independent Chrome profiles per build. See [evidence](../evidence/SUMMARY.md) for methods, averages and dispersion. Historical audits below refer to earlier versions.
+
 # Проверка production-сборки
 
 19 декабря 2026. Chrome headless, мобильный профиль Lighthouse, http://127.0.0.1:4175/, пустой кэш, без ключей, аппаратное ускорение отключено. Метрики меняются от запуска к запуску. Локальный замер не характеризует связь в горах или физический телефон.

@@ -1,4 +1,27 @@
 export const phrases = {
+  notifications: ['Уведомления', 'Хабарландырулар', 'Notifications'],
+  viewReport: ['Открыть отметку', 'Белгіні ашу', 'View report'],
+  activeQueue: ['Активные', 'Белсенді', 'Active'],
+  closedQueue: ['Закрытые', 'Жабылған', 'Closed'],
+  noExamples: [
+    'Примеры не учитываются в расчёте.',
+    'Мысалдар есепке алынбайды.',
+    'Examples are excluded from the score.',
+  ],
+  updatedWeather: ['Обновлено', 'Жаңартылған уақыт', 'Updated'],
+  plannedWeather: ['Прогноз на старт', 'Жорық басталған кездегі болжам', 'Forecast for departure'],
+  installApp: ['Установить AlaTau', 'AlaTau орнату', 'Install AlaTau'],
+  catalogNote: [
+    'Учебный каталог, данные вымышлены',
+    'Оқу каталогы, деректер ойдан шығарылған',
+    'Training catalog · all listings are fictional',
+  ],
+  practiceNote: [
+    'Учебные задания. Выполнение не проверяется.',
+    'Жаттығу тапсырмалары. Орындалуы тексерілмейді.',
+    'Practice challenges · completion is self-reported.',
+  ],
+
   otpSend: ['Отправить код', 'Код жіберу', 'Send code'],
   otpResend: ['Отправить код ещё раз', 'Кодты қайта жіберу', 'Resend code'],
   otpSent: [
@@ -407,7 +430,7 @@ export const phrases = {
   walking: ['Группа на тропе', 'Топ жолда', 'On trail'],
   behind: ['Дана отстаёт', 'Дана артта қалды', 'Dana is behind'],
   verified: ['Два подтверждения', 'Екі растау', 'Two confirmations'],
-  alarmDemo: ['Учебный SOS', 'Оқу SOS', 'Practice SOS'],
+  alarmDemo: ['Учебный SOS', 'Жаттығу SOS', 'Practice SOS'],
   notified: [
     'Группа и контакты оповещены в симуляции',
     'Жаттығу кезінде топ пен жақындарыңызға хабар берілді',

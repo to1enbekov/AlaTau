@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-export default function Sheet({ title, close, children }) {
+export default function Sheet({ title, close, children, footer }) {
   const el = useRef(),
     start = useRef(0),
     { t } = useTranslation()
@@ -13,7 +13,7 @@ export default function Sheet({ title, close, children }) {
   }, [])
   return createPortal(
     <dialog
-      className="sheet glass"
+      className={'sheet glass' + (footer ? ' sheetFixed' : '')}
       ref={el}
       onCancel={(e) => {
         e.preventDefault()
@@ -41,6 +41,7 @@ export default function Sheet({ title, close, children }) {
         </button>
       </header>
       <div className="stack">{children}</div>
+      {footer}
     </dialog>,
     document.body,
   )

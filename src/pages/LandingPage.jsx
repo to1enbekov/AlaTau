@@ -6,11 +6,11 @@ import { ArrowUpRight, ArrowDownToLine, Play, Bell, Rotate3D, MountainSnow } fro
 import { QRCodeSVG } from 'qrcode.react'
 import Controls from '../Controls'
 import { promptInstall } from '../install'
-import { demoMode } from '../trail/state'
+import { demoMode } from '../trail/links'
 import './landing.css'
 const Relief = lazy(() => import('../trail/Relief')),
   Explore = lazy(() => import('../trail/Explore'))
-const apk = 'https://github.com/to1enbekov/AlaTau/releases/download/v1.2.0/AlaTau.apk'
+const apk = 'https://github.com/to1enbekov/AlaTau/releases/download/v1.3.0/AlaTau.apk'
 class Boundary extends Component {
   state = { failed: false }
   static getDerivedStateFromError() {
@@ -26,7 +26,7 @@ function Install() {
   return (
     <section id="install" className="installBlock">
       <div className="stack">
-        <h2>{t('install')} AlaTau</h2>
+        <h2>{t('installApp')}</h2>
         <div className="chips">
           {['iOS', 'Android'].map((p) => (
             <button key={p} className={'btn ' + (p === platform ? 'primary' : '')} onClick={() => choose(p)}>
@@ -59,7 +59,7 @@ function Install() {
             </p>
             <a className="btn primary" href={apk}>
               <ArrowDownToLine />
-              {t('apk')} · v1.2.0 · ≈ {measure(6, 'MB')}
+              {t('apk')} · v1.3.0 · ≈ {measure(6, 'MB')}
             </a>
           </>
         )}
@@ -123,7 +123,7 @@ export default function LandingPage() {
       ([e]) => {
         if (e.isIntersecting) reveal(true)
       },
-      { rootMargin: '260px' },
+      { root: section.current.closest('main'), rootMargin: '260px' },
     )
     observer.observe(section.current)
     if (location.hash === '#install') document.getElementById('install').scrollIntoView()
@@ -197,7 +197,12 @@ export default function LandingPage() {
               <div className="phoneView">
                 <div className="phoneFrame">
                   <img
-                    src={'/preview/' + image + '.webp'}
+                    src={
+                      '/preview/' +
+                      (document.documentElement.lang === 'ru' ? '' : document.documentElement.lang + '/') +
+                      image +
+                      '.webp'
+                    }
                     alt={t(k)}
                     loading="lazy"
                     width="206"
@@ -248,7 +253,7 @@ export default function LandingPage() {
             ))}
           </div>
         </section>
-        <div ref={section}>
+        <div id="conditions" style={{ minHeight: 1 }} ref={section}>
           {visible && (
             <Suspense fallback={<div className="skeleton" aria-hidden="true" />}>
               <Explore />

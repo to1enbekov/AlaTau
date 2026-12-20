@@ -20,7 +20,11 @@ export function setup(base) {
     deadline: time(start, 30000),
     buffer_minutes: 15,
   }
-  const members = names.map((name, i) => ({
+  const memberNames =
+    typeof document !== 'undefined' && document.documentElement.lang === 'en'
+      ? ['Nur', 'Aliya', 'Timur', 'Dana']
+      : names
+  const members = memberNames.map((name, i) => ({
     name,
     user_id: ids[i],
     experience: i % 3,

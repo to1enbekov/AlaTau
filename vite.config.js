@@ -11,7 +11,18 @@ export default defineConfig({
       srcDir: 'src',
       filename: 'sw.js',
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,png,svg,webp,bin,geojson,json,woff2}'],
+        globPatterns: [
+          'index.html',
+          'assets/*.{js,css}',
+          'icon-192.png',
+          'icon-512.png',
+          'topo?.webp',
+          'paths.geojson',
+          'manifest.webmanifest',
+        ],
+        globIgnores: [
+          'assets/{Map3D,maplibre-gl,Relief,Flyover,MarketplacePage,TripBuilderPage,TripDetailsPage,PaymentPage,BookingHistoryPage,BookingDetailPage,SellerDashboardPage,NotificationsPage,SettingsPage,ProfilePage,ChallengesPage}-*.*',
+        ],
         maximumFileSizeToCacheInBytes: 4000000,
       },
       manifest: {

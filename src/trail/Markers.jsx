@@ -82,7 +82,7 @@ export function Point({ p, activate }) {
           <Radio size={18} />
         </span>
       ) : (
-        <span className="pin">{p.label}</span>
+        <span className={p.startPin ? 'pin trailStart' : 'pin'}>{p.startPin ? '⚑' : p.label}</span>
       )}
     </button>
   )

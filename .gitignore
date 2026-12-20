@@ -42,3 +42,5 @@ playwright-report/
 *.dpapi.xml
 *.apk
 output/
+
+__pycache__/

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-export default function VectorLabels({ features, projection, width, height }) {
+export default function VectorLabels({ features, projection, width, height, pins }) {
   const ref = useRef()
   useEffect(() => {
     const el = ref.current
@@ -22,7 +22,13 @@ export default function VectorLabels({ features, projection, width, height }) {
       c.stroke()
     }
     const seen = new Set(),
-      boxes = []
+      boxes = pins.flatMap((p) => {
+        const [x, y] = project([p.lon, p.lat])
+        return [
+          [x, y, 48],
+          [x, y - 20, 48],
+        ]
+      })
     c.font = '600 12px system-ui'
     c.textAlign = 'center'
     for (const [, p, name] of features) {
@@ -45,7 +51,7 @@ export default function VectorLabels({ features, projection, width, height }) {
       c.strokeText(name, x, y)
       c.fillText(name, x, y)
     }
-  }, [features, projection, width, height])
+  }, [features, projection, width, height, pins])
   return (
     <canvas ref={ref} aria-hidden="true" className="vectorLabels" width={2 * width} height={2 * height} />
   )

@@ -89,3 +89,6 @@ README на трёх языках, SETUP с командами Supabase CLI 3.7.
 
 ## ETAP4 P0
 Implemented localized email-code flow, 60 s cooldown, recovery for expired callbacks, guest guidance, shared feed and forecast logic, distance weighting and a server-side PostGIS check. Applied migration 20261220183354. Lint, 21 tests, production build and guest screenshots passed. The code screen uses a mocked send in guest-proof. Hosted OTP length changed to 6. Supabase refused email template changes until the owner enables custom SMTP. Instructions and HTML are in SETUP and supabase/templates.
+
+## ETAP4 P1
+Separated review, active and closed reports. Updated map layout, route and report links, forecast timestamps, sample hikes, localized titles and catalog data. Regenerated EN/KK/RU device previews. Added a daily public read workflow. Precache reduced from 5134.19 to 1220.03 KiB. Mobile Lighthouse Performance averaged 84.8 initially, then 89 after deferring the data client. Accessibility, Best Practices and SEO each reached 100. Lint, 21 unit tests, build, guest and UI captures passed. Native field tests remain outside the browser check.

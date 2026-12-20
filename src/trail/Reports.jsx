@@ -65,7 +65,23 @@ function Form({ draft, update, close, pick }) {
     }
   }
   return (
-    <Sheet title={t('reportTitle')} close={close}>
+    <Sheet
+      title={t('reportTitle')}
+      close={close}
+      footer={
+        <div className="stickySend">
+          {guest ? (
+            <Link to="/app/profile" className="btn primary">
+              {t('login')}
+            </Link>
+          ) : (
+            <button className="btn primary" disabled={!kind || busy || !position || !!error} onClick={send}>
+              {busy ? '…' : error || t('send')}
+            </button>
+          )}
+        </div>
+      }
+    >
       {guest ? (
         <Link className="btn tint" to="/app/profile">
           {t('reportSign')}
@@ -155,17 +171,6 @@ function Form({ draft, update, close, pick }) {
         </label>
       )}
       <small>{t('reportHelp')}</small>
-      <div className="stickySend">
-        {guest ? (
-          <Link to="/app/profile" className="btn primary">
-            {t('login')}
-          </Link>
-        ) : (
-          <button className="btn primary" disabled={!kind || busy || !position || !!error} onClick={send}>
-            {busy ? '…' : error || t('send')}
-          </button>
-        )}
-      </div>
     </Sheet>
   )
 }

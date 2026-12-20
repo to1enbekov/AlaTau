@@ -40,6 +40,8 @@ export default function MapPage() {
     track = byId(s.trackId)
   const [sheet, show] = useState(''),
     [focus, center] = useState(null)
+  const reportId = new URLSearchParams(location.search).get('report')
+  const linked = reportId && s.reports.find((p) => p.id === reportId && active(p, s.demoTime))
   const [layers, change] = useState({
     terrain: !!window.WebGL2RenderingContext,
     tilt: false,
@@ -57,7 +59,7 @@ export default function MapPage() {
     return () => window.removeEventListener('online', retry)
   }, [])
   const pins = [
-    { ...onTrack(track, 0), label: t('startPin') },
+    { ...onTrack(track, 0), label: t('startPin'), startPin: true },
     { ...onTrack(track, 1), label: track.title },
     ...people(s),
     ...(s.gps && !s.demo ? [{ ...s.gps, label: 'GPS' }] : []),
@@ -67,8 +69,11 @@ export default function MapPage() {
     track,
     layers,
     pins,
-    reports: reports.map((r) => ({ ...r, focused: r.id === 'stone' && [2, 3].includes(s.stage) })),
-    focus,
+    reports: reports.map((r) => ({
+      ...r,
+      focused: r.id === reportId || (r.id === 'stone' && [2, 3].includes(s.stage)),
+    })),
+    focus: focus || linked || null,
     pick: (p) => {
       center(p)
       if (sheet === 'pick') show('placed')
@@ -105,8 +110,13 @@ export default function MapPage() {
             <Layers />
           </button>
         </div>
-        {reports.some((p) => p.example) && (
+        {sheet !== 'pick' && reports.some((p) => p.example) && (
           <small className="glass self-start rounded-xl px-3 py-2">{t('examples')}</small>
+        )}
+        {linked && sheet !== 'pick' && (
+          <button className="btn glass" style={{ pointerEvents: 'auto' }} onClick={() => show(linked)}>
+            {t('viewReport')} · {linked.lat.toFixed(4)}, {linked.lon.toFixed(4)}
+          </button>
         )}
         {layers.weather && <Weather />}
         {s.alerts

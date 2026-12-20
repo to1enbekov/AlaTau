@@ -1,3 +1,4 @@
+import { Segments } from './Widgets'
 import { dateTime, measure, day as shortDay } from '../trail/format'
 import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
@@ -31,6 +32,7 @@ function Chart({ name, values }) {
 export default function Admin() {
   const s = useTrail(),
     { t } = useTranslation(),
+    [queue, choose] = useState('queueTitle'),
     [selected, select] = useState(null),
     [date] = useState(() => Date.now())
   if (!s.role && !s.demo)
@@ -51,9 +53,21 @@ export default function Admin() {
       : s.reports,
     alarms = (s.demo && !s.sos.length ? sample.sos : s.sos).filter((r) => !r.cancelled_at)
   const pins = [
-    ...groups.map((g) => ({ ...onTrack(byId(g.track), 1), label: g.title })),
+    ...groups
+      .filter((g) => g.track === track.id)
+      .slice(0, 1)
+      .map((g) => ({ ...onTrack(track, 1), label: '▲ ' + (groups.indexOf(g) + 1) })),
     ...alarms.filter((x) => x.lat != null).map((p) => ({ lat: p.lat, lon: p.lon, label: 'SOS' })),
   ]
+  const bucket = (p) =>
+    Date.parse(p.expires_at) <= date
+      ? 'closedQueue'
+      : p.status === 'review'
+        ? 'queueTitle'
+        : active(p, date)
+          ? 'activeQueue'
+          : 'closedQueue'
+  const visible = reports.filter((p) => bucket(p) === queue)
   const verified = reports.filter((p) => p.confirmed_at)
   const mean =
     verified.reduce((n, p) => n + (Date.parse(p.confirmed_at) - Date.parse(p.created_at)), 0) /
@@ -113,7 +127,7 @@ export default function Admin() {
         <div className="chips">
           {groups.map((g) => (
             <button key={g.id} className="btn" onClick={() => select(g.track)}>
-              {g.title}
+              {groups.indexOf(g) + 1} · {g.title}
             </button>
           ))}
         </div>
@@ -123,7 +137,10 @@ export default function Admin() {
             layers={{ heat: true, hazards: true, routes: true }}
             pins={pins}
             reports={reports.filter((p) => active(p))}
-            onReport={(p) => document.getElementById(p.id)?.scrollIntoView()}
+            onReport={(p) => {
+              choose(bucket(p))
+              requestAnimationFrame(() => document.getElementById(p.id)?.scrollIntoView())
+            }}
           />
         </div>
         {alarms.map((e) => (
@@ -140,26 +157,31 @@ export default function Admin() {
         </label>
         <button className="btn primary">{t('send')}</button>
       </form>
-      <h2>{t('queueTitle')}</h2>
-      {reports
-        .slice()
-        .sort((a, b) => Number(b.status === 'review') - Number(a.status === 'review'))
-        .filter((p) => ['review', 'confirmed', 'new'].includes(p.status))
-        .map((p) => (
-          <article key={p.id} id={p.id} className="panel stack">
-            <b>
-              {t(label(p.kind))} · {t(p.status)}
-            </b>
+      <Segments
+        title={t('moderator')}
+        value={queue}
+        onChange={choose}
+        items={['queueTitle', 'activeQueue', 'closedQueue'].map((k) => [k, t(k)])}
+      />
+      <h2>
+        {t(queue)} · {visible.length}
+      </h2>
+      {visible.map((p) => (
+        <article key={p.id} id={p.id} className="panel stack">
+          <b>
+            {t(label(p.kind))} · {t(queue === 'closedQueue' ? 'closedQueue' : p.status)}
+          </b>
+          <small>
+            {dd(p)} · {dateTime(p.created_at)}
+          </small>
+          <p>{p.note ? t(p.note) : p.description}</p>
+          <Photo photo={p.photo} />
+          {p.review_hint && (
             <small>
-              {dd(p)} · {dateTime(p.created_at)}
+              {t('reviewHint')} · {p.review_hint}
             </small>
-            <p>{p.note ? t(p.note) : p.description}</p>
-            <Photo photo={p.photo} />
-            {p.review_hint && (
-              <small>
-                {t('reviewHint')} · {p.review_hint}
-              </small>
-            )}
+          )}
+          {queue !== 'closedQueue' && (
             <div className="row">
               {['confirmed', 'hidden'].map((k) => (
                 <button className="btn grow" key={k} onClick={() => attempt(() => moderate(p.id, k))}>
@@ -167,8 +189,9 @@ export default function Admin() {
                 </button>
               ))}
             </div>
-          </article>
-        ))}
+          )}
+        </article>
+      ))}
       <h2>
         {t('stats')} · {reports.length}
       </h2>

@@ -105,10 +105,13 @@ export function locate() {
 }
 export function resetSession(userId) {
   if (state.recording !== undefined) navigator.geolocation?.clearWatch(state.recording)
-  state = { ...initial, userId, demo: false, network: navigator.onLine }
+  state = {
+    ...initial,
+    trackId: localStorage.getItem('track') || initial.trackId,
+    userId,
+    demo: false,
+    network: navigator.onLine,
+  }
   listeners.forEach((fn) => fn())
 }
-export function demoMode(enable, path = '/app') {
-  sessionStorage.setItem('demo', enable ? '1' : '0')
-  location.assign(enable ? path : '/')
-}
+export {demoMode} from './links'
