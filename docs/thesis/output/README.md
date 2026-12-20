@@ -10,7 +10,8 @@ Of 16 requirements, 13 were met, 2 partially met (R-01 and R-12) and 1 not verif
 | AlaTau — Дипломный проект и спецификация требований.docx / .pdf | Specification in Russian: passport and concept, roles and business processes, business rules, requirements R-01…R-16, NFR, architecture, repository and team |
 | AlaTau_presentation_predefence.pptx / .pdf | Presentation in Russian on the department template (Окончательный_Шаблон_презентации_диплома): 16 main + 4 backup slides, speaker notes |
 | AlaTau_presentation_predefence_EN.pptx / .pdf | The same presentation in English |
-| Speech_Defence.docx / .pdf / .md | Defence speech slide by slide (RU, ~9 min, with EN version), demo plan and prepared answers to committee questions |
+| Speech_Defence.docx / .pdf / .md | Defence speech slide by slide in Russian (~9 min), demo plan and prepared answers to committee questions |
+| Speech_Defence_EN.docx / .pdf / .md | The full speech, demo plan and answers in English (~10 min) |
 | Рабочий_лист_дипломка_заполнено.docx / .pdf | Worksheet, section 6 items А–Ж, with the project passport in English and Russian |
 | Рабочий_лист_распечатать.pdf | Printable passports: English and Russian, one page each |
 | Kanatbek_Nurdos_Chernovik / _Prezentatsiya / _Pasport | Copies named as required by section 7 of the guidelines |
