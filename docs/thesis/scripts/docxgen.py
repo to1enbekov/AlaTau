@@ -90,11 +90,12 @@ def no_borders(table):
 
 
 class Builder:
-    def __init__(self, facts, refs, landscape=False, base_size=14):
+    def __init__(self, facts, refs, landscape=False, base_size=14, template=None):
         self.facts = facts
         self.refs = {r['key']: r for r in refs}
         self.cite_order = []
-        self.doc = Document()
+        self.iitu = template is not None
+        self.doc = Document(template) if template else Document()
         self.base = base_size
         self.fig_n = {}; self.tab_n = {}; self.eq_n = {}
         self.chapter = '0'
@@ -103,6 +104,8 @@ class Builder:
 
     # ---------- styles ----------
     def _setup(self):
+        if self.iitu:
+            return self._setup_iitu()
         d = self.doc
         sec = d.sections[0]
         sec.page_width, sec.page_height = Cm(21), Cm(29.7)
@@ -163,6 +166,60 @@ class Builder:
         fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
         fp.paragraph_format.first_line_indent = Cm(0)
         add_field(fp, 'PAGE', '1')
+
+    def _setup_iitu(self):
+        """IITU pre-defence template (BirDen sample): TNR 14, justified, indent 1.27 cm, spacing from the
+        template (1.08 lines, 8 pt after), centred bold section headings, bold subsection headings,
+        margins 30/10/20/25 mm, page number in the template footer."""
+        d = self.doc
+        sec = d.sections[0]
+        sec.left_margin, sec.right_margin, sec.top_margin, sec.bottom_margin = Cm(3), Cm(1), Cm(2), Cm(2.5)
+        st = d.styles['Normal']
+        st.font.name = FONT; st.font.size = Pt(self.base)
+        pf = st.paragraph_format
+        pf.first_line_indent = Cm(1.27); pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY; pf.widow_control = True
+        for name, lvl in (('Heading 1', 1), ('Heading 2', 2), ('Heading 3', 3)):
+            h = d.styles[name]
+            h.font.name = FONT; h.font.size = Pt(self.base); h.font.bold = True; h.font.italic = False
+            h.font.color.rgb = RGBColor(0, 0, 0)
+            rpr = h.element.get_or_add_rPr()
+            rf = rpr.find(qn('w:rFonts'))
+            if rf is None:
+                rf = OxmlElement('w:rFonts'); rpr.append(rf)
+            for a in ('w:ascii', 'w:hAnsi', 'w:eastAsia', 'w:cs'):
+                rf.set(qn(a), FONT)
+            for a in ('w:asciiTheme', 'w:hAnsiTheme', 'w:eastAsiaTheme', 'w:cstheme'):
+                if rf.get(qn(a)) is not None:
+                    del rf.attrib[qn(a)]
+            q = h.paragraph_format
+            q.keep_with_next = True; q.left_indent = Cm(0)
+            if lvl == 1:
+                q.alignment = WD_ALIGN_PARAGRAPH.CENTER; q.first_line_indent = Cm(0)
+                q.space_before = Pt(0); q.space_after = Pt(12)
+            else:
+                q.alignment = WD_ALIGN_PARAGRAPH.LEFT; q.first_line_indent = Cm(1.27)
+                q.space_before = Pt(10); q.space_after = Pt(6)
+        cap = d.styles.add_style('GostCaption', 1)
+        cap.base_style = st; cap.font.size = Pt(self.base)
+        cap.paragraph_format.first_line_indent = Cm(0); cap.paragraph_format.line_spacing = 1.0
+        cap.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        for nm, sz in (('GostTable', 12), ('GostCode', 10)):
+            x = d.styles.add_style(nm, 1)
+            x.base_style = st; x.font.size = Pt(sz)
+            x.paragraph_format.first_line_indent = Cm(0); x.paragraph_format.line_spacing = 1.0
+            x.paragraph_format.space_after = Pt(0)
+            x.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        d.styles['GostCode'].font.name = 'Consolas'
+
+    def front_section_break(self):
+        """End the unnumbered front matter (title pages, assignment, schedule) and start the numbered part."""
+        from docx.enum.section import WD_SECTION as WS
+        self.doc.add_section(WS.NEW_PAGE)
+        first = self.doc.sections[0]._sectPr
+        for ref in first.findall(qn('w:footerReference')) + first.findall(qn('w:headerReference')):
+            first.remove(ref)
+        s0 = self.doc.sections[0]
+        s0.right_margin, s0.bottom_margin = Cm(1.5), Cm(2)
 
     # ---------- text helpers ----------
     def fact(self, path):
@@ -298,7 +355,7 @@ class Builder:
     def table(self, header, rows, caption, ident=None, widths=None, size=12, bold_first_col=False, align=None):
         n = self.number('tab', ident or caption)
         c = self.doc.add_paragraph(style='GostCaption')
-        c.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        c.alignment = WD_ALIGN_PARAGRAPH.CENTER if self.iitu else WD_ALIGN_PARAGRAPH.LEFT
         c.paragraph_format.keep_with_next = True
         c.paragraph_format.space_before = Pt(6)
         self.runs(c, f'Table {n} – ' + self.expand(caption))
@@ -346,7 +403,7 @@ class Builder:
                 for cell in row.cells:
                     for p in cell.paragraphs:
                         p.paragraph_format.keep_with_next = True
-        sp = self.doc.add_paragraph(); sp.paragraph_format.line_spacing = 1.0
+        sp = self.doc.add_paragraph(); sp.paragraph_format.line_spacing = Pt(6) if self.iitu else 1.0
         sp.paragraph_format.space_after = Pt(0)
         return n
 
@@ -388,7 +445,8 @@ class Builder:
         self.runs(p, marker + self.expand(text))
         return p
 
-    def toc(self, title='CONTENTS'):
+    def toc(self, title=None):
+        title = title or ('CONTENT' if self.iitu else 'CONTENTS')
         h = self.doc.add_paragraph()
         h.alignment = WD_ALIGN_PARAGRAPH.CENTER
         h.paragraph_format.first_line_indent = Cm(0)
@@ -424,7 +482,13 @@ class Builder:
                 self.para(b[7:], indent=False, align='left')
             elif b.strip() == '::references':
                 for i, k in enumerate(self.cite_order, 1):
-                    self.para(f'{i}. ' + gost_ref(self.refs[k]), indent=True)
+                    if self.iitu:
+                        p = self.para(f'[{i}] ' + gost_ref(self.refs[k]), indent=False, align='left')
+                        p.paragraph_format.left_indent = Cm(0.9); p.paragraph_format.first_line_indent = Cm(-0.9)
+                    else:
+                        self.para(f'{i}. ' + gost_ref(self.refs[k]), indent=True)
+            elif b.startswith('::center '):
+                self.para(b[9:], indent=False, align='center')
             elif b.strip() == '::shotgrid':
                 self.shotgrid(self.facts['shotgrid'])
             elif b.startswith('::figure '):

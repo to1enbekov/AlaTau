@@ -2,11 +2,11 @@
 
 The project developed AlaTau, a mobile platform for the safety of mountain hikers near Almaty based on crowdsourcing and the coordination of tourist groups. The results for each objective are as follows.
 
-1) Scientific sources and analogues were analysed (Chapter 1). The analysis showed that existing applications cover social planning, location sharing, expert observation of hazards or registration, but do not combine time-limited crowdsourced hazards with live coordination of one group and escalation of a missed return time. All {doc.refs} references were checked for existence.
-2) Fifteen requirements with measurable thresholds were specified, and a three-tier architecture (client on the phone, static hosting, Supabase backend) was designed with explicit protocols, a system boundary, failure behaviour and a mapping of every requirement to a component (Chapter 2).
-3) The report lifecycle with type-specific lifetime and reputation-weighted voting, the live group map with the separation detector, check-ins, chat, the escalation of a missed return time, SOS with call and SMS fallback, the offline outbox and the offline demonstration mode were implemented and released as version {meta.version} for PWA and Android (Chapter 4).
-4) A transparent risk index with five components and fixed weights was designed and implemented; it is deterministic and its sensitivity to each component was quantified (Sections 4.2 and 5.2.5).
-5) The platform was verified by automated tests and by seven measurements with repetitions (Chapter 5). {req.conclusion_text}
+1) Scientific sources and analogues were analysed (Sections 1.1–1.3). The analysis showed that existing applications cover social planning, location sharing, expert observation of hazards or registration, but do not combine time-limited crowdsourced hazards with live coordination of one group and escalation of a missed return time. All {doc.refs} references were checked for existence.
+2) Sixteen requirements with measurable thresholds were specified, and a three-tier architecture (client on the phone, static hosting, Supabase backend) was designed with explicit protocols, a system boundary, failure behaviour and a mapping of every requirement to a component (Sections 1.4–1.7).
+3) The report lifecycle with type-specific lifetime and reputation-weighted voting, the live group map with the separation detector, check-ins, chat, the escalation of a missed return time, SOS with call and SMS fallback, the offline outbox and the offline demonstration mode were implemented and released as version {meta.version} for PWA and Android (Sections 2.2–2.6).
+4) A transparent risk index with five components and fixed weights was designed and implemented; it is deterministic and its sensitivity to each component was quantified (Sections 1.6 and 2.9.5).
+5) The platform was verified by automated tests and by seven measurements with repetitions and SQL checks of the hosted database (Sections 2.8–2.9). {req.conclusion_text}
 
 **Hypothesis.** {hypothesis.short}
 

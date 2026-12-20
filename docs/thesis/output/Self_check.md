@@ -6,7 +6,7 @@
 | 2 | Readiness clearly below 70 % | Avoided – 87 % | Appendix G of the draft, worksheet section Г |
 | 3 | Architecture as a picture without connections and requirements | Avoided | Figure 2.1 with protocols, boundary and R-tags; Tables 2.2–2.5 (components, links, failures, R → component) |
 | 4 | No backup for the demonstration | Avoided | demo/demo.mp4 (offline demo mode), demo/crowdsourcing-live.mp4, demo/screenshots, built-in Demo mode without internet, Demo_script.md |
-| 5 | Talk longer than 10 minutes, no main result | Prepared – rehearsal by the team pending | 10 slides, speaker notes ≈ 1243 words; one main result on slide 8 |
+| 5 | Talk longer than 10 minutes, no main result | Prepared – rehearsal by the team pending | 10 slides, speaker notes ≈ 1034 words; one main result on slide 8 |
 | 6 | Only the "happy path" | Avoided | Table 2.4 (failure behaviour), Section 5.4 defects, Section 5.5 limitations, slide 9 |
 | 7 | Invented numbers or hidden unmet requirements | Avoided | All numbers from facts.json (build/number_check.md: 0 unknown numbers); R-01 partially met and R-15 not verified are shown |
 | 8 | AI use not disclosed, sources not checked | Avoided | Appendix F, AI_Declaration.docx; sources_check.md (48 of 48 confirmed) |

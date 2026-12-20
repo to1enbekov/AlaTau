@@ -1,28 +1,6 @@
-# ABSTRACT
-
-The project develops AlaTau, a mobile platform for the safety of hikers in the mountains near Almaty that combines crowdsourced hazard reports with the coordination of tourist groups. One React code base runs as an installable Progressive Web App and as an Android package; the backend is Supabase (PostgreSQL with PostGIS and row-level security, Realtime over WebSocket, Edge Functions, pg_cron).
-
-Hikers mark hazards on a 3D map; reports have a type-specific lifetime and are confirmed by reputation-weighted votes. A leader creates a hike with a control return time; members share positions only during the hike, receive separation and off-track warnings, and a missed return time is escalated to members and emergency contacts. SOS sends coordinates to the group and offers a call to 112 and an SMS draft. A transparent risk index combines weather, hazards, difficulty, group readiness and daylight. Offline actions are queued and sent after reconnection.
-
-Each measurement was repeated 30 times against the hosted backend. {m.M1.summary_en} {m.M4.summary_en} {hypothesis.verdict_en} Field tests on phones are planned. Readiness of the work is {readiness.total} %.
-
-The note contains {doc.pages} pages, {doc.figures} figures, {doc.tables} tables, {doc.refs} references and {doc.appendices} appendices.
-
-**Keywords:** mountain tourism, safety, crowdsourcing, group coordination, real-time, offline-first, risk index, Ile-Alatau.
-
-# АННОТАЦИЯ
-
-Разработана мобильная платформа AlaTau для безопасности горного туризма в окрестностях Алматы, объединяющая краудсорсинговые сообщения об опасностях и координацию туристических групп. Один код на React работает как устанавливаемое PWA и как Android-приложение; серверная часть — Supabase (PostgreSQL с PostGIS и политиками доступа к строкам, Realtime по WebSocket, Edge Functions, pg_cron).
-
-Туристы отмечают опасности на 3D-карте; у отметок есть срок жизни по типу, их подтверждают голосами с весом репутации. Лидер создаёт поход с контрольным временем возвращения; участники передают координаты только во время похода, получают предупреждения об отставании и сходе с маршрута, а пропуск контрольного времени эскалируется участникам и экстренным контактам. SOS передаёт координаты группе и предлагает звонок 112 и черновик SMS. Прозрачный индекс риска учитывает погоду, опасности, сложность, готовность группы и световой день. Действия без сети ставятся в очередь и отправляются после восстановления связи.
-
-Каждое измерение повторено 30 раз на рабочем сервере. {m.M1.summary_ru} {m.M4.summary_ru} {hypothesis.verdict_ru} Полевые испытания на телефонах запланированы. Готовность работы — {readiness.total} %.
-
-Записка содержит {doc.pages} с., {doc.figures} рис., {doc.tables} табл., {doc.refs} источников и {doc.appendices} приложений.
-
-**Ключевые слова:** горный туризм, безопасность, краудсорсинг, координация групп, реальное время, офлайн-режим, индекс риска, Иле-Алатау.
-
 # АҢДАТПА
+
+::center **{meta.title_kz}**
 
 Алматы маңындағы тау туризмінің қауіпсіздігіне арналған AlaTau мобильді платформасы әзірленді. Ол қауіп туралы краудсорсингтік хабарламалар мен туристік топтарды үйлестіруді біріктіреді. React негізіндегі бір код орнатылатын PWA және Android қосымшасы ретінде жұмыс істейді; сервер бөлігі – Supabase (PostGIS және жол деңгейіндегі қолжетімділік саясаттары бар PostgreSQL, WebSocket арқылы Realtime, Edge Functions, pg_cron).
 
@@ -30,9 +8,37 @@ The note contains {doc.pages} pages, {doc.figures} figures, {doc.tables} tables,
 
 Әр өлшем жұмыс серверінде 30 рет қайталанды. {m.M1.summary_kz} {m.M4.summary_kz} {hypothesis.verdict_kz} Телефондармен далалық сынақ жоспарланған. Жұмыстың дайындығы – {readiness.total} %.
 
-Жазба {doc.pages} беттен, {doc.figures} суреттен, {doc.tables} кестеден, {doc.refs} дереккөзден және {doc.appendices} қосымшадан тұрады.
+Дипломдық жоба {doc.pages} беттен тұрады, {doc.figures} сурет пен {doc.tables} кестені қамтиды.
 
-**Түйін сөздер:** тау туризмі, қауіпсіздік, краудсорсинг, топты үйлестіру, нақты уақыт, желісіз режим, тәуекел индексі, Іле Алатауы.
+КІЛТТІК СӨЗДЕР: ТАУ ТУРИЗМІ; ҚАУІПСІЗДІК; КРАУДСОРСИНГ; ТОПТЫ ҮЙЛЕСТІРУ; НАҚТЫ УАҚЫТ; ЖЕЛІСІЗ РЕЖИМ; ТӘУЕКЕЛ ИНДЕКСІ; ІЛЕ АЛАТАУЫ
+
+# ABSTRACT
+
+::center **{meta.title_en}**
+
+The project develops AlaTau, a mobile platform for the safety of hikers in the mountains near Almaty that combines crowdsourced hazard reports with the coordination of tourist groups. One React code base runs as an installable Progressive Web App and as an Android package; the backend is Supabase (PostgreSQL with PostGIS and row-level security, Realtime over WebSocket, Edge Functions, pg_cron).
+
+Hikers mark hazards on a 3D map; reports have a type-specific lifetime and are confirmed by reputation-weighted votes. A leader creates a hike with a control return time; members share positions only during the hike, receive separation and off-track warnings, and a missed return time is escalated to members and emergency contacts. SOS sends coordinates to the group and offers a call to 112 and an SMS draft. A transparent risk index combines weather, hazards, difficulty, group readiness and daylight. Offline actions are queued and sent after reconnection.
+
+Each measurement was repeated 30 times against the hosted backend. {m.M1.summary_en} {m.M4.summary_en} {hypothesis.verdict_en} Field tests on phones are planned. Readiness of the work is {readiness.total} %.
+
+The diploma project consists of {doc.pages} pages and includes {doc.figures} figures and {doc.tables} tables.
+
+KEYWORDS: MOUNTAIN TOURISM; SAFETY; CROWDSOURCING; GROUP COORDINATION; REAL-TIME; OFFLINE-FIRST; RISK INDEX; ILE-ALATAU
+
+# АННОТАЦИЯ
+
+::center **{meta.title_ru}**
+
+Разработана мобильная платформа AlaTau для безопасности горного туризма в окрестностях Алматы, объединяющая краудсорсинговые сообщения об опасностях и координацию туристических групп. Один код на React работает как устанавливаемое PWA и как Android-приложение; серверная часть — Supabase (PostgreSQL с PostGIS и политиками доступа к строкам, Realtime по WebSocket, Edge Functions, pg_cron).
+
+Туристы отмечают опасности на 3D-карте; у отметок есть срок жизни по типу, их подтверждают голосами с весом репутации. Лидер создаёт поход с контрольным временем возвращения; участники передают координаты только во время похода, получают предупреждения об отставании и сходе с маршрута, а пропуск контрольного времени эскалируется участникам и экстренным контактам. SOS передаёт координаты группе и предлагает звонок 112 и черновик SMS. Прозрачный индекс риска учитывает погоду, опасности, сложность, готовность группы и световой день. Действия без сети ставятся в очередь и отправляются после восстановления связи.
+
+Каждое измерение повторено 30 раз на рабочем сервере. {m.M1.summary_ru} {m.M4.summary_ru} {hypothesis.verdict_ru} Полевые испытания на телефонах запланированы. Готовность работы — {readiness.total} %.
+
+Дипломный проект состоит из {doc.pages} страниц, включает {doc.figures} рисунков и {doc.tables} таблиц.
+
+КЛЮЧЕВЫЕ СЛОВА: ГОРНЫЙ ТУРИЗМ; БЕЗОПАСНОСТЬ; КРАУДСОРСИНГ; КООРДИНАЦИЯ ГРУПП; РЕАЛЬНОЕ ВРЕМЯ; ОФЛАЙН-РЕЖИМ; ИНДЕКС РИСКА; ИЛЕ-АЛАТАУ
 
 ::toc
 

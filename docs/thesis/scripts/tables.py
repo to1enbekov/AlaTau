@@ -56,11 +56,11 @@ def build_tables(f):
     ]}
     T['failures'] = {'header': ['Failure', 'Designed behaviour', 'Evidence'], 'widths': [3.6, 9.0, 3.4], 'size': 11, 'rows': [
         ['No mobile data', 'Actions stay in the outbox with a "waiting" state and are sent on reconnection; map and route from cache; SOS screen offers call and SMS', 'M-4, T-20, T-21, T-28'],
-        ['No network at all', 'Coordinates (DD, DMS), first-aid cards and downloaded route remain available; the server still escalates a missed return time with the last known position', 'T-28; escalation not measured'],
+        ['No network at all', 'Coordinates (DD, DMS), first-aid cards and downloaded route remain available; the server still escalates a missed return time with the last known position', 'T-28; escalation queue: T-31'],
         ['Supabase unavailable', 'Retries with exponential back-off; permanently rejected actions are shown as failed; the app shell opens from the cache', 'T-21, T-28'],
         ['Open-Meteo unavailable', 'Dated cached forecast; conservative substitutes; no green verdict and no recommended day', 'T-24'],
         ['Push not permitted or not delivered', 'Events still arrive through Realtime while the app is open; call and SMS remain manual', 'R-15 not verified'],
-        ['Phone switched off or app closed', 'Server-side escalation at control time + buffer; on Android a local reminder at the control time', 'Design; not measured'],
+        ['Phone switched off or app closed', 'Server-side escalation at control time + buffer; on Android a local reminder at the control time', 'R-16, T-31 (queue); delivery not measured'],
         ['Hosting unavailable', 'Installed PWA or APK starts from local files', 'T-28'],
         ['False alarm', 'Cancellation delivered through the same channel; unsent SOS removed from the queue', 'M-3, T-19, T-21'],
     ]}
@@ -140,9 +140,9 @@ def build_tables(f):
         ['Field test on an iPhone and an Android phone according to FIELD_TEST.md (GPS, background sharing, offline report, SOS SMS, battery)', 'R-06…R-09, Ch. 5', '[TO BE FILLED BY THE TEAM]'],
         ['Configure own SMTP and verify sign-in e-mail delivery to an external inbox and in an installed iOS PWA', 'R-01, D-01, D-03', '[TO BE FILLED BY THE TEAM]'],
         ['Verify Web Push delivery on two physical devices with locked screens', 'R-15', '[TO BE FILLED BY THE TEAM]'],
-        ['Measure the escalation of a missed return time end to end', 'Ch. 4.4', '[TO BE FILLED BY THE TEAM]'],
-        ['Pilot study with participants after approval of consent and data storage', 'Sections 3.6, 5.5', '[TO BE FILLED BY THE TEAM]'],
-        ['Review of first-aid texts and Kazakh translation by specialists', 'R-12, TO_VERIFY', '[TO BE FILLED BY THE TEAM]'],
+        ['Verify delivery of escalation messages to the phones of members and contacts', 'R-16, R-15', '[TO BE FILLED BY THE TEAM]'],
+        ['Pilot study with participants after approval of consent and data storage', 'Sections 2.7, 2.10', '[TO BE FILLED BY THE TEAM]'],
+        ['Native-speaker review of the Kazakh interface and expert review of first-aid texts', 'R-12, TO_VERIFY', '[TO BE FILLED BY THE TEAM]'],
         ['Plagiarism check, signatures, final formatting', 'Package', '[TO BE FILLED BY THE TEAM]'],
     ]}
     T['trace'] = {'header': ['ID', 'Component', 'Tests / measurement', 'Result', 'Status'], 'widths': [1.3, 3.4, 2.4, 6.6, 2.3], 'size': 10,

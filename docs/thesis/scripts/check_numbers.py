@@ -39,6 +39,8 @@ def strip_ids(t):
     t = re.sub(r'\b[RTMD]-\d+[a-z]?\b', ' ', t)                               # requirement/test/measurement/defect ids
     t = re.sub(r'\b(?:Figure|Table|Listing|Chapter|Sections?\s+\d+\.\d+,|Section|Sections|Ch\.|Appendix|Equation|Figures|Tables|items?)\s+[A-Z]?\d+(?:\.\d+)*(?:[–-][A-Z]?\d+(?:\.\d+)*)?', ' ', t)
     t = re.sub(r'\(\d+\.\d+\)', ' ', t)                                       # equation numbers
+    t = re.sub(r'(?:^|\s)\d+(?:\.\d+)*\.\s(?=[A-ZА-ЯЁ])', ' ', t)                 # RU headings "2.1. Title"
+    t = re.sub(r'\b(?:Subsection|Subsections|разделе|раздела|раздел|рисунок|рисунке|подразделе)\s+\d+(?:\.\d+)*', ' ', t)
     t = re.sub(r'\b(?:and|,)\s*\d+\.\d+(?=\s+(?:compare|of|\[))', ' ', t)          # "Tables 3.2 and 3.3 compare"
     t = re.sub(r'Ch\.\s*\d+(?:\.\d+)?(?:,\s*\d+\.\d+)*', ' ', t)
     t = re.sub(r'#[0-9A-Fa-f]{6}\b|GPT-\d+(?:\.\d+)?|SHA-256', ' ', t)
@@ -97,10 +99,10 @@ def pptx_text(p):
 
 
 docs = {
-    'Chernovik.docx': docx_text(OUT / 'Kanatbek_Nurdos_Chernovik.docx', skip_after=['REFERENCES', 'APPENDIX E']),
-    'Prezentatsiya.pptx': pptx_text(OUT / 'Kanatbek_Nurdos_Prezentatsiya.pptx'),
-    'Pasport.docx': docx_text(OUT / 'Kanatbek_Nurdos_Pasport.docx'),
-    'Rabochiy_list.docx': docx_text(OUT / 'Kanatbek_Nurdos_Rabochiy_list.docx'),
+    'Report.docx': docx_text(OUT / 'AlaTau_Diploma_Project_Report_Predefense.docx', skip_after=['REFERENCES', 'APPENDIX E']),
+    'Presentation.pptx': pptx_text(OUT / 'AlaTau_presentation_predefence.pptx'),
+    'Specification.docx': docx_text(OUT / 'AlaTau — Дипломный проект и спецификация требований.docx'),
+    'Worksheet.docx': docx_text(OUT / 'Рабочий_лист_дипломка_заполнено.docx'),
     'AI_Declaration.docx': docx_text(OUT / 'AI_Declaration.docx'),
     'Demo_script.md': (OUT / 'Demo_script.md').read_text(encoding='utf-8'),
 }
@@ -130,14 +132,14 @@ checks = [('M-1 median', f['m']['M1']['median']), ('M-1 p95', f['m']['M1']['p95'
           ('ratio', f['m']['M1']['ratio']), ('readiness', f['readiness']['total'] + ' %'), ('offline delivered', f['m']['M4']['delivered'])]
 presence = []
 for label, val in checks:
-    row = [label, val] + [('yes' if val in docs[d].replace(',', '.') else '–') for d in ['Chernovik.docx', 'Prezentatsiya.pptx', 'Pasport.docx', 'Rabochiy_list.docx']]
+    row = [label, val] + [('yes' if val in docs[d].replace(',', '.') else '–') for d in ['Report.docx', 'Presentation.pptx', 'Specification.docx', 'Worksheet.docx']]
     presence.append(row)
 
 L = ['# Number consistency check', '', 'Every number in the documents was compared with the numbers in facts.json (and references.json for bibliographic data).', '',
      '| Document | Numbers checked | Unknown |', '|---|---:|---:|']
 for name in docs:
     L.append(f"| {name} | {totals[name]} | {sum(1 for p in problems if p[0] == name)} |")
-L += ['', '## Key values present in each document', '', '| Value | facts.json | Draft | Slides | Passport | Worksheet |', '|---|---|---|---|---|---|']
+L += ['', '## Key values present in each document', '', '| Value | facts.json | Report | Slides | Specification | Worksheet |', '|---|---|---|---|---|---|']
 L += ['| ' + ' | '.join(map(str, r)) + ' |' for r in presence]
 if problems:
     L += ['', '## Unknown numbers', '', '| Document | Number | Context |', '|---|---|---|'] + [f"| {a} | {b} | {c.strip()} |" for a, b, c in problems]
