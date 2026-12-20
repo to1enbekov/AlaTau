@@ -67,13 +67,13 @@
   "unit_files": 14,
   "unit_cases": 21,
   "e2e_files": 5,
-  "total": 30,
+  "total": 32,
   "by_status": {
-   "pass": 28,
-   "not run": 2
+   "pass": 29,
+   "not run": 3
   },
-  "passed": 28,
-  "summary_text": "Of 30 acceptance test cases, 28 passed, 2 not run. T-03 (External mail): Default mailer rejected template changes. No owner SMTP or physical iPhone. T-30 (Physical delivery): No physical device or delivery receipts available."
+  "passed": 29,
+  "summary_text": "Of 32 acceptance test cases, 29 passed, 3 not run. T-03 (External mail): Default mailer rejected template changes. No owner SMTP or physical iPhone. T-30 (Physical delivery): No physical device or delivery receipts available. T-32 (Native Kazakh review): No native-speaker review has been recorded."
  },
  "versions": {
   "react": "19.2.4",
@@ -496,22 +496,22 @@
    "priority": "Medium",
    "name": "Languages and data transparency",
    "component": "i18next, catalog, landing",
-   "criterion": "Three nonempty translations per UI key. Localize three device previews in each of three languages. Identify training content and exclude examples from numeric risk.",
-   "tests": "T-25",
-   "observed": "Phrase and risk tests passed. Nine localized previews captured. Native proofreading not measured.",
-   "status": "met",
-   "observed_thesis": "Phrase and risk tests passed. Nine localized previews captured. Native proofreading not measured."
+   "criterion": "Provide nonempty RU, KK and EN text for each key and localize all three previews per language. Label training content and exclude it from numeric risk. Obtain a documented review of the Kazakh text by a native speaker.",
+   "tests": "T-25, T-32",
+   "observed": "Automated language and risk checks passed. Nine localized previews captured. Native Kazakh review is pending.",
+   "status": "partially met",
+   "observed_thesis": "Automated language and risk checks passed. Nine localized previews captured. Native Kazakh review is pending."
   },
   {
    "id": "R-13",
    "priority": "Medium",
    "name": "Moderation",
    "component": "Admin, RLS",
-   "criterion": "Exactly three disjoint queues. The seeded demo starts with one review item, fourteen active and zero closed. Guest cannot acquire a moderator role.",
+   "criterion": "A report under review must be absent from the active queue. A hidden report must be invisible to guests while an active report remains readable. Guests cannot moderate.",
    "tests": "T-26",
-   "observed": "1 / 14 / 0 checked on both browser profiles. Guest guard passed.",
+   "observed": "Both browser profiles excluded the review item from Active. After hiding, the guest could read the active control but could not read the hidden item in Supabase. Guest admin access was denied.",
    "status": "met",
-   "observed_thesis": "1 / 14 / 0 checked on both browser profiles. Guest guard passed."
+   "observed_thesis": "Both browser profiles excluded the review item from Active. After hiding, the guest could read the active control but could not read the hidden item in Supabase. Guest admin access was denied."
   },
   {
    "id": "R-14",
@@ -534,20 +534,31 @@
    "observed": "Only a synthetic Chromium worker event was exercised. No two physical device receipts.",
    "status": "not verified",
    "observed_thesis": "Only a synthetic Chromium worker event was exercised. No two physical device receipts."
+  },
+  {
+   "id": "R-16",
+   "priority": "High",
+   "name": "Return deadline escalation",
+   "component": "trail_private.maintenance(), close_hike, deliveries",
+   "criterion": "If the group has not marked its return, queue notifications for members at deadline + reserve and for linked emergency contacts 15 min later. Each stage runs once on the first scheduled check after its threshold. Marking the group returned cancels pending alerts and prevents further escalation.",
+   "tests": "T-31",
+   "observed": "The first check after each threshold queued members, then linked contacts at +15 min. Retries produced no duplicates. Return suppressed later stages and removed pending alerts while preserving sent history.",
+   "status": "met",
+   "observed_thesis": "The first check after each threshold queued members, then linked contacts at +15 min. Retries produced no duplicates. Return suppressed later stages and removed pending alerts while preserving sent history."
   }
  ],
  "req": {
   "counts": {
-   "partially met": 1,
+   "partially met": 2,
    "met": 13,
    "not verified": 1
   },
   "met": 13,
-  "partial": 1,
+  "partial": 2,
   "not_verified": 1,
-  "total": 15,
-  "summary_text": "Of 15 requirements, 13 are met in the tested environment, 1 partially met and 1 not verified. R-01 (Email identity) is partially met: Two OTP sessions verified. Mocked send shows cooldown. External inbox and physical iOS pending. R-15 (Physical push delivery) is not verified: Only a synthetic Chromium worker event was exercised. No two physical device receipts.",
-  "conclusion_text": "13 of 15 requirements are met in the tested environment, 1 partially met and 1 not verified; the open items concern external e-mail delivery and push delivery to physical phones."
+  "total": 16,
+  "summary_text": "Of 16 requirements, 13 are met in the tested environment, 2 partially met and 1 not verified. R-01 (Email identity) is partially met: Two OTP sessions verified. Mocked send shows cooldown. External inbox and physical iOS pending. R-12 (Languages and data transparency) is partially met: Automated language and risk checks passed. Nine localized previews captured. Native Kazakh review is pending. R-15 (Physical push delivery) is not verified: Only a synthetic Chromium worker event was exercised. No two physical device receipts.",
+  "conclusion_text": "13 of 16 requirements are met in the tested environment, 2 partially met and 1 not verified. Further verification is needed for R-01 (Email identity), R-12 (Languages and data transparency), R-15 (Physical push delivery)."
  },
  "testcases": [
   {
@@ -778,10 +789,10 @@
   {
    "id": "T-26",
    "req": "R-13",
-   "scenario": "Moderation filters",
-   "steps": "Visit admin as guest, enter demo and switch each queue.",
-   "expected": "Role remains restricted. Counts 1, 14, 0.",
-   "actual": "Passed on WebKit and Chromium profiles.",
+   "scenario": "Moderation visibility",
+   "steps": "Check the guest guard. Follow one review ID into Active, hide it from Review and check Closed. In Supabase hide a review report through the moderator RPC and read as anon alongside an active control.",
+   "expected": "A review report stays out of Active. Guests cannot moderate or see the hidden report. The active control remains visible.",
+   "actual": "Both mobile profiles excluded the review ID and moved the hidden item to Closed. The guest guard and hosted guest visibility checks passed.",
    "status": "pass"
   },
   {
@@ -818,6 +829,24 @@
    "steps": "Subscribe two real devices, trigger one test event and record receipts.",
    "expected": "Android and installed iOS PWA each within 60 s.",
    "actual": "No physical device or delivery receipts available.",
+   "status": "not run"
+  },
+  {
+   "id": "T-31",
+   "req": "R-16",
+   "scenario": "Return deadline escalation",
+   "steps": "Call trail_private.maintenance() before, at and just after deadline + 7 min reserve and again 15 min later. Retry both stages. Mark separate groups returned before, between and after stages.",
+   "expected": "Queue members first, then distinct linked contacts. No early or duplicate alerts. Return clears unsent entries and stops escalation.",
+   "actual": "Two members and two linked contacts queued once each on the first checks after their thresholds. All three return paths passed. Simulated sent history remained.",
+   "status": "pass"
+  },
+  {
+   "id": "T-32",
+   "req": "R-12",
+   "scenario": "Native Kazakh review",
+   "steps": "Have a native speaker review the Kazakh interface and previews, record findings and verify corrections.",
+   "expected": "Documented native review with any blocking language issues resolved.",
+   "actual": "No native-speaker review has been recorded.",
    "status": "not run"
   }
  ],

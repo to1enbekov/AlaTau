@@ -14,10 +14,11 @@ AlaTau 1.3.0. Source counts use physical lines including comments and blank line
 | src (remaining files) | 12 | 2,436 |
 | supabase/functions | 4 | 267 |
 | supabase/migrations | 17 | 1,672 |
+| supabase/tests | 4 | 246 |
 | tests | 14 | 351 |
-| e2e | 5 | 293 |
-| scripts | 28 | 2,413 |
-| **Total** | **204** | **20,757** |
+| e2e | 5 | 305 |
+| scripts | 28 | 2,468 |
+| **Total** | **208** | **21,070** |
 
 ## Hosted backend and test inventory
 
@@ -34,7 +35,7 @@ The catalog was checked on 20 December 2026 UTC with pg_tables, pg_policies, pg_
 | Active Edge Functions (guide, notify, weather) | 3 |
 | Unit tests | 21 passed in 14 files |
 | Playwright cases × two profiles | 22 executions, 21 passed, 1 WebKit skip |
-| Acceptance cases | 30 mapped, 28 passed, 2 not run |
+| Acceptance cases | 32 mapped, 29 passed, 3 not run |
 | Repeats per measured operational endpoint | 30 |
 | Final Lighthouse sessions | 5 |
 | English thesis screenshots | 37 |

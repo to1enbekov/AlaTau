@@ -1,0 +1,39 @@
+{
+  "version": "1.3.0",
+  "region": "ap-south-1",
+  "database": "Supabase PostgreSQL",
+  "transaction": "Each SQL file ran separately with BEGIN and ROLLBACK. No dispatcher was called.",
+  "schedule": {
+    "name": "alatau-safety-minute",
+    "cron": "* * * * *",
+    "active": true
+  },
+  "tests": [
+    {
+      "requirement": "R-13",
+      "file": "supabase/tests/moderation_visibility.sql",
+      "test_id": "T-26",
+      "result": "pass",
+      "checked_utc": "2026-12-20 19:39:30.00723",
+      "checks": "guest moderation denied, moderator review to hidden, guest exclusion at both states, visible active control"
+    },
+    {
+      "requirement": "R-16",
+      "file": "supabase/tests/return_deadline_escalation.sql",
+      "test_id": "T-31",
+      "result": "pass",
+      "checked_utc": "2026-12-20 19:36:28.023039",
+      "checks": "members, linked contacts, thresholds, retries, return before/between/after stages, sent history"
+    }
+  ],
+  "after_rollback": {
+    "test_groups": 0,
+    "test_tracks": 0,
+    "test_deliveries": 0,
+    "test_reports": 0,
+    "public_policies": 81,
+    "extra_report_policies": 0,
+    "test_contacts": 0,
+    "checked_utc": "2026-12-20 19:40:02.513967"
+  }
+}

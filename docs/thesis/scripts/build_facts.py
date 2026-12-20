@@ -275,10 +275,16 @@ _, trace = md_table(REPO / 'docs/TRACEABILITY.md', 'R-')
 th, tcs = md_table(REPO / 'docs/TEST_CASES.md', 'T-')
 dh, dfs = md_table(REPO / 'docs/DEFECTS.md', 'D-')
 tr = {r[0]: r for r in trace}
+assert [r[0] for r in srs] == [r[0] for r in trace] == [f'R-{n:02d}' for n in range(1, 17)]
+assert len(tcs) == len({t[0] for t in tcs})
+assert {t[1] for t in tcs} == set(tr)
+for rid, _, tests, _, status in trace:
+    assert status in ('met', 'partially met', 'not verified')
+    assert tests.split(', ') == [t[0] for t in tcs if t[1] == rid], rid
 reqs = []
 for r in srs:
     rid, pri, cap, comp, crit = r[:5]
-    t = tr.get(rid, [rid, comp, '', '', 'not verified'])
+    t = tr[rid]
     reqs.append({'id': rid, 'priority': pri, 'name': cap, 'component': comp, 'criterion': crit,
                  'tests': t[2], 'observed': t[3], 'status': t[4]})
 facts['requirements'] = reqs
@@ -304,9 +310,10 @@ facts['req'] = {'counts': cnt, 'met': cnt.get('met', 0), 'partial': cnt.get('par
 facts['req']['summary_text'] = (f"Of {len(reqs)} requirements, {facts['req']['met']} are met in the tested environment, "
                                 f"{facts['req']['partial']} partially met and {facts['req']['not_verified']} not verified. "
                                 + ' '.join(f"{r['id']} ({r['name']}) is {r['status']}: {r['observed']}" for r in reqs if r['status'] != 'met'))
+open_items = ', '.join(f"{r['id']} ({r['name']})" for r in reqs if r['status'] != 'met')
 facts['req']['conclusion_text'] = (f"{facts['req']['met']} of {len(reqs)} requirements are met in the tested environment, "
-                                   f"{facts['req']['partial']} partially met and {facts['req']['not_verified']} not verified; the open items concern external "
-                                   "e-mail delivery and push delivery to physical phones.")
+                                   f"{facts['req']['partial']} partially met and {facts['req']['not_verified']} not verified. "
+                                   f"Further verification is needed for {open_items}.")
 facts['testcases'] = [dict(zip(['id', 'req', 'scenario', 'steps', 'expected', 'actual', 'status'], r[:7])) for r in tcs]
 tc = {}
 for t in facts['testcases']:

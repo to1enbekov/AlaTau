@@ -95,3 +95,9 @@ Separated review, active and closed reports. Updated map layout, route and repor
 
 ## ETAP4 P2
 Collected 30 hosted trials per event, a matched 30-second polling baseline, 30 separation/control pairs and 30 frozen risk evaluations. Final UI run verified live report confirmation, both positions, SOS and cancellation in two separate browsers. GPS timer now reserves half a second for UI scheduling. The stalled GPS prompt appeared at 7511 ms. There are 37 English thesis screen captures, five architecture views in PDF and PNG, four charts, 15 requirements and 30 acceptance cases. Lint, build and 21 unit tests passed. Browser suite passed 21 with one WebKit worker skip. The official scope and exceptions are in docs/ETAP4_REPORT.md. Physical notification delivery and external SMTP remain unverified.
+
+## v1.3.0 acceptance revision
+
+R-16 covers the scheduled return checks and queue cancellation. R-13 now follows a specific report through moderation and tests guest visibility with a readable control. The SQL tests ran in rolled-back Supabase transactions. R-12 remains partial until a native speaker has reviewed the Kazakh text. The evidence now separates the experiment limits from the method.
+
+Current totals supersede the original P2 inventory. Of 16 requirements, 13 are met, R-01 and R-12 are partially met and R-15 is unverified. Of 32 acceptance cases, 29 passed. T-03, T-30 and T-32 remain open. Application code, deployed functions and database policies are unchanged.
