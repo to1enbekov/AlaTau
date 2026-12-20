@@ -4,7 +4,8 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.shared import Cm, Pt, RGBColor
-from docxgen import table_borders, set_cell_shading, fix_table_width
+from docxgen import table_borders, set_cell_shading, fix_table_width, keep_row_together, set_repeat_header
+from acceptance import reconcile
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.drawing.image import Image as XLImage
@@ -14,6 +15,7 @@ OUT = TH / 'output'
 EVO = OUT / 'evidence'
 EVO.mkdir(parents=True, exist_ok=True)
 f = json.loads((TH / 'facts.json').read_text(encoding='utf-8'))
+reconcile(f)
 m, meta = f['m'], f['meta']
 M1, M2, M3, M4, M5, M6, M7 = (m[k] for k in ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7'])
 TBF = '[TO BE FILLED BY THE TEAM]'
@@ -53,6 +55,10 @@ def grid(d, rows, widths, size=10, header=True, shade='E8F5EC', bold_first=False
             r.bold = (header and i == 0) or (bold_first and j == 0)
             if header and i == 0:
                 set_cell_shading(c, shade)
+    if header:
+        set_repeat_header(t.rows[0])
+    for row in t.rows:
+        keep_row_together(row)
     fix_table_width(t, widths)
     return t
 
@@ -65,7 +71,7 @@ para(d, f"Authors: Kanatbek N., Yeldossuly S., Tajibayev A., Tazhgaliyev T. · g
 ai = json.loads(json.dumps(f))  # copy
 rows = [['Item', 'Declaration']] + [
     ['AI tools used', 'GPT-6.3 Astra (code agent in OpenAI Codex): application code, database migrations, automated tests, measurement scripts, repository documentation (SRS, traceability, test cases, defect log, AI usage log). Claude (Anthropic, via Claude Code): draft text of the explanatory note, presentation, project passport, worksheet, this declaration and the consent template; search and verification of references; formatting scripts.'],
-    ['Purpose by area', 'Code: implementation according to the team\'s briefs (stages 1–4). Text: drafting and editing in English on the basis of the team\'s earlier draft and the measured data. Sources: search and automatic verification (Crossref, HTTP status, manual browser check where blocked). Review: consistency checks of numbers between documents.'],
+    ['Purpose by area', 'Codex also updated the R-16 evidence and checked the cross-document totals; Claude rebuilt the documents on the IITU templates. Code: implementation according to the team\'s briefs (stages 1–4). Text: drafting and editing in English on the basis of the team\'s earlier draft and the measured data. Sources: search and automatic verification (Crossref, HTTP status, manual browser check where blocked). Review: consistency checks of numbers between documents.'],
     ['What the authors did', TBF + ' (topic and aims, requirements and acceptance briefs for each stage, manual review of the deployed site, decisions on design and scope, approval of measurements and of the text).'],
     ['What was checked manually', TBF + ' (which numbers, tests, sources and chapters each author checked personally).'],
     ['What was checked automatically', 'All numbers in the draft, slides, passport and worksheet are generated from facts.json, which is computed from CSV measurements and repository files; a script verifies that they match. All 48 references were checked (sources_check.md).'],

@@ -1,6 +1,6 @@
 # 2 PRACTICAL SECTION
 
-This section describes the development environment, the implementation of the key mechanisms, the research and test methodology and the results of the verification of release {meta.version} (commit {meta.commit}).
+This section describes the development environment, the implementation of the key mechanisms, the research and test methodology and the results of the verification of AlaTau {meta.version}, using the evidence in revision {meta.commit}. Appendix A links each requirement to its evidence.
 
 ## 2.1 Development Environment and Technologies
 
@@ -50,7 +50,7 @@ Members can check in at checkpoints, write to the group chat with quick messages
 
 ## 2.4 Escalation of a Missed Return Time
 
-The control return time (deadline) and the buffer are stored in the group. The function maintenance, started by pg_cron every minute, finds groups that have not marked the return: when the current time exceeds deadline + buffer, it creates notifications for all members (stage 1), and 15 minutes later for the emergency contacts who accepted the invitation (stage 2). The message contains the hike title, the route and the last known coordinates with time, or "no GPS". The notifications are written to the table deliveries with a unique event key, so that repeated runs do not duplicate them; the Edge Function notify claims them in batches and sends Web Push messages, with up to eight attempts. When the group presses "We are back", positions are deleted and unsent escalation messages are removed. On Android the application additionally schedules a local reminder at the control time. The behaviour is specified as requirement R-16 and was verified by the SQL test supabase/tests/return_deadline_escalation.sql in the hosted project (test case T-31): the first run after each threshold queued the messages for members and, 15 minutes later, for linked contacts; repeated runs created no duplicates; marking the return suppressed later stages and removed pending messages. The test checks the queue, not the delivery of messages to phones.
+For R-16 the group record stores a return deadline and a reserve in minutes (the buffer). The function maintenance, started by pg_cron every minute, finds groups that have not marked the return: when the current time exceeds deadline + buffer, it creates notifications for all members (stage 1), and on the first check after deadline + buffer + 15 minutes it queues alerts for linked emergency contacts (stage 2). The message contains the hike title, the route and the last known coordinates with time, or "no GPS". The notifications are written to the table deliveries with a unique event key, so that repeated runs do not duplicate them; the Edge Function notify claims them in batches and sends Web Push messages, with up to eight attempts. When the group presses "We are back", positions are deleted and unsent escalation messages are removed. On Android the application additionally schedules a local reminder at the control time. The verification of R-16 by the SQL test supabase/tests/return_deadline_escalation.sql (test case T-31) is described in Section 2.8; it checks the notification queue, not the delivery of messages to phones.
 
 ## 2.5 SOS and Offline Delivery
 
@@ -72,7 +72,7 @@ The interface follows the iOS design language: system font stack, large titles, 
 
 ## 2.7 Research Methodology and Ethics
 
-The work follows an engineering design-and-verify cycle: requirements with thresholds are formulated first (Section 1.4), the platform is implemented in stages with automated tests (Sections 2.2–2.6), and each measurable requirement is then verified by a repeated measurement against a baseline (Section 2.9). The status of a requirement is decided only by the evidence: "met" when its acceptance criterion holds in the executed tests and measurements, "partially met" when only a part of the criterion could be checked, and "not verified" when the necessary test could not be carried out. A status always refers to the tested environment.
+The work follows an engineering design-and-verify cycle. Section 1.4 defines acceptance criteria for the {req.total} requirements, Sections 2.2–2.6 describe the implementation, and in Sections 2.8–2.9 repeated measurements assess latency and reliability while browser and SQL tests assess behaviour, including the sequence of alerts for an overdue group. The status of a requirement is decided only by the evidence: "met" when its acceptance criterion holds in the executed tests and measurements, "partially met" when only a part of the criterion could be checked, and "not verified" when the necessary test could not be carried out. A status always refers to the tested environment.
 
 The hypothesis concerns delivery time and offline delivery (Introduction). It is operationalised by four measurements: M-1 (hazard report from client A to client B), M-2 (member position), M-3 (SOS and its cancellation) and M-4 (report created offline and delivered after reconnection). Three further measurements verify other requirements: M-5 (separation detector), M-6 (risk index) and M-7 (Lighthouse audit).
 
@@ -93,11 +93,15 @@ The platform touches safety and personal data, so the following rules were appli
 
 ## 2.8 System Testing
 
-The repository contains four kinds of automated checks: {tests.unit_files} unit test files with {tests.unit_cases} test cases (Vitest), {tests.e2e_files} end-to-end specifications run by Playwright on the iPhone 15 and Pixel 8 profiles, SQL tests of database rules (supabase/tests) and live scripts that use two real accounts against the Supabase project. The test cases are listed in Appendix B; Table <<tab:testsum>> summarises their results.
+The repository contains four kinds of automated checks, including {tests.unit_files} unit test files with {tests.unit_cases} test cases (Vitest), {tests.e2e_files} end-to-end specifications run by Playwright on emulated iPhone 15 and Pixel 8 profiles, SQL tests of database rules (supabase/tests) and live scripts that use two real accounts against the Supabase project. The test cases are listed in Appendix B; Table <<tab:testsum>> summarises their results.
 
 ::table testsum | Summary of test cases by type and result
 
 {tests.summary_text}
+
+**Return deadline escalation (R-16, T-31).** The SQL integration test called trail_private.maintenance() with a seven-minute reserve. It moved the deadlines of synthetic groups to check both sides of each threshold. At the first check after the deadline plus the reserve, the queue contained one alert for each of two members. At the first check more than 15 minutes after that threshold, the queue gained one alert for each of two distinct linked emergency contacts. Repeated checks created no duplicates.
+
+Marking a group as returned before, between or after the two stages prevented further escalation and cleared unsent alerts. A row marked as sent for the test remained in the history. The test rolled back the transaction. It sent no real messages. T-31 verifies the notification queue only. Receipt on physical phones remains unverified under R-15.
 
 ## 2.9 Measurements and Results
 
@@ -155,7 +159,8 @@ During the development and the verification {defects.total} defects were recorde
 
 The results must be read with the following limitations.
 
-- **Network and location of the test.** The latency measurements were made from one computer in Almaty; both clients ran on that computer, so each measured time includes the trips to the Supabase cloud and back, but not a mobile network. Mobile networks in the mountains have higher latency, packet loss and no coverage in many valleys; the measured values are therefore a lower bound for real conditions, and the field test is required to confirm them.
+- **Test environment.** Both clients shared one Windows computer in Almaty and one network connection; the Supabase server ran in ap-south-1. These times describe that network path and include the trips to the Supabase cloud and back, but not a mobile network. Mobile networks in the mountains have higher latency, packet loss and no coverage in many valleys; the measured values are therefore a lower bound for real conditions, and the field test is required to confirm them.
+- **Report visibility.** A temporary restrictive row-level security policy isolated synthetic reports during the latency trials. The team removed it after testing. T-26 checked guest access under the normal policy.
 - **Two clients, low load.** Only two clients were connected and only one group was active. The behaviour under many simultaneous groups and the limits of the free Supabase plan were not tested.
 - **Emulated offline mode.** M-4 switched the network off in the browser context of Chromium. It does not reproduce a phone that loses coverage, a closed application, an operating system that suspends background work or iOS restrictions on background execution.
 - **Simulated positions.** M-5 used simulated coordinates; GPS error in forests and canyons can produce false separation warnings that the simulation does not show.
@@ -171,8 +176,8 @@ The results must be read with the following limitations.
 
 ### 2.10.3 Readiness of the work
 
-The readiness of the diploma work was estimated with the weights of the methodological guidelines (Table <<tab:readiness>>). The readiness of a section is the share of its planned content that is written and supported by evidence.
+We used the eight weights in section 6 Г of the methodological guidelines (Table <<tab:readiness>>). Each section score estimates how much of its planned content we have written and supported with evidence.
 
 ::table readiness | Readiness of the work by sections
 
-The total readiness is {readiness.total} %, {readiness.verdict}. The remaining work and the deadlines are listed in the Conclusion.
+Each contribution equals the section weight multiplied by its estimated completion and divided by 100. The sum is {readiness.total_exact} %, or {readiness.total} % rounded, {readiness.verdict}. This estimate covers the written work and its evidence. It differs from the share of requirements met. The conclusion lists the remaining work.

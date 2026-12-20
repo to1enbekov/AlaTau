@@ -1,4 +1,4 @@
-const { chromium } = require('C:/Users/knt/Desktop/ALA/AlaTau/node_modules/@playwright/test')
+const { chromium } = require(process.env.PW_PATH || (() => { try { return require.resolve('@playwright/test') } catch { return 'C:/Users/knt/Desktop/ALA/AlaTau/node_modules/@playwright/test' } })())
 const fs = require('fs'), path = require('path')
 ;(async () => {
   const b = await chromium.launch(); const p = await b.newPage({ deviceScaleFactor: 2 })

@@ -8,6 +8,13 @@ foreach ($f in $Files) {
     if (-not $word) { $word = New-Object -ComObject Word.Application; $word.Visible = $false; $word.DisplayAlerts = 0 }
     $doc = $word.Documents.Open($full, $false, $false)
     $doc.Fields.Update() | Out-Null
+    # Word creates localized TOC styles on the first field update. Keep the
+    # body line spacing and remove its extra five points after each entry.
+    if ($doc.TablesOfContents.Count -gt 0) {
+      foreach ($styleId in @(-20, -21)) {
+        $doc.Styles.Item([int]$styleId).ParagraphFormat.SpaceAfter = 0
+      }
+    }
     foreach ($t in $doc.TablesOfContents) { $t.Update() }
     $doc.Repaginate()
     foreach ($t in $doc.TablesOfContents) { $t.Update() }

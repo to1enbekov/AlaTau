@@ -9,7 +9,7 @@
 **Objectives:**
 
 1) to analyse scientific sources and existing applications and identify the research gap;
-2) to specify measurable requirements (SRS, R-01…R-16) and design the system architecture;
+2) to specify {req.total} measurable requirements (R-01 to R-16), including escalation when a group misses its return deadline, and design the system architecture;
 3) to implement the hazard report lifecycle with reputation, the group coordination functions (live map, separation detector, check-ins, control return time), SOS and the offline queue;
 4) to design a transparent risk index for a route and date;
 5) to verify the implementation with automated tests and repeated measurements against a baseline, and to assign an honest status to every requirement.
@@ -23,5 +23,7 @@
 **Practical significance.** The platform is deployed at {meta.site} and can be installed as a PWA on iOS and Android, or as an APK from the GitHub release {meta.release}. A demonstration mode simulates a hike of a group of four without network access, which makes the platform usable for training and for the defence. The source code, migrations, tests and measurement scripts are published in the repository {meta.repo}.
 
 **Contribution of the authors.** The work was performed by a team of four students of group {meta.group}. The allocation recorded in the 30 % report was: {team.0.name} – {team.0.role}; {team.1.name} – {team.1.role}; {team.2.name} – {team.2.role}; {team.3.name} – {team.3.role}. [TO BE FILLED BY THE TEAM: confirm the final roles and the evidence of each contribution.] The use of AI assistants is disclosed in Appendix F.
+
+**Verification scope.** The laboratory assessment covered {req.total} requirements. The team recorded {req.met} as met, {req.partial} as partially met (R-01 and R-12) and {req.not_verified} as not verified (R-15). {tests.brief}
 
 **Structure.** The note consists of an introduction, two sections, a conclusion, a list of {doc.refs} references and {doc.appendices} appendices. Section 1 (theoretical) reviews sources and existing systems, states the requirements and describes the models and the architecture. Section 2 (practical) describes the environment, the implementation, the methodology and the results of testing and measurements.

@@ -10,7 +10,7 @@ mkdir -p build/art
 python scripts/check_sources.py > build/sources.log
 python scripts/build_facts.py
 node scripts/render.cjs diagram/architecture.html output/architecture.png output/architecture.pdf 2 "$(python -c "import json;print(json.load(open('facts.json',encoding='utf-8'))['meta']['version'])")"
-python -c "from PIL import Image; Image.open('output/architecture.png').rotate(90, expand=True).save('build/architecture_rot.png')"
+mkdir -p build/charts
 node scripts/art.cjs
 sh scripts/make_thesis.sh
 python scripts/build_facts.py   # picks up page counts

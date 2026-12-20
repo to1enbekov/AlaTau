@@ -424,5 +424,7 @@ facts['shots'] = {k: str(shots / (n + '.png')).replace('\\', '/') for k, n in [(
     ('landing', 'landing'), ('installation', 'installation'), ('emergency', 'manual-emergency'), ('reports', 'reports')]}
 for k, pth in facts['shots'].items():
     assert pathlib.Path(pth).exists(), pth
+from acceptance import reconcile
+reconcile(facts)
 (TH / 'facts.json').write_text(json.dumps(facts, ensure_ascii=False, indent=1), encoding='utf-8')
 print('facts.json written;', 'hypothesis lab:', lab_ok, '| readiness', facts['readiness']['total'], '| req', facts['req']['counts'])

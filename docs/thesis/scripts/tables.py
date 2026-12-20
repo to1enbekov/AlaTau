@@ -27,7 +27,7 @@ def build_tables(f):
         ['Coverage of Ile-Alatau', 'Yes (e.g. BAO, Furmanov Peak)', 'Global catalogue', 'Norway', 'Kazakhstan (accommodation)', 'Tracks of the Ile-Alatau'],
     ]}
     T['srs'] = {'header': ['ID', 'Priority', 'Capability', 'Component', 'Acceptance criterion'], 'widths': [1.3, 2.0, 2.5, 3.1, 7.8], 'size': 11,
-                'rows': [[r['id'], r['priority'], r['name'], r['component'], r['criterion']] for r in f['requirements']]}
+                'rows': [[r['id'], r['priority'], r['name'], r['component'].replace('trail_private.', 'trail_private.\n'), r['criterion']] for r in f['requirements']]}
     T['components'] = {'header': ['Component', 'Purpose', 'Technology', 'Runs on'], 'widths': [3.0, 5.6, 4.6, 2.8], 'size': 11, 'rows': [
         ['User interface', 'Map, group, SOS, routes, profile, moderation', f"React {v['react']}, React Router {v['react-router-dom']}, Tailwind CSS {v['tailwindcss']}, motion {v['motion']}, i18next {v['i18next']}", 'Phone (browser or APK)'],
         ['3D map', 'Relief, tracks, hazards, members', f"MapLibre GL {v['maplibre-gl']}, three.js {v['three']}", 'Phone'],
@@ -140,13 +140,13 @@ def build_tables(f):
         ['Field test on an iPhone and an Android phone according to FIELD_TEST.md (GPS, background sharing, offline report, SOS SMS, battery)', 'R-06…R-09, Ch. 5', '[TO BE FILLED BY THE TEAM]'],
         ['Configure own SMTP and verify sign-in e-mail delivery to an external inbox and in an installed iOS PWA', 'R-01, D-01, D-03', '[TO BE FILLED BY THE TEAM]'],
         ['Verify Web Push delivery on two physical devices with locked screens', 'R-15', '[TO BE FILLED BY THE TEAM]'],
-        ['Verify delivery of escalation messages to the phones of members and contacts', 'R-16, R-15', '[TO BE FILLED BY THE TEAM]'],
+        ['Verify phone receipts after a missed return deadline; T-31 covered the queue only', 'R-15, R-16, Section 2.8', '[TO BE FILLED BY THE TEAM]'],
         ['Pilot study with participants after approval of consent and data storage', 'Sections 2.7, 2.10', '[TO BE FILLED BY THE TEAM]'],
         ['Native-speaker review of the Kazakh interface and expert review of first-aid texts', 'R-12, TO_VERIFY', '[TO BE FILLED BY THE TEAM]'],
         ['Plagiarism check, signatures, final formatting', 'Package', '[TO BE FILLED BY THE TEAM]'],
     ]}
     T['trace'] = {'header': ['ID', 'Component', 'Tests / measurement', 'Result', 'Status'], 'widths': [1.3, 3.4, 2.4, 6.6, 2.3], 'size': 10,
-                  'rows': [[r['id'], r['component'], r['tests'] + (f"; {k.replace('M', 'M-')}" if (k := next((a for a, b in f['m_map'].items() if b == r['id']), None)) else ''), r['observed_thesis'], r['status']] for r in f['requirements']]}
+                  'rows': [[r['id'], r['component'].replace('trail_private.', 'trail_private.\n'), r['tests'] + (f"; {k.replace('M', 'M-')}" if (k := next((a for a, b in f['m_map'].items() if b == r['id']), None)) else ''), r['observed_thesis'], r['status']] for r in f['requirements']]}
     T['testcases'] = {'header': ['ID', 'Req.', 'Scenario', 'Expected', 'Actual', 'Status'], 'widths': [1.2, 1.3, 2.6, 4.4, 5.0, 1.5], 'size': 9,
                       'rows': [[t['id'], t['req'], t['scenario'], t['expected'], t['actual'], t['status']] for t in f['testcases']]}
     T['defects'] = {'header': ['ID', 'Severity', 'Description', 'Cause', 'Resolution', 'Commit', 'Status'], 'widths': [1.1, 1.6, 3.0, 3.2, 3.3, 1.6, 2.2], 'size': 9,
@@ -154,7 +154,7 @@ def build_tables(f):
     T['aidecl'] = {'header': ['Item', 'Declaration'], 'widths': [4.0, 12.0], 'size': 11, 'rows': [
         ['Tools', 'Code agent GPT-6.3 Astra in OpenAI Codex (software, tests, measurement scripts, repository documents); AI assistant Claude (Anthropic) via Claude Code (draft text of this note, presentation, passport, worksheet, verification of references, formatting scripts).'],
         ['Code', 'The code of the application, migrations, automated tests and measurement scripts was written by the AI agent according to briefs of the team (stages 1–4, see docs/AI_USAGE.md).'],
-        ['Text', 'The note was drafted by the AI assistant from the team\'s earlier draft, the repository documents and the measured data; the team reviews and approves every chapter.'],
+        ['Text', 'The note was drafted by the AI assistant (Claude) from the team\'s earlier draft, the repository documents and the measured data and rebuilt on the IITU templates; Codex revised the acceptance results. The team must review each chapter.'],
         ['Sources', 'Every reference was checked automatically (Crossref, HTTP) and, where blocked, manually in a browser (sources_check.md). One DOI from the earlier draft did not resolve and was replaced by the publisher page; references not used in the text were removed.'],
         ['Numbers', 'All numbers come from CSV files of measurements, test results and the repository (facts.json); a script checks that the numbers in all documents match.'],
         ['What the team did', '[TO BE FILLED BY THE TEAM: topic and requirements, review and acceptance of each stage, manual testing of the site, decisions, verification of results.]'],

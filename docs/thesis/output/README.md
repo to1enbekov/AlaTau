@@ -2,6 +2,8 @@
 
 Formatted after the IITU pre-defence sample package (BirDen): report, requirements specification, presentation and worksheet. All numbers come from `facts.json`, computed from `docs/evidence/*.csv`, `docs/SRS.md`, `docs/TRACEABILITY.md`, `docs/TEST_CASES.md` and the repository. Rebuild everything with `sh docs/thesis/scripts/make_all.sh` (Word and PowerPoint are needed for the PDF export).
 
+Of 16 requirements, 13 were met, 2 partially met (R-01 and R-12) and 1 not verified (R-15). 29 of 32 acceptance tests passed. We did not run 3 tests (T-03, T-30 and T-32). Section 6 Г gives 87.25 % readiness (87 % rounded).
+
 | File | Content |
 |---|---|
 | AlaTau_Diploma_Project_Report_Predefense.docx / .pdf | Diploma project report in the IITU format: two title pages, assignment, writing schedule, abstracts KZ/EN/RU, introduction, 1 Theoretical section, 2 Practical section, conclusion, references, appendices A–G |
@@ -12,6 +14,7 @@ Formatted after the IITU pre-defence sample package (BirDen): report, requiremen
 | Kanatbek_Nurdos_Chernovik / _Prezentatsiya / _Pasport | Copies named as required by section 7 of the guidelines |
 | architecture.png / .pdf | System architecture with protocols, boundary and requirement tags |
 | evidence/*.xlsx, evidence/*.png | Requirements matrix, test cases, defect log, measurements and charts |
+| evidence/sql/ | T-26 and T-31 SQL tests with hosted results; T-31 checked the queue without sending messages |
 | AI_Declaration.docx / .pdf, Consent_Form.docx / .pdf | AI declaration (fields for the team), consent form EN/RU |
 | Plagiarism_check.md | Instruction for the plagiarism check |
 | demo/, Demo_script.md | Videos, APK, screenshots and the 2–3 minute demo script with offline fallback |

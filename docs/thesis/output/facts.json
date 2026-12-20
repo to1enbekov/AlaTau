@@ -4,7 +4,7 @@
   "title_ru": "Разработка мобильной платформы обеспечения безопасности горного туризма на основе краудсорсинга и координации туристических групп",
   "title_kz": "Краудсорсинг пен туристік топтарды үйлестіру негізінде тау туризмінің қауіпсіздігін қамтамасыз етуге арналған мобильді платформаны әзірлеу",
   "version": "v1.3.0",
-  "commit": "60a38c9",
+  "commit": "9e7cf06",
   "site": "https://alatau-diploma-nurdos.vercel.app",
   "repo": "https://github.com/to1enbekov/AlaTau",
   "release": "https://github.com/to1enbekov/AlaTau/releases/tag/v1.3.0",
@@ -73,7 +73,8 @@
    "not run": 3
   },
   "passed": 29,
-  "summary_text": "Of 32 acceptance test cases, 29 passed, 3 not run. T-03 (External mail): Default mailer rejected template changes. No owner SMTP or physical iPhone. T-30 (Physical delivery): No physical device or delivery receipts available. T-32 (Native Kazakh review): No native-speaker review has been recorded."
+  "summary_text": "29 of 32 acceptance tests passed. We did not run 3 tests (T-03, T-30 and T-32). T-03 requires an external mailbox and an installed iOS PWA. T-30 requires physical devices. T-32 requires a native Kazakh reviewer.",
+  "brief": "29 of 32 acceptance tests passed. We did not run 3 tests (T-03, T-30 and T-32)."
  },
  "versions": {
   "react": "19.2.4",
@@ -348,7 +349,7 @@
   "apk_sha256": "0be664da15a417b20a0c8776a28c1019566ca42e7b71fc08320185621bbdad4a"
  },
  "doc_counts": {
-  "pages": 64,
+  "pages": 65,
   "figures": 22,
   "tables": 22
  },
@@ -557,8 +558,9 @@
   "partial": 2,
   "not_verified": 1,
   "total": 16,
-  "summary_text": "Of 16 requirements, 13 are met in the tested environment, 2 partially met and 1 not verified. R-01 (Email identity) is partially met: Two OTP sessions verified. Mocked send shows cooldown. External inbox and physical iOS pending. R-12 (Languages and data transparency) is partially met: Automated language and risk checks passed. Nine localized previews captured. Native Kazakh review is pending. R-15 (Physical push delivery) is not verified: Only a synthetic Chromium worker event was exercised. No two physical device receipts.",
-  "conclusion_text": "13 of 16 requirements are met in the tested environment, 2 partially met and 1 not verified. Further verification is needed for R-01 (Email identity), R-12 (Languages and data transparency), R-15 (Physical push delivery)."
+  "summary_text": "Of 16 requirements, 13 were met, 2 partially met (R-01 and R-12) and 1 not verified (R-15). R-01 still requires external email delivery and sign-in on an installed iOS PWA. For R-12, the interface passed the automated language checks, but a native Kazakh speaker has yet to review it. R-15 requires push receipts from physical Android and iOS devices.",
+  "conclusion_text": "The prototype met 13 of 16 requirements in the laboratory. The 2 partially met requirements concern email sign-in (R-01) and native review of the Kazakh text (R-12). Physical push delivery (R-15) remains unverified.",
+  "brief": "Of 16 requirements, 13 were met, 2 partially met (R-01 and R-12) and 1 not verified (R-15)."
  },
  "testcases": [
   {
@@ -1130,7 +1132,7 @@
   ],
   "total": "87",
   "total_exact": "87.25",
-  "verdict": "which is above the required 70 %"
+  "verdict": "above the 70 % threshold"
  },
  "sources": {
   "total": 48,

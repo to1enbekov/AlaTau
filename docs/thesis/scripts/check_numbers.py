@@ -14,6 +14,7 @@ OUT = TH / 'output'
 facts_txt = (TH / 'facts.json').read_text(encoding='utf-8')
 refs_txt = (TH / 'references.json').read_text(encoding='utf-8')
 NUM = re.compile(r'(?<![\w.])[−-]?\d+(?:[.,]\d+)?')
+from verify_acceptance import check
 
 
 def norm(n):
@@ -34,6 +35,7 @@ for t in (facts_txt, refs_txt):
 
 
 def strip_ids(t):
+    t = t.replace('\u00a0', ' ')
     t = re.sub(r'https?://\S+', ' ', t)
     t = re.sub(r'\b10\.\d{4,}/\S+', ' ', t)                                  # DOIs
     t = re.sub(r'\b[RTMD]-\d+[a-z]?\b', ' ', t)                               # requirement/test/measurement/defect ids
@@ -132,7 +134,7 @@ checks = [('M-1 median', f['m']['M1']['median']), ('M-1 p95', f['m']['M1']['p95'
           ('ratio', f['m']['M1']['ratio']), ('readiness', f['readiness']['total'] + ' %'), ('offline delivered', f['m']['M4']['delivered'])]
 presence = []
 for label, val in checks:
-    row = [label, val] + [('yes' if val in docs[d].replace(',', '.') else '–') for d in ['Report.docx', 'Presentation.pptx', 'Specification.docx', 'Worksheet.docx']]
+    row = [label, val] + [('yes' if val.replace(' ', '') in docs[d].replace(',', '.').replace(' ', '').replace('\u00a0', '') else '–') for d in ['Report.docx', 'Presentation.pptx', 'Specification.docx', 'Worksheet.docx']]
     presence.append(row)
 
 L = ['# Number consistency check', '', 'Every number in the documents was compared with the numbers in facts.json (and references.json for bibliographic data).', '',
@@ -143,6 +145,7 @@ L += ['', '## Key values present in each document', '', '| Value | facts.json | 
 L += ['| ' + ' | '.join(map(str, r)) + ' |' for r in presence]
 if problems:
     L += ['', '## Unknown numbers', '', '| Document | Number | Context |', '|---|---|---|'] + [f"| {a} | {b} | {c.strip()} |" for a, b, c in problems]
+L += check(facts, OUT, docs)
 (TH / 'build').mkdir(exist_ok=True)
 (TH / 'build' / 'number_check.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
 print('\n'.join(L[:12]))

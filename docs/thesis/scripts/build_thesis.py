@@ -16,7 +16,30 @@ OUT.mkdir(exist_ok=True)
 facts = json.loads((TH / 'facts.json').read_text(encoding='utf-8'))
 refs = json.loads((TH / 'references.json').read_text(encoding='utf-8'))
 counts_file = TH / 'build' / 'counts.json'
-counts = json.loads(counts_file.read_text(encoding='utf-8')) if counts_file.exists() else {'pages': '?', 'figures': '?', 'tables': '?'}
+counts = json.loads(counts_file.read_text(encoding='utf-8')) if counts_file.exists() else facts.get('doc_counts', {'pages': '?', 'figures': '?', 'tables': '?'})
+from acceptance import reconcile
+reconcile(facts)
+
+# intermediate images (build/ is not versioned): rotated architecture and paired screenshots
+from PIL import Image, ImageDraw, ImageFont
+build = TH / 'build'
+build.mkdir(exist_ok=True)
+with Image.open(OUT / 'architecture.png') as diagram:
+    diagram.rotate(90, expand=True).save(build / 'architecture_rot.png')
+try:
+    _font = ImageFont.truetype('arial.ttf', 44)
+except OSError:
+    _font = ImageFont.load_default()
+for a_, b_, name in (('map', 'report_form', 'pair_map_report.png'), ('risk', 'weekly', 'pair_risk_week.png'),
+                     ('group', 'checkpoints', 'pair_group.png'), ('sos', 'sos_active', 'pair_sos.png')):
+    A_, B_ = Image.open(facts['shots'][a_]).convert('RGB'), Image.open(facts['shots'][b_]).convert('RGB')
+    gap = 60; H_ = max(A_.height, B_.height)
+    im = Image.new('RGB', (A_.width + B_.width + gap, H_ + 80), 'white'); im.paste(A_, (0, 0)); im.paste(B_, (A_.width + gap, 0))
+    dr = ImageDraw.Draw(im)
+    for x_, lab, w_ in ((0, 'a)', A_.width), (A_.width + gap, 'b)', B_.width)):
+        dr.text((x_ + w_ // 2, H_ + 20), lab, fill='black', font=_font, anchor='ma')
+        dr.rectangle([x_, 0, x_ + w_ - 1, H_ - 1], outline=(200, 200, 200), width=3)
+    im.save(build / name)
 
 facts['shotgrid'] = [(facts['shots'][k], c) for k, c in [
     ('landing', 'Landing page'), ('installation', 'Installation'), ('routes', 'Routes'),

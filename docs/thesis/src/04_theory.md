@@ -52,9 +52,9 @@ The platform serves four roles. A **hiker** views the map, routes, hazards and t
 
 Out of scope are turn-by-turn navigation, certified avalanche forecasting, automatic calls to rescue services and mesh networking between phones. The legacy marketplace (guides, equipment, transfers) remains in the application as a secondary section and is not part of the safety requirements.
 
-The requirements R-01…R-16 are listed in Table <<tab:srs>>. Every requirement has a priority (High or Medium), the implementing component and a measurable acceptance criterion. The table reproduces the specification kept in the repository (docs/SRS.md); the statuses after verification are given in Section 2.9 and Appendix A. The thresholds are engineering acceptance thresholds set for this release; they were not preregistered before the development.
+The {req.total} requirements from R-01 to R-16 are listed in Table <<tab:srs>>. Every requirement has a priority (High or Medium), the implementing component and a measurable acceptance criterion. The table reproduces the specification kept in the repository (docs/SRS.md); the statuses after verification are given in Section 2.9 and Appendix A. The thresholds are engineering acceptance thresholds set for this release; they were not preregistered before the development.
 
-::table srs | Software requirements with thresholds
+::table srs | Software requirements and acceptance criteria
 
 The thresholds for delivery time (R-05, R-06, R-08) were chosen so that a member of a group learns about a hazard, a separation or an SOS while still within a short walking distance: at 4 km/h a hiker covers about 5.6 m in 5 s. The baseline for comparison is polling the server every 30 s, which is a common simple implementation of a shared map and the behaviour of a group that refreshes a chat. The threshold for offline delivery (R-09) reflects the fact that a report lost in a queue is a silent failure. The Lighthouse thresholds (R-14) follow the "good" range of the Lighthouse scoring [@lighthouse].
 

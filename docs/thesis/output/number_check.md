@@ -4,7 +4,7 @@ Every number in the documents was compared with the numbers in facts.json (and r
 
 | Document | Numbers checked | Unknown |
 |---|---:|---:|
-| Report.docx | 729 | 0 |
+| Report.docx | 755 | 0 |
 | Presentation.pptx | 201 | 0 |
 | Specification.docx | 119 | 0 |
 | Worksheet.docx | 180 | 0 |
@@ -22,3 +22,32 @@ Every number in the documents was compared with the numbers in facts.json (and r
 | ratio | 18.4 | yes | yes | – | yes |
 | readiness | 87 % | yes | yes | – | yes |
 | offline delivered | 30/30 | yes | yes | yes | yes |
+
+## Acceptance and exported files
+
+Evidence revision `9e7cf06`, release v1.3.0.
+
+Of 16 requirements, 13 were met, 2 partially met (R-01 and R-12) and 1 not verified (R-15).
+
+29 of 32 acceptance tests passed. We did not run 3 tests (T-03, T-30 and T-32).
+
+The SRS table, status table, traceability matrix and requirement mapping of the report, the Russian specification, the worksheet, the Excel records and the backup slide agree by ID, status and test links.
+T-31 passed for R-16 at the notification queue; it sent no real messages.
+
+Report PDF: 65 pages. Presentation PDF: 20 slides. Printable passports: 2 pages (EN, RU).
+
+## Weighted readiness under section 6 Г
+
+| Section | Weight, % | Completion, % | Contribution, points |
+|---|---:|---:|---:|
+| Introduction (relevance, aim, objectives, hypothesis) | 5 | 90 | 4.50 |
+| Review of sources, analogues, novelty | 15 | 85 | 12.75 |
+| Requirements (SRS) and system architecture | 20 | 95 | 19.00 |
+| Methodology, platforms, environment, ethics | 10 | 85 | 8.50 |
+| Implementation: algorithm, prototype, code | 20 | 95 | 19.00 |
+| Verification and results | 20 | 75 | 15.00 |
+| Conclusion | 5 | 80 | 4.00 |
+| References, appendices, formatting | 5 | 90 | 4.50 |
+| **Total** | **100** | | **87.25** |
+
+Sum of weight × completion ÷ 100 = 87.25 %, rounded to 87 %.
