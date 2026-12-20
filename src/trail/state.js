@@ -81,7 +81,7 @@ export function locate() {
       clearTimeout(timer)
       reject(new Error(i18n.t('gpsError')))
     }
-    const timer = setTimeout(fail, 8000)
+    const timer = setTimeout(fail, 7500)
     if (!navigator.geolocation) return fail()
     navigator.geolocation.getCurrentPosition(
       ({ coords: c }) => {
@@ -99,7 +99,7 @@ export function locate() {
         resolve(gps)
       },
       fail,
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 15000 },
+      { enableHighAccuracy: true, timeout: 7500, maximumAge: 15000 },
     )
   })
 }

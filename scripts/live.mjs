@@ -1,7 +1,7 @@
 import { chromium, expect } from '@playwright/test'
 import { preview } from 'vite'
 import { readFileSync, mkdirSync } from 'node:fs'
-import { actors, cleanup, storageKey } from './live-users.mjs'
+import { actors, cleanup, storageKey, isolate } from './live-users.mjs'
 import { film } from './live-video.mjs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
@@ -9,7 +9,7 @@ const origin = 'http://127.0.0.1:4194'
 const coords = JSON.parse(readFileSync('src/trail/tracks.json', 'utf8')).features.find(
   (f) => f.properties.id === 'furmanov',
 ).geometry.coordinates
-const folder = 'docs/screenshots/v3/A'
+const folder = process.env.LIVE_PROBE ? 'output/live/verification' : 'docs/screenshots/v3/A'
 mkdirSync(folder, { recursive: true })
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const button = (p, name) => p.getByRole('button', { name, exact: true })
@@ -79,6 +79,7 @@ async function run() {
   server = await preview({ preview: { host: '127.0.0.1', port: 4194, strictPort: true }, logLevel: 'error' })
   console.log('Preparing isolated accounts')
   people = await actors()
+  isolate(people)
   const [a, b] = people
   assert.notEqual(a.id, b.id)
   const id = await data(
@@ -186,4 +187,4 @@ try {
     process.exitCode = 1
   }
 }
-if (video) await film(video)
+if (video && !process.env.LIVE_PROBE) await film(video)

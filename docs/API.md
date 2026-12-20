@@ -1,3 +1,7 @@
+## Version 1.3.0
+
+The report RPC requires a signed-in caller, a client UUID, type, severity, observation time, point and finite GPS pair. The server classifies the observation with PostGIS. The caller cannot set the stored is_remote flag directly. Reports over 500 m retain that origin after confirmation. The client discounts unverified remote reports. Review rows are visible to the submitting user and moderators. A vote still requires proximity to the reported point. Direct client writes are revoked. Open reports remain readable subject to expiry and RLS.
+
 # Контракты клиента и сервера
 
 Для работы с Supabase клиент использует публичный ключ проекта и пользовательскую сессию Auth. Публичное чтение не даёт права на отправку. Параметры PostgREST RPC передаются объектом JSON в POST /rest/v1/rpc/<имя>. Время задаётся ISO 8601 с часовым поясом, геометрия WGS84. В GeoJSON порядок координат долгота, широта. В SMS и на экране сначала широта.
