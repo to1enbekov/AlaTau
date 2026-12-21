@@ -112,7 +112,7 @@ export default function MapPage() {
   }
   const lite = <Topo key={track.id} {...props} full online={s.network} />
   return (
-    <main className="mapPage">
+    <main className={walkId ? 'mapPage walkMap' : 'mapPage'}>
       {layers.terrain && s.network ? (
         <Suspense fallback={<Topo {...props} online={true} />}>
           <Map3D key={track.id} {...props} />

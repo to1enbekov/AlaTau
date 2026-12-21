@@ -437,6 +437,14 @@ input[type='checkbox'] {
 .mapPage .maplibregl-ctrl-attrib {
   font-size: 10px;
 }
+.walkMap .maplibregl-ctrl-top-right {
+  top: auto;
+  bottom: calc(var(--bar) + 158px);
+  right: 16px;
+}
+.walkMap .maplibregl-ctrl-attrib {
+  margin-bottom: 3px;
+}
 @media (max-width: 380px) {
   .mapFoot .btn {
     padding-inline: 9px;
