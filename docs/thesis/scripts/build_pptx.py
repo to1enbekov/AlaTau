@@ -100,6 +100,18 @@ def build(lang):
         text(s, 0.5, y, 2.0, h, label, 13, WHITE, True, anchor=MSO_ANCHOR.MIDDLE)
         text(s, 2.4, y, 7.1, h, body, 12, WHITE, anchor=MSO_ANCHOR.MIDDLE)
 
+    def four_cards(s, labels, bodies, lsize, cols):
+        """Template slides 3 and 9: four cards with number, label, divider, text and connectors."""
+        for i, (lab, body) in enumerate(zip(labels, bodies)):
+            x = 0.28 + i * 2.38
+            shape(s, x, 1.0, 2.2, 3.8, WHITE, LINE)
+            shape(s, x, 1.0, 2.2, 0.6, cols[i]); text(s, x, 1.0, 2.2, 0.6, f'0{i + 1}', 20, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+            text(s, x + 0.1, 1.68, 2.0, 0.45, lab, lsize, NAVY, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+            ln = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + 0.2), Inches(2.12), Inches(x + 2.0), Inches(2.12)); ln.line.color.rgb = LINE; ln.line.width = Pt(1)
+            text(s, x + 0.1, 2.2, 2.0, 2.4, body, 14, INK)
+            if i < 3:
+                ln = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + 2.2), Inches(2.9), Inches(x + 2.38), Inches(2.9)); ln.line.color.rgb = MUTED; ln.line.width = Pt(1)
+
     team = [t['full'] for t in f['team']]
     # 1 title (template slide 1)
     s = prs.slides.add_slide(LAY)
@@ -110,9 +122,8 @@ def build(lang):
     text(s, 2.5, 1.2, 5.0, 0.45, L('ДИПЛОМНЫЙ ПРОЕКТ', 'DIPLOMA PROJECT'), 18, DRED, True, PP_ALIGN.CENTER, font=SERIF)
     text(s, 1.2, 1.75, 7.6, 1.5, L(meta['title_ru'], meta['title_en']), 20, INK, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
     text(s, 0.43, 3.35, 7.4, 1.45, [[(L('Студенты: ', 'Students: '), {'bold': True}), (', '.join(team) + ', ' + meta['group'], {})],
-                                    [(L('Научный руководитель: ', 'Research advisor: '), {'bold': True}), (meta['advisor'] + L(', [учёная степень, должность]', ', [degree, position]'), {})],
+                                    [(L('Научный руководитель: ', 'Research advisor: '), {'bold': True}), (meta['advisor'], {})],
                                     [(L('Специальность: ', 'Specialization: '), {'bold': True}), ('6B06110 Software Engineering', {})]], 12, INK, space=5)
-    pic(s, f['shots']['map'], 8.5, 2.9, h=1.9)
     text(s, 3.9, 5.02, 2.2, 0.34, L('Алматы, 2026', 'Almaty, 2026'), 14, WHITE, align=PP_ALIGN.CENTER, font=SERIF)
     s.notes_slide.notes_text_frame.text = notes[0][1]; k[0] = 1
 
@@ -140,14 +151,7 @@ def build(lang):
     roles = [L('Руководство, литература и методика', 'Lead, literature and methodology'), L('Backend: база данных, RLS, RPC, Edge Functions', 'Backend: database, RLS, RPC, Edge Functions'),
              L('Frontend: карта, группа, SOS, офлайн, PWA/APK', 'Frontend: map, group, SOS, offline, PWA/APK'), L('Требования (SRS), тесты, протокол полевого теста', 'Requirements (SRS), tests, field-test protocol')]
     cols = [NAVY, BLUE, TEAL, AMBER]
-    for i, (nm, rl) in enumerate(zip(team, roles)):
-        x = 0.28 + i * 2.38
-        card(s, x, 1.0, 2.2, 3.8)
-        shape(s, x, 1.0, 2.2, 0.6, cols[i]); text(s, x, 1.0, 2.2, 0.6, f'0{i + 1}', 20, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
-        shape(s, x + 0.45, 1.72, 1.3, 1.6, C('E2E8F0'))
-        text(s, x + 0.45, 1.72, 1.3, 1.6, L('Фото 3×4', 'Photo 3×4'), 11, MUTED, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, italic=True)
-        text(s, x + 0.1, 3.45, 2.0, 1.3, [[(nm, {'bold': True, 'size': 12})], [(rl, {'size': 11, 'color': MUTED})]], 11, INK, align=PP_ALIGN.CENTER, space=3)
-    text(s, 0.3, 5.0, 9.4, 0.4, L('Роли по отчёту о 30 % готовности — команда подтверждает и добавляет фото.', 'Roles as in the 30 % report — the team confirms them and adds photos.'), 11, MUTED, italic=True)
+    four_cards(s, [L('Фото 3*4', 'Photo 3*4')] * 4, [[[(nm, {'bold': True})], rl] for nm, rl in zip(team, roles)], 14, cols)
 
     # 4 relevance (template slide 4)
     s = slide(L('Актуальность темы исследования', 'Relevance of the topic'))
@@ -268,13 +272,8 @@ def build(lang):
               (L('Координация группы', 'Group coordination'), L('Поход с контрольным временем, приглашения, живая карта, отставание и сход с трека, чат и «Сбор!».', 'Hike with control time, invitations, live map, separation and off-track warnings, chat and "Regroup!".')),
               (L('SOS и эскалация', 'SOS and escalation'), L('Удержание 3 с, координаты DD/DMS, звонок 112 и SMS; эскалация пропуска возвращения в 2 этапа.', '3-s hold, DD/DMS coordinates, call 112 and SMS; two-stage escalation of a missed return.')),
               (L('Офлайн и риск', 'Offline and risk'), L('Очередь IndexedDB, офлайн-маршруты, офлайн-демо; индекс риска и сравнение 7 дней.', 'IndexedDB outbox, offline routes and demo; risk index and seven-day comparison.'))]
-    for i, (h, t_) in enumerate(blocks):
-        x = 0.28 + i * 2.38
-        card(s, x, 1.0, 2.2, 3.8)
-        shape(s, x, 1.0, 2.2, 0.6, cols[i]); text(s, x, 1.0, 2.2, 0.6, f'0{i + 1}', 20, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
-        text(s, x + 0.1, 1.68, 2.0, 0.45, h, 12.5, INK, True, PP_ALIGN.CENTER)
-        text(s, x + 0.1, 2.2, 2.0, 2.5, t_, 11.5, MUTED, align=PP_ALIGN.CENTER)
-    text(s, 0.3, 5.0, 9.4, 0.4, L('Основа: ISO/IEC/IEEE 29148 (требования), закон РК о персональных данных, рекомендации МЧС о походах в горы.', 'Basis: ISO/IEC/IEEE 29148 (requirements), Law of Kazakhstan on personal data, MES recommendations for mountain hikes.'), 11, MUTED, italic=True)
+    four_cards(s, [h for h, _ in blocks], [[[(t_, {'size': 11})]] for _, t_ in blocks], 12, cols)
+    text(s, 0.3, 5.0, 9.4, 0.4, '💡  ' + L('Основа: ISO/IEC/IEEE 29148 (требования), закон РК о персональных данных, рекомендации МЧС о походах в горы.', 'Basis: ISO/IEC/IEEE 29148 (requirements), Law of Kazakhstan on personal data, MES recommendations for mountain hikes.'), 11, MUTED)
 
     # 14 effect (template slide 10)
     s = slide(L('Ожидаемый эффект и практическая значимость', 'Expected effect and practical significance'))
