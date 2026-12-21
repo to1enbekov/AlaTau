@@ -107,6 +107,7 @@ docs = {
     'Presentation_EN.pptx': pptx_text(OUT / 'AlaTau_presentation_predefence_EN.pptx'),
     'Speech_Defence.md': (OUT / 'Speech_Defence.md').read_text(encoding='utf-8'),
     'Speech_Defence_EN.md': (OUT / 'Speech_Defence_EN.md').read_text(encoding='utf-8'),
+    'speech_parts/*.md': '\n'.join(x.read_text(encoding='utf-8') for x in sorted((OUT / 'speech_parts').glob('*.md'))),
     'Specification.docx': docx_text(OUT / 'AlaTau — Дипломный проект и спецификация требований.docx'),
     'Worksheet.docx': docx_text(OUT / 'Рабочий_лист_дипломка_заполнено.docx'),
     'AI_Declaration.docx': docx_text(OUT / 'AI_Declaration.docx'),

@@ -9,6 +9,7 @@ Every number in the documents was compared with the numbers in facts.json (and r
 | Presentation_EN.pptx | 140 | 0 |
 | Speech_Defence.md | 170 | 0 |
 | Speech_Defence_EN.md | 115 | 0 |
+| speech_parts/*.md | 181 | 0 |
 | Specification.docx | 119 | 0 |
 | Worksheet.docx | 189 | 0 |
 | AI_Declaration.docx | 3 | 0 |
