@@ -22,7 +22,9 @@ export async function pending(owner) {
 }
 export async function enqueue(owner, type, data, photo) {
   const key = owner + ':' + type + ':' + (data.id || data.rid)
-  const record = { key, owner, type, data, photo, at: Date.now(), attempts: 0 }
+  // WebKit may reject Blob or File values in IndexedDB. Supabase Storage also accepts raw bytes.
+  const storedPhoto = photo instanceof Blob ? await photo.arrayBuffer() : photo
+  const record = { key, owner, type, data, photo: storedPhoto, at: Date.now(), attempts: 0 }
   const d = await db()
   await d.put('actions', record)
   return record

@@ -5,6 +5,8 @@ import { Point } from './Markers'
 import { cluster } from './pins'
 import { useEffect, useRef, useState } from 'react'
 import { xy, viewportFor } from './geo'
+import { WalkPin } from './Walk'
+import { useTranslation } from 'react-i18next'
 const theme = getComputedStyle(document.documentElement)
 const color = (key) => theme.getPropertyValue('--' + key).trim()
 const dem = {
@@ -16,7 +18,20 @@ const dem = {
   attribution: 'AWS Terrain Tiles',
 }
 const geo = (geometry, properties = {}) => ({ type: 'Feature', geometry, properties })
-export default function Map3D({ track, layers, pins, reports, pick, focus, onReport, fallback }) {
+export default function Map3D({
+  track,
+  layers,
+  pins,
+  reports,
+  pick,
+  focus,
+  onReport,
+  fallback,
+  walkPosition,
+  followWalk,
+  onWalkDrag,
+}) {
+  const { t } = useTranslation()
   const map = useRef()
   const [mounted, ready] = useState(false)
   useEffect(() => {
@@ -30,6 +45,15 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
   useEffect(() => {
     if (focus) map.current?.easeTo({ center: xy(focus), duration: 500 })
   }, [focus, mounted])
+  useEffect(() => {
+    if (!mounted || !walkPosition || !followWalk) return
+    const current = map.current
+    current.easeTo({
+      center: xy(walkPosition),
+      zoom: Math.max(current.getZoom(), 15),
+      duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350,
+    })
+  }, [mounted, walkPosition, followWalk])
   useEffect(() => {
     const timer = setTimeout(() => {
       if (!map.current?.getMap().isStyleLoaded() && !map.current?.getStyle()?.layers?.length) fallback()
@@ -58,7 +82,7 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
       m.off('move', layout)
       m.off('idle', layout)
     }
-  }, [reports, pins, mounted])
+  }, [reports, pins, mounted, walkPosition])
   const dots = reports.filter((p) => layers.coverage || !['offline', 'signal'].includes(p.kind))
   const data = {
     type: 'FeatureCollection',
@@ -82,6 +106,7 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
         if (/webgl|context creation/i.test(e.error?.message || '')) fallback()
       }}
       onMoveEnd={(e) => update({ ...e.viewState })}
+      onDragStart={onWalkDrag}
       onResize={(e) => update({ zoom: e.target.getZoom(), pitch: e.target.getPitch() })}
       onLoad={(e) => {
         ready(true)
@@ -153,6 +178,15 @@ export default function Map3D({ track, layers, pins, reports, pick, focus, onRep
       <Source type="geojson" data={data}>
         <Layer id="heat" type="heatmap" layout={{ visibility: layers.heat ? 'visible' : 'none' }} />
       </Source>
+      {walkPosition && (
+        <Marker longitude={walkPosition.lon} latitude={walkPosition.lat} style={{ zIndex: 7 }}>
+          <span role="img" aria-label={t('walkHere')}>
+            <WalkPin
+              heading={walkPosition.heading == null ? null : walkPosition.heading - (camera.bearing || 0)}
+            />
+          </span>
+        </Marker>
+      )}
       {cluster(
         [
           ...(layers.hazards ? dots : []),

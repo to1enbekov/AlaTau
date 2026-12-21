@@ -120,7 +120,12 @@ export async function submit(type, data, photo) {
   set({ queue: await pending(owner) })
   if (navigator.onLine) await retry()
   const left = (await pending(owner)).find((x) => x.key === record.key)
-  if (!left) return 'posted'
+  if (!left) {
+    if (type !== 'report') return 'posted'
+    const report = get().reports.find((row) => row.id === data.id)
+    if (report?.status === 'review' || (!report && photo)) return 'reportQueuedForReview'
+    return 'reportAccepted'
+  }
   if (left.failed) throw Error(left.failed)
   navigator.serviceWorker?.ready.then((sw) => sw.sync?.register('trail-outbox')).catch(() => {})
   return 'pending'

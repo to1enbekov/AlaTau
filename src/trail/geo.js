@@ -7,10 +7,10 @@ export function distance(a, b) {
     Math.sin(((v - y) * r) / 2) ** 2 + Math.cos(y * r) * Math.cos(v * r) * Math.sin(((u - x) * r) / 2) ** 2
   return 12742000 * Math.asin(Math.min(1, Math.sqrt(h)))
 }
-export function trailDistance(p, track) {
+function closestSegment(p, track) {
   const [lon, lat] = xy(p),
     k = Math.cos((lat * Math.PI) / 180)
-  let min = Infinity
+  let best = { meters: Infinity, index: 0, fraction: 0 }
   for (let i = 1; i < track.length; i++) {
     const [x, y] = track[i - 1],
       dx = (track[i][0] - x) * k,
@@ -18,9 +18,20 @@ export function trailDistance(p, track) {
     const u = (lon - x) * k,
       v = lat - y,
       t = Math.min(1, Math.max(0, (u * dx + v * dy) / (dx * dx + dy * dy || 1)))
-    min = Math.min(min, Math.hypot(u - t * dx, v - t * dy) * 111195)
+    const meters = Math.hypot(u - t * dx, v - t * dy) * 111195
+    if (meters < best.meters) best = { meters, index: i, fraction: t }
   }
-  return min
+  return best
+}
+export function trailDistance(p, track) {
+  return closestSegment(p, track).meters
+}
+export function trailProgress(p, track) {
+  const { meters, index, fraction } = closestSegment(p, track)
+  if (!index) return { meters, remaining: Infinity }
+  let remaining = (1 - fraction) * distance(track[index - 1], track[index])
+  for (let i = index + 1; i < track.length; i++) remaining += distance(track[i - 1], track[i])
+  return { meters, remaining }
 }
 export const bounds = [77.046, 43.119, 77.147, 43.185]
 export const projection = ([x, y]) => [((x - bounds[0]) / 0.101) * 1000, ((bounds[3] - y) / 0.066) * 900]

@@ -31,3 +31,13 @@ it('retains server rejections and orders cancellation after SOS', async () => {
   expect(calls).toEqual(['sos_events'])
   expect((await pending('c'))[0].failed).toBe('denied')
 })
+it('stores a report photo as bytes and sends those bytes from the queue', async () => {
+  const bytes = Uint8Array.of(0xff, 0xd8, 0xff, 0xd9)
+  await enqueue('photo-author', 'report', { id: 'photo-report' }, new Blob([bytes], { type: 'image/jpeg' }))
+  const [stored] = await pending('photo-author')
+  expect(stored.photo).toBeInstanceOf(ArrayBuffer)
+  await drain('photo-author', async (row) => {
+    expect(new Uint8Array(row.photo)).toEqual(bytes)
+  })
+  expect(await pending('photo-author')).toHaveLength(0)
+})

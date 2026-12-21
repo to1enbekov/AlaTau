@@ -1,6 +1,7 @@
 import { active } from './hazards'
 import { measure, number } from '../trail/format'
 import { lazy, Suspense, useState, useEffect, useCallback } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Wifi,
   WifiOff,
@@ -19,6 +20,8 @@ import { people } from './pins'
 import Reports from './Reports'
 import Topo from './Topo'
 import Sheet from './Sheet'
+import { WalkStatus } from './Walk'
+import { useWalk } from './useWalk'
 import './map.css'
 import { usePlan } from './usePlan'
 function Weather() {
@@ -37,10 +40,31 @@ const Map3D = lazy(() => import('./Map3D'))
 export default function MapPage() {
   const s = useTrail(),
     { t } = useTranslation(),
-    track = byId(s.trackId)
+    [params, setParams] = useSearchParams()
+  const routeId = params.get('walk')
+  const walkId = !s.demo && tracks.some((r) => r.id === routeId) ? routeId : null
+  const track = byId(walkId || s.trackId)
+  const walking = useWalk(walkId)
+  const walkPosition = walkId ? walking?.position : null
+  const [pausedFor, pause] = useState(null)
+  const following = walkId !== pausedFor
+  function stopWalking() {
+    pause(null)
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        next.delete('walk')
+        return next
+      },
+      { replace: true },
+    )
+  }
+  useEffect(() => {
+    if (walkId && s.trackId !== walkId) selectTrack(walkId)
+  }, [walkId, s.trackId])
   const [sheet, show] = useState(''),
     [focus, center] = useState(null)
-  const reportId = new URLSearchParams(location.search).get('report')
+  const reportId = params.get('report')
   const linked = reportId && s.reports.find((p) => p.id === reportId && active(p, s.demoTime))
   const [layers, change] = useState({
     terrain: !!window.WebGL2RenderingContext,
@@ -62,18 +86,23 @@ export default function MapPage() {
     { ...onTrack(track, 0), label: t('startPin'), startPin: true },
     { ...onTrack(track, 1), label: track.title },
     ...people(s),
-    ...(s.gps && !s.demo ? [{ ...s.gps, label: 'GPS' }] : []),
+    ...(s.gps && !s.demo && !walkId ? [{ ...s.gps, label: 'GPS' }] : []),
   ]
   const reports = s.reports.filter((p) => active(p, s.demoTime))
   const props = {
     track,
-    layers,
+    layers: walkId ? { ...layers, routes: true } : layers,
     pins,
     reports: reports.map((r) => ({
       ...r,
       focused: r.id === reportId || (r.id === 'stone' && [2, 3].includes(s.stage)),
     })),
     focus: focus || linked || null,
+    walkPosition,
+    followWalk: following && !sheet,
+    onWalkDrag: () => {
+      if (walkId) pause(walkId)
+    },
     pick: (p) => {
       center(p)
       if (sheet === 'pick') show('placed')
@@ -113,6 +142,7 @@ export default function MapPage() {
         {sheet !== 'pick' && reports.some((p) => p.example) && (
           <small className="glass self-start rounded-xl px-3 py-2">{t('examples')}</small>
         )}
+        {walkId && sheet !== 'pick' && <WalkStatus track={track} reading={walking} stop={stopWalking} />}
         {linked && sheet !== 'pick' && (
           <button className="btn glass" style={{ pointerEvents: 'auto' }} onClick={() => show(linked)}>
             {t('viewReport')} · {linked.lat.toFixed(4)}, {linked.lon.toFixed(4)}
@@ -143,13 +173,21 @@ export default function MapPage() {
                 {layers.tilt ? '2D' : '3D'}
               </button>
             )}
-            <button
-              aria-label={t('GPS')}
-              className="icon glass self-end"
-              onClick={() => attempt(async () => center(await locate()))}
-            >
-              <LocateFixed />
-            </button>
+            {(!walkId || (layers.terrain && s.network)) && (
+              <button
+                aria-label={t(walkId ? 'walkCenter' : 'GPS')}
+                aria-pressed={walkId ? following : undefined}
+                className={'icon self-end ' + (walkId && following ? 'tint' : 'glass')}
+                onClick={() => {
+                  if (walkId) {
+                    center(null)
+                    pause(null)
+                  } else attempt(async () => center(await locate()))
+                }}
+              >
+                <LocateFixed />
+              </button>
+            )}
           </div>
         </div>
         <div className="row">
@@ -180,6 +218,7 @@ export default function MapPage() {
               className="btn"
               key={r.id}
               onClick={() => {
+                if (walkId) stopWalking()
                 selectTrack(r.id)
                 show('')
                 center(null)

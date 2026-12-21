@@ -110,6 +110,38 @@
 .mapPage .glass {
   background: var(--panel);
 }
+.walkPanel {
+  align-self: flex-start;
+  width: min(100%, 340px);
+  pointer-events: auto;
+  padding: 8px 8px 8px 14px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+.walkSummary {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.walkSummary small {
+  overflow-wrap: anywhere;
+}
+.walkPin {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-info);
+  color: var(--snow);
+  border: 2px solid var(--snow);
+  box-shadow: 0 2px 7px #00192460;
+  pointer-events: none;
+}
+.walkPin svg.lucide-navigation {
+  transform: rotate(calc(var(--bearing) - 45deg));
+  fill: currentColor;
+}
 .mapPage .maplibregl-ctrl-top-right {
   top: 84px;
   right: 12px;

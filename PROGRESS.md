@@ -109,3 +109,11 @@ Both email templates now contain one six-digit token and no link. The profile ca
 In an isolated local Supabase project with all 17 migrations, Mailpit received a registration code and a different sign-in code. Neither email contained a link. In Chromium at 390 × 844 the wrong code kept the user signed out. A valid code opened the same confirmed account after sign-out and reload. The two emails were local test messages only.
 
 Hosted Auth rejected the two template updates with HTTP 400 (entitlement_required) while using the default sender. The project owner must connect custom SMTP before the templates can be applied. R-01 remains partially met and T-03 remains open until actual external delivery and installed iOS PWA sign-in are verified. See docs/SETUP.md.
+
+## Walking route, 3D preview and report photos
+
+The route card can open a foreground GPS view of the selected OSM track. The view shows the user's location, the remaining track distance and the distance back to the track when the user strays. It needs no account and sends no location to the server. Moving the interactive map pauses GPS following. The offline map still shows the track and any position within its bounds. Turn instructions and automatic rerouting are outside this change.
+
+The recorded 3D flyover includes a walker following the route. On the reports screen, authors can see their own pending reviews. The public map still lists active reports only. Report photos are encoded as JPEG and stored in the outbox as bytes because WebKit rejected Blob writes during verification. A failed photo decode leaves the form available so the author can remove or replace the photo.
+
+Verification used isolated Supabase, Mailpit, mobile WebKit and Chromium with live map tiles. A photo report entered review, a plain report reached the public map and a guest could only see the public report. Simulated GPS was used to move along and away from the track. No production reports were created.

@@ -17,16 +17,23 @@ export async function refresh() {
   if (!db || !navigator.onLine) return
   const id = ++generation,
     values = {}
+  const current = () => id === generation && !get().demo && get().userId === s.userId
   const query = async (key, table, apply = (q) => q) => {
     values[key] = await unwrap(apply(db.from(table).select('*')))
+  }
+  async function reports() {
+    const rows = await unwrap(
+      db.from('hazard_reports').select('*').order('created_at', { ascending: false }).limit(300),
+    )
+    if (!s.userId) rows.push(...(await training(db)))
+    if (current()) set({ reports: rows })
   }
   await Promise.all([
     query('listings', 'hike_listings', (q) => q.order('starts_at').limit(80)),
     query('returns', 'hike_returns', (q) => q.order('returned_at', { ascending: false }).limit(12)),
-    query('reports', 'hazard_reports', (q) => q.order('created_at', { ascending: false }).limit(300)),
+    reports(),
     query('alerts', 'official_alerts', (q) => q.gt('expires_at', now())),
   ])
-  if (!s.userId) values.reports.push(...(await training(db)))
   if (s.userId) {
     await Promise.all([
       query('requests', 'hike_requests'),
@@ -71,7 +78,7 @@ export async function refresh() {
       values.messages.reverse()
     } else values.sharing = false
   }
-  if (id === generation && !get().demo && get().userId === s.userId) set({ ...values, updated: now() })
+  if (current()) set({ ...values, updated: now() })
 }
 export function invalidate() {
   generation++

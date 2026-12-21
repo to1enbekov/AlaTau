@@ -73,6 +73,34 @@ export const phrases = {
     'Белгі жіберу үшін жүйеге кіріңіз',
     'Sign in to submit a report',
   ],
+  reportAccepted: ['Отметка принята', 'Белгі қабылданды', 'Report received'],
+  reportQueuedForReview: [
+    'Отметка отправлена на проверку',
+    'Белгі тексеруге жіберілді',
+    'Report submitted for review',
+  ],
+  myReportsInReview: ['Мои отметки на проверке', 'Тексеріліп жатқан белгілерім', 'My reports under review'],
+  reportReviewHelp: [
+    'Модератор проверяет отметку. Она появится на общей карте после одобрения.',
+    'Белгіні модератор тексереді. Мақұлданған соң ол ортақ картада көрінеді.',
+    'A moderator will review this report. It will appear on the shared map once approved.',
+  ],
+  reportPhotoError: [
+    'Фото не удалось открыть. Выберите другое или отправьте отметку без фото.',
+    'Фото ашылмады. Басқа фото таңдаңыз немесе белгіні фотосыз жіберіңіз.',
+    'This photo could not be opened. Choose another or send the report without a photo.',
+  ],
+  reportRemovePhoto: ['Убрать фото', 'Фотоны алып тастау', 'Remove photo'],
+  reportRateLimit: [
+    'Лимит отметок исчерпан. Повторите через несколько минут.',
+    'Белгілер шегіне жеттіңіз. Бірнеше минуттан кейін қайталаңыз.',
+    'Report limit reached. Try again in a few minutes.',
+  ],
+  reportSendError: [
+    'Не удалось отправить отметку. Черновик сохранён в форме. Попробуйте ещё раз.',
+    'Белгі жіберілмеді. Жоба пішінде сақталды. Қайталап көріңіз.',
+    'Could not send the report. Your draft is still in the form. Try again.',
+  ],
   gpsFinding: ['Определяем местоположение…', 'Орныңызды анықтап жатырмыз…', 'Finding your location…'],
   gpsRetry: [
     'Включите геолокацию и повторите',
@@ -165,6 +193,19 @@ export const phrases = {
 
   fly: ['3D-пролёт', '3D шолу', '3D flyover'],
   playFlight: ['Начать пролёт', 'Шолуды бастау', 'Start flyover'],
+  walkStart: ['Пройти маршрут', 'Маршрутпен жүру', 'Hike this route'],
+  walkMode: ['Пеший маршрут', 'Жаяу маршрут', 'Walking route'],
+  walkStop: ['Завершить навигацию', 'Навигацияны аяқтау', 'End navigation'],
+  walkCenter: ['Следовать за GPS', 'GPS бойынша ілесу', 'Follow GPS'],
+  walkHere: ['Моё положение', 'Менің орным', 'My position'],
+  walkLowAccuracy: [
+    'Низкая точность GPS. Ждём уточнения.',
+    'GPS дәлдігі төмен. Нақты орынды күтіңіз.',
+    'Low GPS accuracy. Waiting for a better fix.',
+  ],
+  walkAway: ['До трека {{distance}}', 'Трекке дейін {{distance}}', '{{distance}} from the track'],
+  walkRemaining: ['До финиша {{distance}}', 'Мәреге дейін {{distance}}', '{{distance}} to the finish'],
+  walkArrived: ['Финиш рядом', 'Мәре жақын', 'Near the finish'],
   saveClip: ['Сохранить видео', 'Бейнені сақтау', 'Save video'],
   openVideo: ['Поделиться видео', 'Бейнемен бөлісу', 'Share video'],
   flightLimit: [

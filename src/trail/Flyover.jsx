@@ -7,6 +7,42 @@ import { xy } from './geo'
 import { download, share } from './sharing'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
+function flightHiker(background, foreground) {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 72
+  const ctx = canvas.getContext('2d')
+  ctx.scale(2, 2)
+  ctx.beginPath()
+  ctx.arc(18, 18, 16, 0, 2 * Math.PI)
+  ctx.fillStyle = background
+  ctx.fill()
+  ctx.lineWidth = 2
+  ctx.strokeStyle = foreground
+  ctx.stroke()
+  ctx.beginPath()
+  ctx.arc(21, 9.5, 2.6, 0, Math.PI * 2)
+  ctx.fillStyle = foreground
+  ctx.fill()
+  ctx.beginPath()
+  ctx.lineWidth = 2.4
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.moveTo(10, 19)
+  ctx.lineTo(16, 14)
+  ctx.lineTo(20, 14)
+  ctx.lineTo(23, 18)
+  ctx.lineTo(27, 19)
+  ctx.moveTo(19, 14)
+  ctx.lineTo(17, 21)
+  ctx.lineTo(12, 28)
+  ctx.moveTo(17, 21)
+  ctx.lineTo(22, 23)
+  ctx.lineTo(25, 28)
+  ctx.stroke()
+  return ctx.getImageData(0, 0, canvas.width, canvas.height)
+}
+const hikerPoint = (p) => ({ type: 'Point', coordinates: xy(p) })
+
 function capture(canvas, complete) {
   if (!canvas.captureStream || !window.MediaRecorder) return null
   const type = ['video/webm;codecs=vp8', 'video/mp4', 'video/webm'].find((t) =>
@@ -118,6 +154,20 @@ export default function Flyover({ track }) {
             source: 'line',
             paint: { 'line-color': color(k), 'line-width': width },
           })
+        map.addImage('flight-hiker', flightHiker(color('color-info'), color('snow')), { pixelRatio: 2 })
+        map.addSource('hiker-position', { type: 'geojson', data: hikerPoint(first) })
+        map.addLayer({
+          id: 'flight-hiker',
+          type: 'symbol',
+          source: 'hiker-position',
+          layout: {
+            'icon-image': 'flight-hiker',
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
+            'icon-pitch-alignment': 'viewport',
+          },
+        })
+        const hiker = map.getSource('hiker-position')
         flight.current = () => {
           let start,
             angle = map.getBearing()
@@ -140,6 +190,7 @@ export default function Flyover({ track }) {
                 onTrack(track, Math.min(1, progress + 0.08)),
               )
             angle += (((direction - angle + 540) % 360) - 180) * 0.08
+            hiker.setData(hikerPoint(here))
             map.jumpTo({ center: xy(here), bearing: angle, pitch: 43, zoom: 12.8, elevation: here.altitude })
             map.once('render', () => {
               if (!alive) return

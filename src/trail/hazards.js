@@ -44,14 +44,26 @@ export const active = (report, time = Date.now()) =>
   ['new', 'confirmed'].includes(report.status) && Date.parse(report.expires_at) > time
 export async function compress(file) {
   if (!file) return null
-  const img = await createImageBitmap(file)
-  const canvas = document.createElement('canvas'),
-    scale = Math.min(1, 1280 / Math.max(img.width, img.height))
-  canvas.width = img.width * scale
-  canvas.height = img.height * scale
-  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
-  img.close()
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(Error('JPEG'))), 'image/jpeg', 0.75),
-  )
+  let bitmap, url
+  try {
+    bitmap = await globalThis.createImageBitmap?.(file).catch(() => null)
+    let image = bitmap
+    if (!image) {
+      url = URL.createObjectURL(file)
+      image = new Image()
+      image.src = url
+      await image.decode()
+    }
+    const canvas = document.createElement('canvas')
+    const scale = Math.min(1, 1280 / Math.max(image.width, image.height))
+    canvas.width = Math.max(1, Math.round(image.width * scale))
+    canvas.height = Math.max(1, Math.round(image.height * scale))
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
+    return await new Promise((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(Error('JPEG'))), 'image/jpeg', 0.75),
+    )
+  } finally {
+    bitmap?.close()
+    if (url) URL.revokeObjectURL(url)
+  }
 }

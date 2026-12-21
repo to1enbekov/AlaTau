@@ -12,6 +12,7 @@ import VectorLabels from './VectorLabels'
 import { Point } from './Markers'
 import { cluster } from './pins'
 import { useTranslation } from 'react-i18next'
+import { WalkPin } from './Walk'
 export default function Topo({
   track,
   layers,
@@ -19,6 +20,7 @@ export default function Topo({
   reports = [],
   pick,
   focus,
+  walkPosition,
   onReport,
   full = false,
   online = navigator.onLine,
@@ -59,6 +61,7 @@ export default function Topo({
     [paths],
   )
   const dots = reports.filter((p) => layers.coverage || !['signal', 'offline'].includes(p.kind))
+  const gpsXY = walkPosition && projection(xy(walkPosition))
   return (
     <div className={fixed ? 'topo' : 'topo schematic'} ref={el}>
       {features.length > 0 && (
@@ -113,6 +116,16 @@ export default function Topo({
             <Point p={p} activate={(v) => (v.kind ? onReport?.(v) : pick?.(v))} />
           </div>
         ),
+      )}
+      {gpsXY && gpsXY.every((v, i) => v >= 0 && v <= [1000, 900][i]) && (
+        <span
+          className="anchor"
+          style={{ left: (gpsXY[0] * width) / 1000, top: (gpsXY[1] * height) / 900, zIndex: 7 }}
+          role="img"
+          aria-label={t('walkHere')}
+        >
+          <WalkPin heading={walkPosition.heading} />
+        </span>
       )}
       <span className="credit">
         {online

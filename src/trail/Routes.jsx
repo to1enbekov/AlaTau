@@ -6,7 +6,7 @@ import Offline from './Offline'
 import Guide from './Guide'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { MountainSnow, ArrowUpRight, Map, Pin } from 'lucide-react'
+import { MountainSnow, ArrowUpRight, Map, Pin, Footprints } from 'lucide-react'
 import { useTrail, remote, selectTrack, uid, attempt, unwrap } from './state'
 import { refresh } from './refresh'
 import { tracks } from './tracks'
@@ -102,6 +102,12 @@ export default function RoutesPage() {
         <small>
           {t('roundTrip')} · ≈ {measure(track.hours, 'h')}
         </small>
+        {!s.demo && (
+          <Link className="btn primary" to={'/app?walk=' + encodeURIComponent(track.id)}>
+            <Footprints size={20} />
+            {t('walkStart')}
+          </Link>
+        )}
         <button className="btn tint" aria-expanded={fly} onClick={() => show(!fly)}>
           {t('fly')}
         </button>

@@ -7,7 +7,7 @@ import { Camera, MapPin, LocateFixed } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Sheet from './Sheet'
 import { attempt, useTrail, locate, uid, remote, notify, now } from './state'
-import { levels, ttl, label, compress } from './hazards'
+import { levels, ttl, label, compress, active } from './hazards'
 import { submit } from './dispatch'
 import { distance, trailDistance } from './geo'
 import { byId } from './tracks'
@@ -18,7 +18,8 @@ function Form({ draft, update, close, pick }) {
   const s = useTrail(),
     guest = !!remote() && !s.userId
   const [position, fix] = useState(null),
-    [error, fail] = useState(''),
+    [gpsError, setGpsError] = useState(false),
+    [sendError, setSendError] = useState(''),
     [request, retry] = useState(0)
   useEffect(() => {
     if (guest) return
@@ -28,15 +29,16 @@ function Form({ draft, update, close, pick }) {
         if (live) fix(p)
       })
       .catch(() => {
-        if (live) fail(t('gpsRetry'))
+        if (live) setGpsError(true)
       })
     return () => {
       live = false
     }
-  }, [guest, request, t])
+  }, [guest, request])
   const change = (v) => update({ ...draft, ...v })
   async function send() {
     wait(true)
+    setSendError('')
     try {
       const gps = !s.demo && Date.now() - Date.parse(position.updated_at) < 30000 ? position : await locate(),
         p = point || gps
@@ -55,11 +57,19 @@ function Form({ draft, update, close, pick }) {
         altitude: p.altitude ?? (distant ? null : gps.altitude),
         created_at: now(),
       }
-      const result = await submit('report', data, await compress(file))
+      const photo = await compress(file).catch(() => {
+        throw Error('photoDecode')
+      })
+      const result = await submit('report', data, photo)
       close()
       notify(t(result))
     } catch (e) {
-      fail(e.message === t('gpsError') ? t('gpsRetry') : t('failed'))
+      if (e.message === t('gpsError')) {
+        setGpsError(true)
+        fix(null)
+      } else if (e.message === 'photoDecode') setSendError('reportPhotoError')
+      else if (/rate limit/i.test(e.message)) setSendError('reportRateLimit')
+      else setSendError('reportSendError')
     } finally {
       wait(false)
     }
@@ -75,8 +85,8 @@ function Form({ draft, update, close, pick }) {
               {t('login')}
             </Link>
           ) : (
-            <button className="btn primary" disabled={!kind || busy || !position || !!error} onClick={send}>
-              {busy ? '…' : error || t('send')}
+            <button className="btn primary" disabled={!kind || busy || !position || gpsError} onClick={send}>
+              {busy ? '…' : t('send')}
             </button>
           )}
         </div>
@@ -86,23 +96,24 @@ function Form({ draft, update, close, pick }) {
         <Link className="btn tint" to="/app/profile">
           {t('reportSign')}
         </Link>
-      ) : error ? (
+      ) : gpsError ? (
         <button
           className="btn tint"
           role="alert"
           onClick={() => {
-            fail('')
+            setGpsError(false)
             fix(null)
             retry(request + 1)
           }}
         >
-          {error}
+          {t('gpsRetry')}
         </button>
       ) : !position ? (
         <p role="status">{t('gpsFinding')}</p>
       ) : point && distance(position, point) > 500 ? (
         <strong>{t('remoteReport')}</strong>
       ) : null}
+      {sendError && <p role="alert">{t(sendError)}</p>}
       <div className="hazardGrid">
         {Object.keys(ttl).map((k) => (
           <button
@@ -160,6 +171,18 @@ function Form({ draft, update, close, pick }) {
           }}
         />
       </label>
+      {file && (
+        <button
+          className="btn"
+          type="button"
+          onClick={() => {
+            change({ file: null, photoAI: false })
+            setSendError('')
+          }}
+        >
+          {t('reportRemovePhoto')}
+        </button>
+      )}
       {file && remote() && (
         <label className="row">
           <input
@@ -220,6 +243,7 @@ export default function Reports({ sheet, show, focus, reports }) {
     const list = reports.filter((r) =>
       along ? trailDistance(r, byId(s.trackId).line) < 300 : !s.gps || distance(r, s.gps) < 5000,
     )
+    const reviews = s.reports.filter((r) => r.user_id === uid() && r.status === 'review')
     return (
       <Sheet title={t('hazards')} close={close}>
         <div className="row">
@@ -249,6 +273,17 @@ export default function Reports({ sheet, show, focus, reports }) {
             </small>
           </button>
         ))}
+        {!!reviews.length && (
+          <>
+            <h3>{t('myReportsInReview')}</h3>
+            {reviews.map((p) => (
+              <button className="btn spread" data-review-report={p.id} key={p.id} onClick={() => show(p)}>
+                {t(label(p.kind))}
+                <small>{dateTime(p.created_at)}</small>
+              </button>
+            ))}
+          </>
+        )}
       </Sheet>
     )
   }
@@ -259,6 +294,7 @@ export default function Reports({ sheet, show, focus, reports }) {
       <b>
         {t(levels[p.severity - 1])} · {t(p.status)}
       </b>
+      {p.status === 'review' && <p>{t('reportReviewHelp')}</p>}
       {p.example && (
         <small>
           {t('example')} · ✓ {p.votes.length}
@@ -275,6 +311,7 @@ export default function Reports({ sheet, show, focus, reports }) {
         uid() !== p.user_id &&
         !p.voted &&
         !p.moderated &&
+        active(p, s.demo ? s.demoTime : undefined) &&
         [true, false].map((yes) => (
           <button
             className="btn"
