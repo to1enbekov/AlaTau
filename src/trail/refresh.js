@@ -23,7 +23,7 @@ export async function refresh() {
   }
   async function reports() {
     const rows = await unwrap(
-      db.from('hazard_reports').select('*').order('created_at', { ascending: false }).limit(300),
+      db.from('hazard_reports').select('*,mine').order('created_at', { ascending: false }).limit(300),
     )
     if (!s.userId) rows.push(...(await training(db)))
     if (current()) set({ reports: rows })
@@ -49,6 +49,7 @@ export async function refresh() {
     values.profile = { ...values.prefs[0], score: values.scores[0]?.score ?? 50 }
     values.medical = values.cards.find((x) => x.user_id === s.userId) || {}
     if (values.role) {
+      values.authors = await unwrap(db.rpc('active_authors'))
       values.allGroups = values.groups
       const ids = await unwrap(db.from('group_members').select('group_id').eq('user_id', s.userId))
       values.groups = values.groups.filter((g) => ids.some((i) => i.group_id === g.id))
@@ -63,6 +64,7 @@ export async function refresh() {
       points: [],
       checks: [],
       invite: null,
+      watch: null,
     })
     if (group) {
       const q = (x) => x.eq('group_id', group.id)
@@ -73,8 +75,10 @@ export async function refresh() {
         query('points', 'group_checkpoints', q),
         query('checks', 'checkins', q),
         query('invites', 'group_invites', q),
+        query('watches', 'hike_watch', q),
       ])
       values.invite = values.invites[0]?.token
+      values.watch = values.watches[0]?.token || null
       values.messages.reverse()
     } else values.sharing = false
   }

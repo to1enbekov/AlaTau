@@ -16,6 +16,7 @@ export async function changeGroup(id) {
     messages: [],
     points: [],
     invite: null,
+    watch: null,
     sharing: false,
   })
   await refresh()

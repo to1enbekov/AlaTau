@@ -1,7 +1,7 @@
 import { thumbnail } from './photos'
 import { updateLocal } from './local'
 import { drain, enqueue, pending, remove } from './outbox'
-import { get, set, remote, uid, unwrap, now } from './state'
+import { get, set, remote, uid, unwrap, now, isMine } from './state'
 import { refresh } from './refresh'
 import { assessment, reputation, ttl } from './hazards'
 import i18n from '../i18n'
@@ -24,7 +24,7 @@ function localChange(s, type, data, photo) {
   }
   if (type === 'vote') {
     const r = s.reports.find((r) => r.id === data.rid)
-    if (r.user_id === uid() || r.voted) throw Error(i18n.t('alreadyVoted'))
+    if (isMine(r) || r.voted) throw Error(i18n.t('alreadyVoted'))
     const votes = [...(r.votes || []), { present: data.yes, trust: 50 }]
     const status = assessment(votes, r.status)
     return {
@@ -41,7 +41,7 @@ export async function deliver(type, data, photo) {
   if (type === 'report') {
     const payload = { ...data }
     if (photo) {
-      payload.photo = uid() + '/' + data.id + '.jpg'
+      payload.photo = 'r/' + data.id + '.jpg'
       const { error } = await db.storage
         .from('hazards')
         .upload(payload.photo, photo, { contentType: 'image/jpeg' })

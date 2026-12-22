@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { lazy, Suspense, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 const Landing = lazy(() => import('./pages/LandingPage'))
+const Watch = lazy(() => import('./pages/WatchPage'))
 const Shell = lazy(() => import('./Shell'))
 export default function App() {
   const { pathname } = useLocation()
@@ -24,6 +25,7 @@ export default function App() {
       '/booking-history': 'bookings',
       '/notifications': 'notifications',
       '/seller': 'services',
+      '/watch': 'watchTitle',
     }
     document.title = 'AlaTau · ' + t(pages[pathname] || 'routes')
   }, [pathname, t])
@@ -35,7 +37,7 @@ export default function App() {
         </div>
       }
     >
-      {pathname === '/' ? <Landing /> : <Shell />}
+      {pathname === '/' ? <Landing /> : pathname === '/watch' ? <Watch /> : <Shell />}
     </Suspense>
   )
 }

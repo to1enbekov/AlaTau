@@ -1,4 +1,5 @@
 // Прогоняет supabase/tests/*.sql в локальной базе. Каждый файл сам откатывает свои данные.
+// Нужна база без отчётов и групп: миграции и seed.sql.
 // Имя контейнера можно передать аргументом: node scripts/db-test.mjs supabase_db_other
 import { spawnSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'

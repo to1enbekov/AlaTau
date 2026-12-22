@@ -28,6 +28,7 @@ const all = {
   notifications: '/notifications',
   bookings: '/booking-history',
   seller: '/seller',
+  watch: '/watch',
   builder: '/trip-builder/furmanov',
 }
 const inDemo = ['map', 'group', 'sos', 'routes', 'conditions', 'profile', 'admin']

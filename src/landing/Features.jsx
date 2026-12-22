@@ -3,6 +3,7 @@ import {
   BookOpenText,
   Clock3,
   Flag,
+  HeartHandshake,
   MapPinPlus,
   MessageSquareText,
   Radio,
@@ -13,7 +14,7 @@ import {
 import Phone from './Phone'
 const features = [
   { key: 'crowdsourcing', image: 'map', tone: 'green', icons: [MapPinPlus, ThumbsUp, Clock3] },
-  { key: 'coordination', image: 'group', tone: 'blue', icons: [UsersRound, Flag, Timer] },
+  { key: 'coordination', image: 'group', tone: 'blue', icons: [UsersRound, Flag, Timer, HeartHandshake] },
   { key: 'sos', image: 'sos', tone: 'red', icons: [Radio, MessageSquareText, BookOpenText] },
 ]
 export default function Features() {

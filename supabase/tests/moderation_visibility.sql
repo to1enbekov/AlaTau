@@ -14,9 +14,10 @@ declare
 begin
   insert into auth.users(id) values (author_id), (moderator_id);
   insert into public.moderators(user_id) values (moderator_id);
-  insert into public.hazard_reports(id, user_id, kind, severity, lon, lat, description, status, expires_at)
-    values (target, author_id, 'ice', 1, 10, 20, 'T-26', 'review', now() + interval '1 hour'),
-           (control_id, author_id, 'ice', 1, 10, 20, 'T-26', 'new', now() + interval '1 hour');
+  insert into public.hazard_reports(id, kind, severity, lon, lat, description, status, expires_at)
+    values (target, 'ice', 1, 10, 20, 'T-26', 'review', now() + interval '1 hour'),
+           (control_id, 'ice', 1, 10, 20, 'T-26', 'new', now() + interval '1 hour');
+  insert into public.report_authors(report_id, user_id) values (target, author_id), (control_id, author_id);
 
   perform set_config('request.jwt.claim.sub', '', true);
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);

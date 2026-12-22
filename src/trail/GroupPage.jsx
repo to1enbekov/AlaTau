@@ -1,15 +1,17 @@
 import { LeaderBoard } from './Community'
 import { Members, Checkpoints } from './Members'
 import { Picker } from './Widgets'
+import { List, Row } from '../ui/List'
 import { people } from './pins'
 import Topo from './Topo'
 import './map.css'
 import { dateTime, measure } from './format'
 import { Setup, Chat, HikeSheet } from './HikeForms'
+import WatchSheet from './WatchSheet'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
-import { UsersRound, MapPin, FileText, Link2 } from 'lucide-react'
+import { UsersRound, MapPin, FileText, HeartHandshake, Link2 } from 'lucide-react'
 import { useTrail, uid, attempt, now, demoMode, remote, notify } from './state'
 import { changeGroup, current, gear, updateGroup, removeMember } from './groups'
 import { byId } from './tracks'
@@ -111,19 +113,16 @@ export default function GroupPage() {
         </b>
         {!s.demo && new Date(g.deadline) < new Date() && <p className="danger">{t('late')}</p>}
         {!remote() && <small>{t(s.demo ? 'demoOnly' : 'guest')}</small>}
-        <div className="row">
-          {leader && !s.demo && (
-            <button className="btn tint grow" onClick={() => show('invite')}>
-              <Link2 />
-              {t('invite')}
-            </button>
-          )}
-          <button className="btn grow" onClick={() => show('card')}>
-            <FileText />
-            {t('card')}
-          </button>
-        </div>
       </div>
+      <List>
+        {leader && !s.demo && (
+          <Row icon={Link2} tone="green" title={t('invite')} onClick={() => show('invite')} />
+        )}
+        {(remote() || s.demo) && (
+          <Row icon={HeartHandshake} tone="red" title={t('watchLink')} onClick={() => show('watch')} />
+        )}
+        <Row icon={FileText} tone="blue" title={t('card')} onClick={() => show('card')} />
+      </List>
       <Members g={g} leader={leader} />
       <Checkpoints g={g} />
       <section className="panel stack">
@@ -178,7 +177,8 @@ export default function GroupPage() {
           {t('leaveGroup')}
         </button>
       )}
-      {sheet && <HikeSheet g={g} mode={sheet} close={() => show('')} />}
+      {sheet === 'watch' && <WatchSheet g={g} close={() => show('')} />}
+      {['invite', 'card'].includes(sheet) && <HikeSheet g={g} mode={sheet} close={() => show('')} />}
     </main>
   )
 }

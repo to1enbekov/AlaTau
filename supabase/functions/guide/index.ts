@@ -12,10 +12,13 @@ Deno.serve(async (req) => {
     const db = admin(), moderate = mode === "moderate";
     let data = JSON.stringify({ question, context }).slice(0, 5500), photo = "";
     if (moderate) {
+      const { data: own } = await db.from("report_authors").select("report_id")
+        .eq("report_id", report).eq("user_id", user.id).maybeSingle();
+      if (!own) return json({}, 403);
       const { data: r } = await db.from("hazard_reports").select("*").eq(
         "id",
         report,
-      ).eq("user_id", user.id).single();
+      ).single();
       if (!r) return json({}, 403);
       data = JSON.stringify({ id: r.id, kind: r.kind, text: r.description });
       photo = r.photo;
@@ -86,7 +89,7 @@ Deno.serve(async (req) => {
       await db.from("hazard_reports").update({ review_hint: answer }).eq(
         "id",
         report,
-      ).eq("user_id", user.id).eq("status", "review");
+      ).eq("status", "review");
     }
     return json({ answer });
   } catch {

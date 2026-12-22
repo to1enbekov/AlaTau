@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { UserRound } from 'lucide-react'
 import NavBar from '../ui/NavBar'
+import DeleteAccount from '../trail/DeleteAccount'
 import { useAuth } from '../context/AuthContext'
 import { updateProfile } from '../services/user'
 import { notify, attempt } from '../trail/state'
@@ -33,24 +34,27 @@ export default function SettingsPage() {
     <main className="page stack">
       <NavBar title={t('editProfile')} />
       {user ? (
-        <form
-          className="panel stack"
-          onSubmit={(e) => {
-            e.preventDefault()
-            attempt(() => save(e.currentTarget))
-          }}
-        >
-          {fields.map(([name, label, props]) => (
-            <label className="stack" key={name}>
-              {marketText(label)}
-              <input name={name} maxLength={80} defaultValue={user[name] || ''} {...props} />
-            </label>
-          ))}
-          <small>{t('publicName')}</small>
-          <button className="btn primary" disabled={saving}>
-            {saving ? marketText('Сохранение...') : marketText('Сохранить')}
-          </button>
-        </form>
+        <>
+          <form
+            className="panel stack"
+            onSubmit={(e) => {
+              e.preventDefault()
+              attempt(() => save(e.currentTarget))
+            }}
+          >
+            {fields.map(([name, label, props]) => (
+              <label className="stack" key={name}>
+                {marketText(label)}
+                <input name={name} maxLength={80} defaultValue={user[name] || ''} {...props} />
+              </label>
+            ))}
+            <small>{t('publicName')}</small>
+            <button className="btn primary" disabled={saving}>
+              {saving ? marketText('Сохранение...') : marketText('Сохранить')}
+            </button>
+          </form>
+          <DeleteAccount />
+        </>
       ) : (
         <div className="empty">
           <UserRound size={44} strokeWidth={1.4} />

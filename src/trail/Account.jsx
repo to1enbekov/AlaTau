@@ -2,11 +2,11 @@ import { Segments } from './Widgets'
 import { Bell, HeartPulse, LogOut, Phone, Star } from 'lucide-react'
 import { List, Row, Fold } from '../ui/List'
 import { appOrigin } from './links'
-import { native, deadlines } from './native'
+import { native } from './native'
+import { logout } from './session'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
-import { purge } from './outbox'
 import { useTrail, remote, attempt, unwrap, notify, uid } from './state'
 import { refresh } from './refresh'
 function Notifications() {
@@ -86,19 +86,6 @@ function Notifications() {
       onClick={() => attempt(toggle)}
     />
   )
-}
-async function logout() {
-  const db = remote()
-  const reg = await navigator.serviceWorker?.getRegistration()
-  const sub = await reg?.pushManager?.getSubscription()
-  if (sub) {
-    await unwrap(db.from('push_subscriptions').delete().eq('endpoint', sub.endpoint))
-    await sub.unsubscribe()
-  }
-  await deadlines([])
-  await purge(uid())
-  await db.auth.signOut()
-  location.replace('/')
 }
 export function Logout() {
   const { t } = useTranslation()

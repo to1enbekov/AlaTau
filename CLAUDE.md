@@ -33,6 +33,7 @@
 - Компонент до 250 строк. Запросы к базе отдельно от разметки.
 - Новая таблица: RLS, явные `grant` на нужные столбцы и тест в `supabase/tests`. Одной RLS мало: Supabase по умолчанию даёт все права.
 - Старые миграции не менять. Изменение базы — новый файл.
+- Публичные таблицы не хранят автора. Свой отчёт определять через `isMine` из `src/trail/state.js`.
 - Геолокацию видит только группа и только в активном походе.
 - Новый внешний адрес добавить в `Content-Security-Policy` в `vercel.json`, иначе браузер его заблокирует.
 - Секреты только в Supabase. В клиенте лишь `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY`.
@@ -41,4 +42,4 @@
 ## Выпуск
 
 Работа идёт в отдельной ветке, затем в `diploma` и `main`. Слияние сайт **не** публикует. Публикация: `npx vercel deploy --prod --yes --scope to1enbekovs-projects`. Тег `v*` собирает APK.
-Миграции применяются **до** публикации сайта: `npx supabase db push --remote --dry-run`, затем без `--dry-run`. Без `--remote` команда идёт в локальную базу. Порядок выпуска APK: поднять `version` в `package.json` и `release` в `src/landing/Install.jsx`, отправить тег, дождаться релиза, затем опубликовать сайт.
+Миграции применяются **до** публикации сайта: `npx supabase db push --remote --dry-run`, затем без `--dry-run`. Сразу после миграции выложить изменённые функции: `npx supabase functions deploy <имя> --use-api --project-ref ercvcitjddmiwrwmydnm`. Без `--remote` команда идёт в локальную базу. Порядок выпуска APK: поднять `version` в `package.json` и `release` в `src/landing/Install.jsx`, отправить тег, дождаться релиза, затем опубликовать сайт.

@@ -92,7 +92,7 @@ VITE_SUPABASE_ANON_KEY=<публичный ключ>
 npx --yes web-push generate-vapid-keys
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 npx --yes supabase@3.7.0 secrets set --remote=$ref --env-file .env.edge
-npx --yes supabase@3.7.0 functions deploy guide notify weather --remote=$ref --use-api
+npx --yes supabase@3.7.0 functions deploy account guide notify weather --remote=$ref --use-api
 ```
 
 Функция guide проверяет пользователя через Auth. POST notify требует x-cron-secret. GET notify выдаёт только публичный ключ подписки.

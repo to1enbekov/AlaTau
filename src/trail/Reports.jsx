@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { Camera, MapPin, LocateFixed } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Sheet from './Sheet'
-import { attempt, useTrail, locate, uid, remote, notify, now } from './state'
+import { attempt, useTrail, locate, isMine, remote, notify, now } from './state'
 import { levels, ttl, label, compress, active } from './hazards'
 import { submit } from './dispatch'
 import { distance, trailDistance } from './geo'
@@ -243,7 +243,7 @@ export default function Reports({ sheet, show, focus, reports }) {
     const list = reports.filter((r) =>
       along ? trailDistance(r, byId(s.trackId).line) < 300 : !s.gps || distance(r, s.gps) < 5000,
     )
-    const reviews = s.reports.filter((r) => r.user_id === uid() && r.status === 'review')
+    const reviews = s.reports.filter((r) => isMine(r) && r.status === 'review')
     return (
       <Sheet title={t('hazards')} close={close}>
         <div className="row">
@@ -308,7 +308,7 @@ export default function Reports({ sheet, show, focus, reports }) {
         {p.altitude != null ? measure(p.altitude) : ''}
       </small>
       {(!p.example || s.demo) &&
-        uid() !== p.user_id &&
+        !isMine(p) &&
         !p.voted &&
         !p.moderated &&
         active(p, s.demo ? s.demoTime : undefined) &&

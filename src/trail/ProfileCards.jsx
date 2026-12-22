@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HeartPulse, Phone, Medal, Sun, Gauge, MountainSnow } from 'lucide-react'
-import { useTrail, uid, attempt, notify } from './state'
+import { useTrail, uid, isMine, attempt, notify } from './state'
 import { updateLocal } from './local'
 import { measure, dateOnly } from './format'
 import { Avatar } from './Markers'
@@ -22,7 +22,7 @@ export function Person({ user, accountLabel }) {
   const score = s.profile.score ?? 50
   const hikes = finished(s)
   const total = (field) => hikes.reduce((v, h) => v + byId(h.track)[field], 0)
-  const count = s.reports.filter((p) => p.user_id === uid() && p.status === 'confirmed').length
+  const count = s.reports.filter((p) => isMine(p) && p.status === 'confirmed').length
   return (
     <section className="panel stack">
       <div className="row person">

@@ -150,41 +150,6 @@
   width: 44px;
   height: 44px;
 }
-.sheet {
-  margin: auto auto 0;
-  width: min(100%, 600px);
-  max-width: 100%;
-  color: var(--color-text);
-  max-height: 88dvh;
-  padding: 0 20px calc(28px + env(safe-area-inset-bottom));
-  border-radius: 28px 28px 0 0;
-  overscroll-behavior: contain;
-}
-.sheet[open] {
-  animation: slide 0.32s cubic-bezier(0.2, 0.8, 0.3, 1.1);
-}
-.sheet::backdrop {
-  background: #061e2080;
-}
-.sheet header {
-  touch-action: none;
-  padding: 18px 0;
-}
-.sheet header:before {
-  content: '';
-  width: 42px;
-  height: 5px;
-  background: var(--muted);
-  border-radius: 4px;
-  position: absolute;
-  left: calc(50% - 21px);
-  top: 7px;
-}
-@keyframes slide {
-  from {
-    transform: translateY(50%);
-  }
-}
 .toggle {
   min-height: 45px;
 }
@@ -501,28 +466,6 @@ input[type='checkbox'] {
   z-index: 8;
   top: calc(var(--top) + 56px);
   max-width: calc(100% - 78px);
-}
-
-.sheet.sheetFixed[open] {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding-bottom: 0;
-  background: var(--color-card);
-}
-.sheet.sheetFixed > .stack {
-  min-height: 0;
-  overflow-y: auto;
-  padding: 4px 2px 14px;
-  overscroll-behavior: contain;
-}
-.sheet.sheetFixed .stickySend {
-  position: static;
-  flex-shrink: 0;
-  padding-bottom: max(env(safe-area-inset-bottom), 14px);
-}
-.sheet.sheetFixed header {
-  flex-shrink: 0;
 }
 
 /* The licence line sits on its own strip between the buttons and the tab bar. */

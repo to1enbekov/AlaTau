@@ -45,6 +45,8 @@ export function useTrail() {
 }
 export const remote = () => (db && !state.demo ? db : null)
 export const uid = () => (state.demo ? 'me' : state.userId || 'local')
+// The server marks the author's own reports. Local and demo rows still carry the id.
+export const isMine = (report) => report.mine ?? report.user_id === uid()
 export const now = () => new Date(state.demo && state.demoTime ? state.demoTime : Date.now()).toISOString()
 export function selectTrack(trackId) {
   localStorage.setItem('track', trackId)

@@ -44,7 +44,9 @@ try {
   channel = b.db.channel('thesis-' + randomUUID())
   for (const table of ['hazard_reports', 'live_locations', 'sos_events'])
     channel.on('postgres_changes', { event: '*', schema: 'public', table }, (p) => {
-      if (p.new?.user_id === a.id) events.push({ table, row: p.new, at: clock() })
+      // Reports carry no author. They are isolated above and matched by id below.
+      if (table === 'hazard_reports' || p.new?.user_id === a.id)
+        events.push({ table, row: p.new, at: clock() })
     })
   await new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(Error('Realtime timeout')), 18000)
@@ -133,7 +135,8 @@ try {
   for (const k of kinds) writeFileSync(file(k), 'trial,utc_end,latency_ms,success\n')
   for (let batch = 0; batch < 6; batch++) {
     const polls = []
-    const pollingQuery = () => query(b.db.from('hazard_reports').select('id').eq('user_id', a.id))
+    const pollingQuery = () =>
+      query(b.db.from('hazard_reports').select('id').eq('kind', 'signal').eq('lat', 43.31))
     const epoch = clock()
     await pollingQuery()
     const tick = (async () => {

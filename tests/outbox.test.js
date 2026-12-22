@@ -1,6 +1,16 @@
 import 'fake-indexeddb/auto'
 import { it, expect } from 'vitest'
-import { pending, drain, enqueue, refused } from '../src/trail/outbox'
+import {
+  pending,
+  drain,
+  enqueue,
+  refused,
+  forget,
+  saveSnapshot,
+  loadSnapshot,
+  savePackage,
+  packageFor,
+} from '../src/trail/outbox'
 it('isolates accounts, retries with backoff and never duplicates a successful send', async () => {
   await enqueue('a', 'checkins', { id: 'a' })
   await enqueue('b', 'group_messages', { id: 'b' })
@@ -68,4 +78,22 @@ it('separates a refusal from a temporary failure', () => {
   expect(refused({ statusCode: '413' })).toBe(true)
   expect(refused({ code: 'P0001', message: 'rate limit' }, 'report')).toBe(true)
   expect(refused({ code: 'P0001', message: 'rate limit' }, 'group_messages')).toBe(false)
+})
+it('forgets a deleted account and keeps everyone else', async () => {
+  for (const owner of ['gone', 'gone2']) {
+    await enqueue(owner, 'report', { id: 'r' })
+    await saveSnapshot(owner, { owner })
+    await saveSnapshot('record:' + owner, { owner })
+    await savePackage(owner + ':furmanov', { owner })
+  }
+  await forget('gone')
+  for (const [owner, left] of [
+    ['gone', false],
+    ['gone2', true],
+  ]) {
+    expect((await pending(owner)).length).toBe(Number(left))
+    expect(!!(await loadSnapshot(owner))).toBe(left)
+    expect(!!(await loadSnapshot('record:' + owner))).toBe(left)
+    expect(!!(await packageFor(owner + ':furmanov'))).toBe(left)
+  }
 })

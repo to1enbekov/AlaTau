@@ -12,6 +12,15 @@ function db() {
 export const saveSnapshot = async (key, data) => (await db()).put('snapshots', data, key)
 export const loadSnapshot = async (key) => (await db()).get('snapshots', key)
 export const purge = async (key) => (await db()).delete('snapshots', key)
+// Everything this device keeps for a deleted account.
+export async function forget(owner) {
+  const d = await db()
+  await Promise.all([d.delete('snapshots', owner), d.delete('snapshots', 'record:' + owner)])
+  for (const store of ['actions', 'packages'])
+    for (const key of await d.getAllKeys(store)) if (key.startsWith(owner + ':')) await d.delete(store, key)
+  const saved = (await globalThis.caches?.keys()) || []
+  await Promise.all(saved.filter((k) => k.startsWith('trail-' + owner + ':')).map((k) => caches.delete(k)))
+}
 export const packageFor = async (key) => (await db()).get('packages', key)
 export const savePackage = async (key, pack) => (await db()).put('packages', pack, key)
 export const removePackage = async (key) => (await db()).delete('packages', key)

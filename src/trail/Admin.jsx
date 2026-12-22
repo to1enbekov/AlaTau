@@ -196,7 +196,7 @@ export default function Admin() {
         {t('stats')} · {reports.length}
       </h2>
       <p>
-        {t('activeUsers')} · {new Set(reports.map((r) => r.user_id)).size}
+        {t('activeUsers')} · {s.demo ? new Set(reports.map((r) => r.user_id)).size : (s.authors ?? '—')}
       </p>
       <p>
         {t('confirmTime')} · {isFinite(mean) ? measure(Math.round(mean / 60000), 'min') : '—'}

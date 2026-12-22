@@ -81,7 +81,8 @@ flowchart LR
 erDiagram
   USERS ||--o| MODERATORS : role
   USERS ||--o| USER_REPUTATION : score
-  USERS ||--o{ HAZARD_REPORTS : submits
+  USERS ||--o{ REPORT_AUTHORS : submits
+  HAZARD_REPORTS ||--o| REPORT_AUTHORS : private
   HAZARD_TYPES ||--o{ HAZARD_REPORTS : lifetime
   HAZARD_REPORTS ||--o{ HAZARD_VOTES : evaluated
   USERS ||--o{ HAZARD_VOTES : votes
@@ -91,6 +92,7 @@ erDiagram
   GROUPS ||--|{ GROUP_MEMBERS : includes
   USERS ||--o{ GROUP_MEMBERS : joins
   GROUP_MEMBERS ||--o| LIVE_LOCATIONS : shares
+  GROUP_MEMBERS ||--o| HIKE_WATCH : link
   GROUPS ||--o{ GROUP_CHECKPOINTS : defines
   GROUP_CHECKPOINTS ||--o{ CHECKINS : visited
   GROUP_MEMBERS ||--o{ CHECKINS : records

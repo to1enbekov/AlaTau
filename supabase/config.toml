@@ -27,3 +27,5 @@ verify_jwt = false
 verify_jwt = false
 [functions.weather]
 verify_jwt = false
+[functions.account]
+verify_jwt = false

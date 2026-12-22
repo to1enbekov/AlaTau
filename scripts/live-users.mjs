@@ -90,16 +90,19 @@ export function isolate([a, b], reset = false) {
   writeFileSync(
     sql,
     reset
-      ? 'begin;delete from public.hazard_reports where ' +
+      ? 'begin;delete from public.hazard_reports where id in (select report_id from public.report_authors where ' +
           guard +
-          ';delete from public.sos_events where cancelled_at is not null and ' +
+          ');delete from public.sos_events where cancelled_at is not null and ' +
           guard +
           ';commit;'
-      : 'create policy ' +
+      : `create function trail_private.${policy}(rid uuid) returns boolean language sql stable security definer set search_path='' as
+          $$select exists(select 1 from public.report_authors where report_id=rid and user_id='${a.id}')$$;
+          grant execute on function trail_private.${policy}(uuid) to anon,authenticated;` +
+          'create policy ' +
           policy +
-          " on public.hazard_reports as restrictive for select using(user_id<>'" +
-          a.id +
-          "'::uuid or (select auth.uid()) in ('" +
+          ' on public.hazard_reports as restrictive for select using(not trail_private.' +
+          policy +
+          "(id) or (select auth.uid()) in ('" +
           a.id +
           "'::uuid,'" +
           b.id +
@@ -117,13 +120,14 @@ export async function cleanup(actors) {
  delete from public.deliveries where recipient in (select id from proof_ids);
  delete from public.sos_events where user_id in (select id from proof_ids);
  delete from public.hazard_votes where user_id in (select id from proof_ids);
- delete from public.hazard_reports where user_id in (select id from proof_ids);
+ delete from public.hazard_reports where id in (select report_id from public.report_authors where user_id in (select id from proof_ids));
  delete from public.checkins where user_id in (select id from proof_ids);
  delete from public.group_messages where user_id in (select id from proof_ids);
  delete from public.groups where leader in (select id from proof_ids);
  delete from public.users where id in (select id from proof_ids);
  delete from auth.users where id in (select id from proof_ids);
  drop policy if exists ${policy} on public.hazard_reports;
+ drop function if exists trail_private.${policy}(uuid);
  commit;`,
   )
   try {
