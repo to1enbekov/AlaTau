@@ -42,7 +42,7 @@ npx --yes supabase@3.7.0 link --project-ref $ref
 npx --yes supabase@3.7.0 db push --remote=$ref --dry-run
 ```
 
-Проверьте адрес и список из 16 миграций. Затем примените их к новому проекту и загрузите линии 15 маршрутов. Для psql задайте DATABASE_URL прямого подключения или Session Pooler в защищённой среде терминала. Можно выполнить содержимое supabase/seed.sql в SQL Editor проекта.
+Проверьте адрес и список миграций из папки supabase/migrations. Затем примените их к новому проекту и загрузите линии 15 маршрутов. Для psql задайте DATABASE_URL прямого подключения или Session Pooler в защищённой среде терминала. Можно выполнить содержимое supabase/seed.sql в SQL Editor проекта.
 
 ```powershell
 npx --yes supabase@3.7.0 db push --remote=$ref

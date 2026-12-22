@@ -117,3 +117,7 @@ The route card can open a foreground GPS view of the selected OSM track. The vie
 The recorded 3D flyover includes a walker following the route. On the reports screen, authors can see their own pending reviews. The public map still lists active reports only. Report photos are encoded as JPEG and stored in the outbox as bytes because WebKit rejected Blob writes during verification. A failed photo decode leaves the form available so the author can remove or replace the photo.
 
 Verification used isolated Supabase, Mailpit, mobile WebKit and Chromium with live map tiles. A photo report entered review, a plain report reached the public map and a guest could only see the public report. Simulated GPS was used to move along and away from the track. No production reports were created.
+
+## Аудит 1.4 · 22 декабря 2026
+
+Полный список: docs/AUDIT.md. Закрыты права записи в учебном каталоге, добавлен выход из группы, SOS больше не выпадает из очереди. Экраны собраны из общих элементов `src/ui`, лендинг переписан в `src/landing`. Появились CLAUDE.md и команды `check`, `db:test`, `shots`, `previews`. Миграция 20261222120000 проверена только в локальной базе. До публикации сайта её нужно применить к рабочей.
