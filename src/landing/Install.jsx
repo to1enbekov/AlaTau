@@ -6,7 +6,7 @@ import { promptInstall } from '../install'
 import { appOrigin } from '../trail/links'
 import { measure } from '../trail/format'
 // The APK is built by the release workflow, so the link names a published release, not this build.
-const release = 'v1.4.0'
+const release = 'v1.5.0'
 const apk = 'https://github.com/to1enbekov/AlaTau/releases/download/' + release + '/AlaTau.apk'
 function Android() {
   const { t } = useTranslation(),
