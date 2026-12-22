@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import { it, expect } from 'vitest'
-import { pending, drain, enqueue } from '../src/trail/outbox'
+import { pending, drain, enqueue, refused } from '../src/trail/outbox'
 it('isolates accounts, retries with backoff and never duplicates a successful send', async () => {
   await enqueue('a', 'checkins', { id: 'a' })
   await enqueue('b', 'group_messages', { id: 'b' })
@@ -40,4 +40,32 @@ it('stores a report photo as bytes and sends those bytes from the queue', async 
     expect(new Uint8Array(row.photo)).toEqual(bytes)
   })
   expect(await pending('photo-author')).toHaveLength(0)
+})
+it('keeps an SOS alive through a long outage and sends it as soon as the network returns', async () => {
+  await enqueue('d', 'sos_events', { id: 'long' })
+  const start = Date.now()
+  for (let n = 0; n < 40; n++)
+    await drain(
+      'd',
+      async () => {
+        throw TypeError('Failed to fetch')
+      },
+      start + n * 16000,
+    )
+  const [row] = await pending('d')
+  expect(row.failed).toBeNull()
+  expect(row.attempts).toBe(40)
+  let sent = 0
+  await drain('d', async () => sent++, start + 39 * 16000 + 1, true)
+  expect(sent).toBe(1)
+})
+it('separates a refusal from a temporary failure', () => {
+  expect(refused(TypeError('Failed to fetch'))).toBe(false)
+  expect(refused({ code: 'PGRST301', message: 'JWT expired' })).toBe(false)
+  expect(refused({ code: '57014', message: 'timeout' })).toBe(false)
+  expect(refused({ statusCode: '503' })).toBe(false)
+  expect(refused({ code: '42501' })).toBe(true)
+  expect(refused({ statusCode: '413' })).toBe(true)
+  expect(refused({ code: 'P0001', message: 'rate limit' }, 'report')).toBe(true)
+  expect(refused({ code: 'P0001', message: 'rate limit' }, 'group_messages')).toBe(false)
 })

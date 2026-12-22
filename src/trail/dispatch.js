@@ -66,7 +66,7 @@ export async function deliver(type, data, photo) {
 }
 
 let flushing
-export async function retry() {
+export async function retry(force = false) {
   const owner = uid()
   if (!remote() || !get().userId) return
   if (flushing) await flushing
@@ -81,10 +81,15 @@ export async function retry() {
       set({ queue: rows })
       return
     }
-    const queue = await drain(owner, async (row) => {
-      if (uid() !== owner || !remote()) throw Error('session')
-      return deliver(row.type, row.data, row.photo)
-    })
+    const queue = await drain(
+      owner,
+      async (row) => {
+        if (uid() !== owner || !remote()) throw Error('session')
+        return deliver(row.type, row.data, row.photo)
+      },
+      Date.now(),
+      force,
+    )
     if (owner !== uid()) return
     set({ queue })
     if (queue.length < rows.length) await refresh().catch(() => {})

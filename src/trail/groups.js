@@ -92,6 +92,16 @@ export async function updateGroup(table, values) {
     })
   }
 }
+// Leaving and removing go through the database: it refuses for the leader and during an active SOS.
+export async function removeMember(gid, member) {
+  try {
+    await unwrap(remote().rpc('remove_member', { gid, member }))
+  } catch (e) {
+    throw /SOS/.test(e.message) ? Error(i18n.t('sosFirst')) : e
+  }
+  if (member === uid()) set({ selected: null, sharing: false })
+  await refresh()
+}
 export function locationRow(g, gps, battery) {
   return {
     group_id: g.id,

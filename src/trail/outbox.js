@@ -32,13 +32,24 @@ export async function enqueue(owner, type, data, photo) {
 export async function remove(key) {
   await (await db()).delete('actions', key)
 }
-export async function drain(owner, send, now = Date.now()) {
+// Only an explicit refusal by the server is final. A dead connection in the mountains
+// can last for hours, so everything else (no code, timeouts, 5xx, expired token) is retried.
+export function refused(error, type) {
+  if (/rate limit/i.test(error?.message || '')) return type !== 'group_messages'
+  if (/^(22|23|42)|^P0001$/.test(error?.code || '')) return true
+  const http = Number(error?.statusCode)
+  return http >= 400 && http < 500 && ![401, 408, 429].includes(http)
+}
+const wait = (type, attempts) =>
+  Math.min(['sos_events', 'cancel'].includes(type) ? 15000 : 300000, 2000 * 2 ** attempts)
+// `force` ignores the back-off: used when the phone has just come back online.
+export async function drain(owner, send, now = Date.now(), force = false) {
   const d = await db(),
     rows = await pending(owner),
     blocked = new Set()
   for (const row of rows) {
     if (row.type === 'cancel' && blocked.has(row.data.id)) continue
-    if (row.failed || row.retry > now) {
+    if (row.failed || (!force && row.retry > now)) {
       blocked.add(row.data.id)
       continue
     }
@@ -55,12 +66,11 @@ export async function drain(owner, send, now = Date.now()) {
         continue
       }
       const attempts = row.attempts + 1
-      const failed = ['42501', 'P0001', '23514', '22P02'].includes(e.code) || attempts >= 10
       await d.put('actions', {
         ...row,
         attempts,
-        failed: failed ? e.message || 'Rejected' : null,
-        retry: now + Math.min(300000, 2000 * 2 ** attempts),
+        failed: refused(e, row.type) ? e.message || 'Rejected' : null,
+        retry: now + wait(row.type, attempts),
       })
       blocked.add(row.data.id)
     }

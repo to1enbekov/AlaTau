@@ -45,6 +45,13 @@ export default function Sync() {
     update()
     const timer = setInterval(update, 60000)
     const flush = () => retry().catch(() => {})
+    const resend = () => retry(true).catch(() => {})
+    // One SOS or check-in touches several tables. Read once after the burst.
+    let burst
+    const soon = () => {
+      clearTimeout(burst)
+      burst = setTimeout(update, 300)
+    }
     const pulse = setInterval(() => {
       flush()
       const v = get(),
@@ -56,8 +63,8 @@ export default function Sync() {
           set({ cards: v.cards.filter((c) => c.user_id === owner) })
       }
     }, 15000)
-    window.addEventListener('online', flush)
-    navigator.serviceWorker?.addEventListener('message', flush)
+    window.addEventListener('online', resend)
+    navigator.serviceWorker?.addEventListener('message', resend)
     let channel
     if (db) {
       channel = db.channel('safety')
@@ -75,7 +82,7 @@ export default function Sync() {
         'checkins',
         'sos_events',
       ])
-        channel.on('postgres_changes', { event: '*', schema: 'public', table }, update)
+        channel.on('postgres_changes', { event: '*', schema: 'public', table }, soon)
       channel.subscribe((status) => {
         if (channel && get().userId === user?.id) {
           set({ realtime: status === 'SUBSCRIBED' })
@@ -85,10 +92,11 @@ export default function Sync() {
     }
     return () => {
       invalidate()
+      clearTimeout(burst)
       clearInterval(timer)
       clearInterval(pulse)
-      window.removeEventListener('online', flush)
-      navigator.serviceWorker?.removeEventListener('message', flush)
+      window.removeEventListener('online', resend)
+      navigator.serviceWorker?.removeEventListener('message', resend)
       if (channel) {
         const old = channel
         channel = null
