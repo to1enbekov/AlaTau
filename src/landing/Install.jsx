@@ -16,7 +16,7 @@ function Android() {
       <p>{t(tip ? 'installAndroid' : 'installChoice')}</p>
       <a className="btn primary" href={apk}>
         <ArrowDownToLine size={20} />
-        {t('apk')} · {release} · ≈ {measure(6, 'MB')}
+        {t('apk')} · {release} · ≈ {measure(7, 'MB')}
       </a>
       <button className="btn" onClick={async () => show(!(await promptInstall()))}>
         {t('installPwa')}
