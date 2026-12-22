@@ -40,5 +40,5 @@
 
 ## Выпуск
 
-Работа идёт в отдельной ветке, затем в `diploma` и `main`. `main` публикует сайт на Vercel, тег `v*` собирает APK.
+Работа идёт в отдельной ветке, затем в `diploma` и `main`. Слияние сайт **не** публикует. Публикация: `npx vercel deploy --prod --yes --scope to1enbekovs-projects`. Тег `v*` собирает APK.
 Миграции применяются **до** публикации сайта: `npx supabase db push --remote --dry-run`, затем без `--dry-run`. Без `--remote` команда идёт в локальную базу. После нового APK обновить `release` в `src/landing/Install.jsx`.
