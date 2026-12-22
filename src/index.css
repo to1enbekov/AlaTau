@@ -3,25 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #F7F7F7;
-  --color-card: #FFFFFF;
-  --color-text: #1A1A1A;
-  --color-text-secondary: #8E8E93;
-  --color-bg-secondary: #F2F2F7;
-  --color-primary: #34C759;
-  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.06);
-  --shadow-tab: 0 -1px 20px rgba(0, 0, 0, 0.05);
+  --color-bg: #f7f7f7;
+  --color-card: #ffffff;
+  --color-text: #1a1a1a;
+  /* One step darker than iOS #8E8E93, which is only 3.3:1 on white. WCAG AA asks for 4.5:1. */
+  --color-text-secondary: #66666b;
+  --color-bg-secondary: #f2f2f7;
+  /* Buttons and fields must stay visible on the page background as well as on cards. */
+  --fill: #ebebf0;
+  --color-primary: #34c759;
+  --on-primary: #08291c;
+  --separator: #3c3c4326;
+  --shadow-card: 0 1px 2px #0000000a, 0 6px 22px #0000000a;
+  --shadow-tab: 0 -1px 20px #0000000d;
 }
 
 .dark {
   --color-bg: #000000;
-  --color-card: #1C1C1E;
-  --color-text: #FFFFFF;
-  --color-text-secondary: #8E8E93;
-  --color-bg-secondary: #2C2C2E;
-  --color-primary: #30D158;
-  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.3);
-  --shadow-tab: 0 -1px 20px rgba(0, 0, 0, 0.3);
+  --color-card: #1c1c1e;
+  --color-text: #ffffff;
+  --color-text-secondary: #a1a1a8;
+  --color-bg-secondary: #2c2c2e;
+  --fill: #2c2c2e;
+  --color-primary: #30d158;
+  --separator: #54545899;
+  --shadow-card: none;
+  --shadow-tab: 0 -1px 20px #0000004d;
 }
 
 * {
@@ -30,7 +37,9 @@
   box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   height: 100%;
   width: 100%;
   overflow: hidden;
@@ -77,10 +86,9 @@ img {
   --color-legacy-e8f5e9: #e8f5e9;
   --color-legacy-fff3e0: #fff3e0;
   --color-legacy-f5f5f5: #f5f5f5;
-  --color-legacy-999: #999;
+  --color-legacy-999: #66666b;
   --color-legacy-ffb800: #ffb800;
   --color-legacy-007aff15: #007aff15;
-  --color-legacy-e30613: #e30613;
   --color-legacy-28a745: #28a745;
   --color-legacy-1e7e34: #1e7e34;
   --color-legacy-ffebee: #ffebee;
@@ -90,4 +98,13 @@ img {
   --color-legacy-2e7d32: #2e7d32;
   --color-legacy-e65100: #e65100;
   --color-legacy-c62828: #c62828;
+}
+.dark {
+  --color-legacy-e8f5e9: #103c2a;
+  --color-legacy-fff3e0: #3a2a10;
+  --color-legacy-f5f5f5: #2c2c2e;
+  --color-legacy-ffebee: #3d1816;
+  --color-legacy-ffe5e5: #3d1816;
+  --color-legacy-999: #a1a1a8;
+  --color-legacy-666: #b8b8be;
 }

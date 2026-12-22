@@ -140,7 +140,12 @@ export default function SosPage() {
         <>
           <div className="chips">
             {['injury', 'lost', 'weather', 'other'].map((k) => (
-              <button key={k} onClick={() => choose(k)} className={'btn grow ' + (kind === k ? 'tint' : '')}>
+              <button
+                key={k}
+                aria-pressed={kind === k}
+                onClick={() => choose(k)}
+                className={'btn grow ' + (kind === k ? 'chosenKind' : '')}
+              >
                 {t(k === 'weather' ? 'weatherSOS' : k)}
               </button>
             ))}
@@ -152,7 +157,7 @@ export default function SosPage() {
       {!s.demo && (!remote() || !s.userId) && <small>{t('localOnly')}</small>}
       {status && <strong role="status">{t(status)}</strong>}
       {!s.demo && (
-        <div className={s.contacts.length > 1 || p ? 'stack' : 'row'}>
+        <div className="stack">
           <a className="btn emergency grow" href="tel:112">
             <Phone />
             {t('call')}
@@ -215,7 +220,7 @@ export default function SosPage() {
           {t('refresh')} GPS
         </button>
       </article>
-      <section className="panel stack">
+      <section className="panel stack disclosures">
         <h2 className="row">
           <BookOpen />
           {t('aidGuide')}
@@ -223,9 +228,9 @@ export default function SosPage() {
         <small>{t('warning')}</small>
         {cards.map(([k, url, ...text]) => (
           <details key={k}>
-            <summary className="py-3 font-semibold">{t(k)}</summary>
+            <summary className="font-semibold">{t(k)}</summary>
             <p>{text[languages.indexOf(i18n.language)]}</p>
-            <a className="underline" rel="noreferrer" target="_blank" href={url}>
+            <a className="sourceLink" rel="noreferrer" target="_blank" href={url}>
               {t('source')} ↗
             </a>
           </details>

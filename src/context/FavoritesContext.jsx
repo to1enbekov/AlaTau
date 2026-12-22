@@ -21,7 +21,7 @@ export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useState(loadFavorites)
 
   const toggleFavorite = useCallback((id) => {
-    setFavorites(prev => {
+    setFavorites((prev) => {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
       else next.add(id)

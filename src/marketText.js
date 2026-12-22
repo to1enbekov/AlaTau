@@ -2,6 +2,8 @@ import i18n from './i18n'
 
 // Only bundled catalogue examples and UI labels go through this dictionary.
 export const marketLabels = {
+  'Тестовая оплата': ['Сынақ төлемі', 'Test payment'],
+  'Не оплачено': ['Төленбеген', 'Unpaid'],
   'Марат Касымов': ['Марат Қасымов', 'Marat Kassymov'],
   'Высокогорный туризм': ['Биік таудағы туризм', 'High-altitude trekking'],
   'Алия Бекмуратова': ['Әлия Бекмұратова', 'Aliya Bekmuratova'],

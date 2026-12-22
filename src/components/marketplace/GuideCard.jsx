@@ -1,4 +1,5 @@
 import { marketText, priceLocale } from '../../marketText'
+import { Avatar } from '../../trail/Markers'
 import { useFavorites } from '../../context/FavoritesContext'
 
 export default function GuideCard({ guide, onClick }) {
@@ -12,13 +13,7 @@ export default function GuideCard({ guide, onClick }) {
       style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}
     >
       <div className="flex gap-3 items-start">
-        <span className="face shrink-0" aria-hidden="true">
-          {guide.name
-            .split(' ')
-            .slice(0, 2)
-            .map((n) => n[0])
-            .join('')}
-        </span>
+        <Avatar name={guide.name} status="plain" />
         <div className="flex-1 min-w-0">
           <h3 className="font-bold text-[15px] truncate" style={{ color: 'var(--color-text)' }}>
             {guide.name}
@@ -54,7 +49,9 @@ export default function GuideCard({ guide, onClick }) {
               e.stopPropagation()
               toggleFavorite(guide.id)
             }}
-            className="w-8 h-8 rounded-full flex items-center justify-center border-none cursor-pointer active:scale-90 transition-transform"
+            aria-label={marketText('Избранное') + ' · ' + guide.name}
+            aria-pressed={fav}
+            className="w-11 h-11 rounded-full flex items-center justify-center border-none cursor-pointer active:scale-90 transition-transform"
             style={{ background: 'var(--color-bg-secondary)' }}
           >
             <svg
@@ -82,8 +79,8 @@ export default function GuideCard({ guide, onClick }) {
           </span>
         </div>
         <button
-          className="text-[13px] font-semibold px-5 py-2.5 rounded-full border-none cursor-pointer active:scale-[0.97] transition-transform"
-          style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
+          className="text-[13px] font-semibold px-5 min-h-[44px] rounded-full border-none cursor-pointer active:scale-[0.97] transition-transform"
+          style={{ background: 'var(--color-primary)', color: 'var(--on-primary)' }}
         >
           {marketText('Выбрать')}
         </button>

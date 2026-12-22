@@ -39,8 +39,8 @@ export default function Guide({ mode = 'guide', preview = false }) {
     '. ' +
     (forecasts.loading || (preview && remote() && !s.updated && s.network)
       ? t('feedLoading')
-      : r.score + '/100 · ' + t(r.level)) +
-    '. ' +
+      : t('risk') + ' ' + r.score + '/100 · ' + t(r.level) + '.') +
+    ' ' +
     t('reportCount') +
     ' · ' +
     along.length +
@@ -114,7 +114,15 @@ export default function Guide({ mode = 'guide', preview = false }) {
           <b>{m.question}</b>
           <p>{m.body}</p>
           <small>
-            {m.model ? 'AI' : t('rules')} · {m.source && <a href={m.source}>{t('source')} ↗</a>}
+            {m.model ? 'AI' : t('rules')}
+            {m.source && (
+              <>
+                {' · '}
+                <a className="underline" href={m.source} target="_blank" rel="noreferrer">
+                  {t('source')} ↗
+                </a>
+              </>
+            )}
           </small>
         </article>
       ))}

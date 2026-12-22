@@ -1,4 +1,7 @@
 import { marketText, priceLocale } from '../marketText'
+import { UserRound } from 'lucide-react'
+import NavBar from '../ui/NavBar'
+import { Avatar } from '../trail/Markers'
 import { useState, useEffect, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -18,7 +21,7 @@ const difficultyLabels = {
 const difficultyColors = {
   easy: 'var(--color-primary)',
   medium: 'var(--color-warning)',
-  hard: 'var(--color-danger)',
+  hard: 'var(--report-pin)',
 }
 
 // ── Переиспользуемые UI-блоки ──────────────────────────────
@@ -40,8 +43,8 @@ function SectionHeader({ icon, title, count }) {
       </div>
       {count > 0 && (
         <span
-          className="text-xs font-bold px-2 py-1 rounded-full text-white"
-          style={{ background: 'var(--color-primary)' }}
+          className="text-xs font-bold px-2 py-1 rounded-full"
+          style={{ background: 'var(--color-primary)', color: 'var(--on-primary)' }}
         >
           +{count}
         </span>
@@ -80,21 +83,17 @@ function GuideSelectCard({ guide, selected, onToggle }) {
       }}
     >
       <div className="flex gap-3 items-center">
-        <img
-          src={guide.avatar}
-          alt={guide.name}
-          className="w-11 h-11 rounded-full object-cover flex-shrink-0"
-        />
+        <Avatar name={guide.name} status="plain" />
         <div className="flex-1 min-w-0">
           <p
             className="font-bold text-[14px]"
-            style={{ color: selected ? 'var(--color-white)' : 'var(--color-text)' }}
+            style={{ color: selected ? 'var(--on-primary)' : 'var(--color-text)' }}
           >
             {guide.name}
           </p>
           <p
             className="text-xs mt-0.5"
-            style={{ color: selected ? 'rgba(255,255,255,0.7)' : 'var(--color-text-secondary)' }}
+            style={{ color: selected ? 'var(--on-primary)' : 'var(--color-text-secondary)' }}
           >
             {guide.specialization} · {guide.experience}
           </p>
@@ -105,7 +104,7 @@ function GuideSelectCard({ guide, selected, onToggle }) {
                 className="text-[10px] px-1.5 py-0.5 rounded-full"
                 style={{
                   background: selected ? 'rgba(255,255,255,0.2)' : 'var(--color-bg-secondary)',
-                  color: selected ? 'var(--color-white)' : 'var(--color-text-secondary)',
+                  color: selected ? 'var(--on-primary)' : 'var(--color-text-secondary)',
                 }}
               >
                 {l}
@@ -118,20 +117,20 @@ function GuideSelectCard({ guide, selected, onToggle }) {
             <StarIcon />
             <span
               className="text-xs font-bold"
-              style={{ color: selected ? 'var(--color-star)' : 'var(--color-text)' }}
+              style={{ color: selected ? 'var(--on-primary)' : 'var(--color-text)' }}
             >
               {guide.rating}
             </span>
           </div>
           <span
             className="text-sm font-bold"
-            style={{ color: selected ? 'var(--color-white)' : 'var(--color-text)' }}
+            style={{ color: selected ? 'var(--on-primary)' : 'var(--color-text)' }}
           >
             {guide.price.toLocaleString(priceLocale())} {marketText('тг')}
           </span>
           <span
             className="text-[10px]"
-            style={{ color: selected ? 'rgba(255,255,255,0.6)' : 'var(--color-text-secondary)' }}
+            style={{ color: selected ? 'var(--on-primary)' : 'var(--color-text-secondary)' }}
           >
             {marketText('/чел')}
           </span>
@@ -222,36 +221,7 @@ export default function TripBuilderPage() {
 
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--color-bg)' }}>
-      {/* ── Шапка ── */}
-      <div
-        className="flex-shrink-0 px-5 pt-4 pb-3 flex items-center gap-3"
-        style={{ background: 'var(--color-bg)', borderBottom: '1px solid var(--color-bg-secondary)' }}
-      >
-        <button
-          onClick={() => navigate(-1)}
-          className="w-9 h-9 rounded-full flex items-center justify-center border-none cursor-pointer flex-shrink-0"
-          style={{ background: 'var(--color-bg-secondary)' }}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--color-text)"
-            strokeWidth="2.5"
-          >
-            <path d="m15 18-6-6 6-6" />
-          </svg>
-        </button>
-        <div className="min-w-0">
-          <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>
-            {marketText('Собрать поездку')}
-          </h1>
-          <p className="text-xs truncate" style={{ color: 'var(--color-text-secondary)' }}>
-            {route.title}
-          </p>
-        </div>
-      </div>
+      <NavBar title={marketText('Собрать поездку')} subtitle={route.title} back="/app/routes" />
 
       <div className="flex-1 overflow-y-auto">
         {/* ── Карточка маршрута ── */}
@@ -266,8 +236,11 @@ export default function TripBuilderPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
             <div className="absolute top-3 left-3 flex gap-2">
               <span
-                className="text-xs font-medium px-2.5 py-1 rounded-lg text-white"
-                style={{ background: difficultyColors[route.difficulty] }}
+                className="text-xs font-medium px-2.5 py-1 rounded-lg"
+                style={{
+                  background: difficultyColors[route.difficulty],
+                  color: route.difficulty === 'hard' ? 'white' : 'var(--ink)',
+                }}
               >
                 {difficultyLabels[route.difficulty]}
               </span>
@@ -309,6 +282,7 @@ export default function TripBuilderPage() {
                 </label>
                 <input
                   type="date"
+                  aria-label={marketText('Дата похода')}
                   value={date}
                   min={today}
                   onChange={(e) => setDate(e.target.value)}
@@ -325,8 +299,9 @@ export default function TripBuilderPage() {
                 </label>
                 <div className="flex items-center gap-3">
                   <button
+                    aria-label={marketText('Количество человек') + ' −'}
                     onClick={() => setPersons((p) => Math.max(1, p - 1))}
-                    className="w-10 h-10 rounded-xl flex items-center justify-center border-none cursor-pointer font-bold text-lg"
+                    className="w-12 h-12 rounded-xl flex items-center justify-center border-none cursor-pointer font-bold text-lg"
                     style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text)' }}
                   >
                     −
@@ -338,8 +313,9 @@ export default function TripBuilderPage() {
                     {persons}
                   </span>
                   <button
+                    aria-label={marketText('Количество человек') + ' +'}
                     onClick={() => setPersons((p) => Math.min(20, p + 1))}
-                    className="w-10 h-10 rounded-xl flex items-center justify-center border-none cursor-pointer font-bold text-lg"
+                    className="w-12 h-12 rounded-xl flex items-center justify-center border-none cursor-pointer font-bold text-lg"
                     style={{ background: 'var(--color-bg-secondary)', color: 'var(--color-text)' }}
                   >
                     +
@@ -352,7 +328,11 @@ export default function TripBuilderPage() {
 
         {/* ── Гиды ── */}
         <div className="px-5 mt-5">
-          <SectionHeader icon="🧗" title={marketText('Гид')} count={selectedGuide ? 1 : 0} />
+          <SectionHeader
+            icon={<UserRound size={20} />}
+            title={marketText('Гид')}
+            count={selectedGuide ? 1 : 0}
+          />
           {guides.length === 0 ? (
             <EmptySection text={marketText('Нет гидов для этого маршрута')} />
           ) : (
@@ -394,7 +374,7 @@ export default function TripBuilderPage() {
           className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer transition-opacity active:scale-[0.98]"
           style={{
             background: total > 0 ? 'var(--color-primary)' : 'var(--color-bg-secondary)',
-            color: total > 0 ? 'var(--color-white)' : 'var(--color-text-secondary)',
+            color: total > 0 ? 'var(--on-primary)' : 'var(--color-text-secondary)',
             opacity: creating ? 0.7 : 1,
           }}
         >

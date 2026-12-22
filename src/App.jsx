@@ -20,8 +20,8 @@ export default function App() {
       '/catalog': 'catalog',
       '/challenges': 'achieve',
       '/marketplace': 'services',
-      '/profile': 'profile',
-      '/settings': 'settings',
+      '/settings': 'editProfile',
+      '/booking-history': 'bookings',
       '/notifications': 'notifications',
       '/seller': 'services',
     }

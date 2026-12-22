@@ -5,6 +5,7 @@
   --ink: #092c24;
   --pine: #123c30;
   --mint: #d7f8e3;
+  --device: #14171a;
   --forest: #11643e;
   --snow: #fff;
   --color-danger: #ff3b30;
@@ -12,19 +13,19 @@
   --color-info: #007aff;
   --color-yellow: #fc0;
   --red: #bf241d;
-  --muted: #596660;
-  --edge: #dbe4de;
+  --warn-text: #8a4a00;
+  --muted: var(--color-text-secondary);
+  --edge: var(--separator);
   --panel: #ffffffea;
   --bar: calc(79px + env(safe-area-inset-bottom));
   --top: calc(16px + env(safe-area-inset-top));
-  --font: -apple-system, 'SF Pro Display', 'SF Pro Text', Inter, system-ui, sans-serif;
+  --font: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter Variable', Inter, system-ui, sans-serif;
 }
 .dark {
   --forest: #73e599;
   --mint: #103c2a;
-  --muted: #b6c0ba;
-  --edge: #353e3a;
-  --panel: #171c19ed;
+  --warn-text: #ffb340;
+  --panel: #1c1c1ee6;
   --red: #ff756e;
 }
 body {
@@ -66,14 +67,15 @@ b {
 }
 h1 {
   font-size: 34px;
-  letter-spacing: -1.3px;
+  letter-spacing: -0.022em;
 }
 h2 {
-  font-size: 23px;
-  letter-spacing: -0.65px;
+  font-size: 22px;
+  letter-spacing: -0.018em;
 }
 h3 {
   font-size: 18px;
+  letter-spacing: -0.01em;
 }
 p {
   line-height: 1.52;
@@ -116,10 +118,10 @@ small,
 .controls select,
 .page :is(input:not([type='checkbox'], [type='range'], [type='radio']), select, textarea),
 .sheet :is(input:not([type='checkbox']), select, textarea) {
-  min-height: 46px;
-  padding: 10px 16px;
-  border-radius: 16px;
-  background: var(--color-bg-secondary);
+  min-height: 48px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: var(--fill);
   color: var(--color-text);
   font-size: 16px;
   max-width: 100%;
@@ -127,13 +129,13 @@ small,
 .btn,
 .icon {
   justify-content: center;
-  font-size: 15px;
-  font-weight: 620;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1.25;
   text-align: center;
 }
 .icon {
-  width: 46px;
+  width: 48px;
   padding: 0;
   flex-shrink: 0;
   border-radius: 50%;
@@ -145,7 +147,7 @@ small,
 .btn.primary,
 .primary {
   background: var(--color-primary);
-  color: var(--ink);
+  color: var(--on-primary);
 }
 .btn.emergency {
   background: #bf241d;
@@ -170,9 +172,9 @@ small,
 }
 .panel,
 .sheet {
-  padding: 19px;
+  padding: 18px;
   background: var(--color-card);
-  border-radius: 24px;
+  border-radius: 22px;
   box-shadow: var(--shadow-card);
 }
 .glass {
@@ -216,7 +218,7 @@ small,
   font-weight: 600;
 }
 .tabs span {
-  height: 37px;
+  height: 32px;
   display: grid;
   place-items: center;
   width: 54px;
@@ -224,9 +226,6 @@ small,
 }
 .tabs .chosen {
   color: var(--forest);
-}
-.chosen span {
-  background: var(--mint);
 }
 .tabs .sos {
   color: var(--red);
@@ -237,7 +236,7 @@ small,
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  margin-top: -13px;
+  margin-top: -18px;
   box-shadow: 0 0 0 5px var(--panel);
   animation: pulse 3s infinite;
 }
@@ -417,10 +416,96 @@ small,
   --signal: var(--color-primary);
 }
 .riskBand {
-  border-inline-start: 5px solid var(--signal);
-  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--signal) 15%, transparent);
+}
+.riskBand h2 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: 4px;
+}
+.riskBand strong {
+  font-size: 17px;
+}
+.riskScore {
+  flex-shrink: 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.riskScore small {
+  letter-spacing: 0;
+  color: inherit;
+}
+.factors {
+  display: grid;
+  gap: 13px;
+}
+.factors > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  font-size: 15px;
+}
+.factors .bar {
+  grid-column: 1/-1;
+  height: 5px;
+}
+.forecastRow {
+  display: grid;
+  gap: 8px;
+}
+.forecastRow + .forecastRow {
+  padding-top: 14px;
+  border-top: 1px solid var(--separator);
+}
+.temperature {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.forecastFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.forecastFacts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.stack.tight {
+  gap: 6px;
+}
+.routeCard .art {
+  height: 170px;
+}
+.btn.chip {
+  min-height: 44px;
+  border-radius: 22px;
+  font-size: 15px;
+}
+.btn.compact {
+  min-height: 44px;
+  padding: 6px 16px;
+  font-size: 15px;
+}
+.plainIcon {
+  background: transparent;
+  color: var(--red);
+}
+.rowIcon.bigIcon {
+  width: 52px;
+  height: 52px;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--signal) 14%, transparent);
 }
 
 .rail {
@@ -725,68 +810,6 @@ small,
 .person h2,
 .member b {
   overflow-wrap: anywhere;
-}
-.statsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 9px;
-}
-.statsGrid div {
-  padding: 12px;
-  background: var(--color-bg-secondary);
-  border-radius: 15px;
-  display: grid;
-  gap: 4px;
-}
-.statsGrid b {
-  font-size: 21px;
-  font-variant-numeric: tabular-nums;
-}
-.preferences summary {
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.preferences summary::after {
-  content: '›';
-  margin-left: auto;
-  font-size: 25px;
-  color: var(--muted);
-}
-.preferences summary > svg,
-.preferences .row > svg:not(.btn svg) {
-  padding: 6px;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  color: var(--snow);
-  background: var(--color-info);
-}
-.preferences details:first-of-type svg {
-  background: var(--color-danger);
-}
-.preferences details:nth-of-type(2) svg {
-  background: var(--trail-line);
-}
-
-.weekGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
-  gap: 7px;
-}
-.weekGrid > div {
-  display: grid;
-  gap: 8px;
-  background: var(--color-bg-secondary);
-  border-radius: 14px;
-  padding: 9px 5px;
-  text-align: center;
-  border-bottom: 4px solid var(--signal);
-  font-size: 14px;
-}
-.weekGrid .recommended {
-  outline: 2px solid var(--forest);
 }
 
 .flyCanvas {

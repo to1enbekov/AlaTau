@@ -110,9 +110,9 @@ try {
     await p.locator('.hero').waitFor()
     await shot('hero')
     await p.setViewportSize({ width: 1320, height: 850 })
-    await p.locator('.pillars').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await p.locator('.features').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
     await p.locator('.phoneFrame img').evaluateAll((img) => Promise.all(img.map((i) => i.decode())))
-    await shot('devices', '.pillars')
+    await shot('devices', '.features')
     await p.close()
   }
   expect(errors).toEqual([])

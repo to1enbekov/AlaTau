@@ -18,12 +18,10 @@ const paths = {
   '/marketplace': 'Marketplace',
   '/trips': 'Trips',
   '/challenges': 'Challenges',
-  '/profile': 'Profile',
   '/trip-builder/:routeId': 'TripBuilder',
   '/payment/:tripId': 'Payment',
   '/trip/:tripId': 'TripDetails',
   '/booking-history': 'BookingHistory',
-  '/booking/:bookingId': 'BookingDetail',
   '/notifications': 'Notifications',
   '/seller': 'SellerDashboard',
   '/settings': 'Settings',
@@ -82,6 +80,8 @@ function Content() {
                 }
               />
             ))}
+            <Route path="/profile" element={<Navigate to="/app/profile" replace />} />
+            <Route path="/booking/:id" element={<Navigate to="/booking-history" replace />} />
             <Route path="*" element={<Navigate to="/app" replace />} />
           </Routes>
         </Suspense>

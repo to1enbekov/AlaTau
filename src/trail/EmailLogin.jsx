@@ -132,7 +132,7 @@ export default function EmailLogin({ params }) {
             {t('changeEmail')}
           </button>
           <details>
-            <summary>{t('otpHelp')}</summary>
+            <summary className="disclosure">{t('otpHelp')}</summary>
             <small>{t('linkBackup')}</small>
           </details>
         </>

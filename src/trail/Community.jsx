@@ -66,7 +66,6 @@ export function Board() {
   )
   return (
     <section className="stack">
-      <h1>{t('findPeople')}</h1>
       <small>{t('publicInfo')}</small>
       <Segments
         title={t('allTrips')}
@@ -78,7 +77,7 @@ export function Board() {
           ['reports', t('confirmed')],
         ]}
       />
-      <Link className="btn tint" to="/app/group">
+      <Link className="btn primary" to="/app/group">
         <UsersRound />
         {t('newHike')}
       </Link>
@@ -206,8 +205,8 @@ export function Publish({ hike }) {
   const published = s.returns.some((r) => r.group_id === hike.id)
   if (hike.leader !== uid()) return null
   return (
-    <details className="panel">
-      <summary>
+    <details className="panel slim">
+      <summary className="disclosure font-semibold">
         {t('safePublish')} · {byId(hike.track).title}
       </summary>
       <div className="stack mt-2">

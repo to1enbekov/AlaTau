@@ -11,6 +11,8 @@ import {
   MapPin,
   MountainSnow,
   TriangleAlert,
+  Sparkles,
+  Check,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useTrail, selectTrack, locate, attempt } from './state'
@@ -129,7 +131,7 @@ export default function MapPage() {
           </button>
           <span
             data-realtime={s.realtime}
-            className="glass rounded-full p-2"
+            className="glass netState"
             role="img"
             aria-label={t(s.network ? 'online' : 'offline')}
           >
@@ -160,7 +162,8 @@ export default function MapPage() {
       <div className="mapFoot stack">
         <div className="row spread">
           <button className="btn glass" onClick={() => show('digest')}>
-            ✦ {t('digest')}
+            <Sparkles size={18} />
+            {t('digest')}
           </button>
           <div className="row">
             {s.network && !!window.WebGL2RenderingContext && (
@@ -213,20 +216,24 @@ export default function MapPage() {
       )}
       {sheet === 'routes' && (
         <Sheet title={t('routes')} close={() => show('')}>
-          {tracks.map((r) => (
-            <button
-              className="btn"
-              key={r.id}
-              onClick={() => {
-                if (walkId) stopWalking()
-                selectTrack(r.id)
-                show('')
-                center(null)
-              }}
-            >
-              {r.title} · {measure(r.meters / 1000, 'km')}
-            </button>
-          ))}
+          <div className="list plainList">
+            {tracks.map((r) => (
+              <button
+                className="listRow"
+                key={r.id}
+                onClick={() => {
+                  if (walkId) stopWalking()
+                  selectTrack(r.id)
+                  show('')
+                  center(null)
+                }}
+              >
+                <span className="rowText">{r.title}</span>
+                <span className="rowValue">{measure(r.meters / 1000, 'km')}</span>
+                {r.id === track.id && <Check size={18} />}
+              </button>
+            ))}
+          </div>
         </Sheet>
       )}
       {sheet === 'digest' && (

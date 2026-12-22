@@ -146,7 +146,7 @@
   top: 84px;
   right: 12px;
 }
-.maplibregl-ctrl-group button {
+.mapPage .maplibregl-ctrl-group button {
   width: 44px;
   height: 44px;
 }
@@ -310,29 +310,6 @@ input[type='checkbox'] {
     0 0 0 2px var(--snow);
   font-weight: 800;
 }
-.face {
-  width: 36px;
-  height: 36px;
-  color: var(--snow);
-  background: var(--avatar);
-  font-size: 14px;
-  border: 3px solid var(--color-primary);
-}
-.face1 {
-  --avatar: #155dbb;
-}
-.face2 {
-  --avatar: #7837a6;
-}
-.face3 {
-  --avatar: #0a7966;
-}
-.face4 {
-  --avatar: #b04068;
-}
-.face0 {
-  --avatar: #485c6d;
-}
 .face.lag {
   border-color: var(--color-warning);
 }
@@ -432,7 +409,7 @@ input[type='checkbox'] {
   bottom: 1px;
 }
 .mapPage .mapFoot {
-  bottom: calc(var(--bar) + 30px);
+  bottom: calc(var(--bar) + 46px);
 }
 .mapPage .maplibregl-ctrl-attrib {
   font-size: 10px;
@@ -481,7 +458,7 @@ input[type='checkbox'] {
   background: linear-gradient(180deg, var(--mint), var(--color-bg-secondary));
 }
 .mapPage > .topo .credit {
-  bottom: calc(var(--bar) + 4px);
+  bottom: calc(var(--bar) + 20px);
   max-width: 100%;
 }
 .mapPage > .topo .anchor {
@@ -506,7 +483,7 @@ input[type='checkbox'] {
   overflow: hidden;
 }
 .mapPage .maplibregl-ctrl-bottom-right {
-  bottom: var(--bar);
+  bottom: calc(var(--bar) + 20px);
 }
 .mapPage .maplibregl-ctrl-bottom-left {
   bottom: var(--bar);
@@ -546,4 +523,39 @@ input[type='checkbox'] {
 }
 .sheet.sheetFixed header {
   flex-shrink: 0;
+}
+
+/* The licence line sits on its own strip between the buttons and the tab bar. */
+.mapPage .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib,
+.mapPage > .topo .credit {
+  padding: 2px 6px;
+  font-size: 9.5px;
+  line-height: 14px;
+  white-space: nowrap;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+}
+.dark .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+.dark .maplibregl-ctrl-group {
+  background: var(--color-card);
+}
+.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+.maplibregl-ctrl-group {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.mapPage .netState {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.plainList {
+  box-shadow: none;
 }

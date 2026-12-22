@@ -9,7 +9,6 @@ function mapGuide(g) {
     languages: g.languages_json || [],
     price: g.price_per_person,
     rating: Number(g.rating) || 0,
-    avatar: g.avatar_url || `https://api.dicebear.com/7.x/avataaars/svg?seed=${g.id}&backgroundColor=b6e3f4`,
   }
 }
 
@@ -130,12 +129,10 @@ export async function getEquipmentCategories() {
     .eq('is_active', true)
     .not('category', 'is', null)
   if (error) throw error
-  return [...new Set((data || []).map(e => e.category).filter(Boolean))].sort()
+  return [...new Set((data || []).map((e) => e.category).filter(Boolean))].sort()
 }
 
 export async function recordMarketLead(userId) {
-  const { error } = await supabase.from('market_leads').insert([
-    { user_id: userId || null }
-  ])
+  const { error } = await supabase.from('market_leads').insert([{ user_id: userId || null }])
   if (error) console.error('Error tracking lead:', error)
 }

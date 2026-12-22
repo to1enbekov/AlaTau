@@ -1,7 +1,7 @@
 import { marketText, priceLocale } from '../marketText'
+import NavBar from '../ui/NavBar'
 import { locale, zone } from '../trail/format'
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import FilterTabs from '../components/ui/FilterTabs'
 import {
@@ -32,21 +32,21 @@ const STATUS_CONFIG = {
       return marketText('Ожидает')
     },
     bg: 'var(--color-legacy-fff3e0)',
-    color: 'var(--color-warning)',
+    color: 'var(--warn-text)',
   },
   confirmed: {
     get label() {
       return marketText('Подтверждён')
     },
     bg: 'var(--color-legacy-e8f5e9)',
-    color: 'var(--color-primary)',
+    color: 'var(--forest)',
   },
   rejected: {
     get label() {
       return marketText('Отклонён')
     },
     bg: 'var(--color-legacy-ffebee)',
-    color: 'var(--color-danger)',
+    color: 'var(--red)',
   },
   cancelled: {
     get label() {
@@ -146,7 +146,7 @@ function OrderCard({ order, onConfirm, onReject }) {
           <button
             onClick={() => onConfirm(order.id)}
             className="flex-1 py-2 rounded-xl text-xs font-semibold border-none cursor-pointer"
-            style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
+            style={{ background: 'var(--color-primary)', color: 'var(--on-primary)' }}
           >
             {marketText('Подтвердить')}
           </button>
@@ -196,7 +196,6 @@ function ListingItem({ listing }) {
 }
 
 export default function SellerDashboardPage() {
-  const navigate = useNavigate()
   const { user } = useAuth()
 
   const [seller, setSeller] = useState(null)
@@ -272,30 +271,7 @@ export default function SellerDashboardPage() {
   if (!user) {
     return (
       <div className="flex flex-col h-full" style={{ background: 'var(--color-bg)' }}>
-        <div
-          className="flex-shrink-0 px-5 pt-4 pb-3 flex items-center gap-3"
-          style={{ borderBottom: '1px solid var(--color-bg-secondary)' }}
-        >
-          <button
-            onClick={() => navigate(-1)}
-            className="w-9 h-9 rounded-full flex items-center justify-center border-none cursor-pointer"
-            style={{ background: 'var(--color-bg-secondary)' }}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="var(--color-text)"
-              strokeWidth="2.5"
-            >
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-          <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>
-            {marketText('Кабинет продавца')}
-          </h1>
-        </div>
+        <NavBar title={marketText('Кабинет продавца')} />
         <div className="flex-1 flex flex-col items-center justify-center px-8 text-center">
           <svg
             width="56"
@@ -325,30 +301,7 @@ export default function SellerDashboardPage() {
   if (notSeller) {
     return (
       <div className="flex flex-col h-full" style={{ background: 'var(--color-bg)' }}>
-        <div
-          className="flex-shrink-0 px-5 pt-4 pb-3 flex items-center gap-3"
-          style={{ borderBottom: '1px solid var(--color-bg-secondary)' }}
-        >
-          <button
-            onClick={() => navigate(-1)}
-            className="w-9 h-9 rounded-full flex items-center justify-center border-none cursor-pointer"
-            style={{ background: 'var(--color-bg-secondary)' }}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="var(--color-text)"
-              strokeWidth="2.5"
-            >
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-          <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>
-            {marketText('Кабинет продавца')}
-          </h1>
-        </div>
+        <NavBar title={marketText('Кабинет продавца')} />
         <div className="flex-1 flex flex-col items-center justify-center px-8 text-center">
           <svg
             width="56"
@@ -376,36 +329,10 @@ export default function SellerDashboardPage() {
 
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--color-bg)' }}>
-      {/* Шапка */}
-      <div
-        className="flex-shrink-0 px-5 pt-4 pb-3 flex items-center gap-3"
-        style={{ background: 'var(--color-bg)', borderBottom: '1px solid var(--color-bg-secondary)' }}
-      >
-        <button
-          onClick={() => navigate(-1)}
-          className="w-9 h-9 rounded-full flex items-center justify-center border-none cursor-pointer flex-shrink-0"
-          style={{ background: 'var(--color-bg-secondary)' }}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--color-text)"
-            strokeWidth="2.5"
-          >
-            <path d="m15 18-6-6 6-6" />
-          </svg>
-        </button>
-        <div className="min-w-0">
-          <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--color-text)' }}>
-            {marketText('Кабинет продавца')}
-          </h1>
-          <p className="text-xs truncate" style={{ color: 'var(--color-text-secondary)' }}>
-            {seller?.is_verified ? marketText('Верифицирован') : marketText('Не верифицирован')}
-          </p>
-        </div>
-      </div>
+      <NavBar
+        title={marketText('Кабинет продавца')}
+        subtitle={seller?.is_verified ? marketText('Верифицирован') : marketText('Не верифицирован')}
+      />
 
       <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
         {/* Статистика */}

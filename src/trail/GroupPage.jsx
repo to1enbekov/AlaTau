@@ -1,20 +1,17 @@
 import { LeaderBoard } from './Community'
-import { Picker, Stepper } from './Widgets'
+import { Members, Checkpoints } from './Members'
+import { Picker } from './Widgets'
 import { people } from './pins'
-import { Avatar } from './Markers'
-import { BatteryMedium, ArrowUp } from 'lucide-react'
-import { distance } from './geo'
 import Topo from './Topo'
 import './map.css'
-import { ago, dateTime, measure, lengthLabel } from '../trail/format'
+import { dateTime, measure } from './format'
 import { Setup, Chat, HikeSheet } from './HikeForms'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Check, UsersRound, MapPin, FileText, Link2 } from 'lucide-react'
-import { useTrail, set, uid, attempt, now, demoMode, remote, unwrap } from './state'
-import { changeGroup, current, gear, updateGroup, warnings, activeGroup } from './groups'
-import { submit } from './dispatch'
+import { UsersRound, MapPin, FileText, Link2 } from 'lucide-react'
+import { useTrail, uid, attempt, now, demoMode, remote, notify } from './state'
+import { changeGroup, current, gear, updateGroup, removeMember } from './groups'
 import { byId } from './tracks'
 export default function GroupPage() {
   const { t } = useTranslation(),
@@ -26,15 +23,6 @@ export default function GroupPage() {
     leader = g?.leader === uid(),
     mine = s.members.find((m) => m.user_id === uid()),
     items = mine?.gear || []
-  const issues = warnings(s)
-  async function toggle() {
-    set({ sharing: !s.sharing })
-    if (s.sharing) {
-      set({ positions: s.positions.filter((p) => p.user_id !== uid()) })
-      if (remote())
-        await unwrap(remote().from('live_locations').delete().eq('group_id', g.id).eq('user_id', uid()))
-    }
-  }
   if (!g && s.demo)
     return (
       <main className="page stack">
@@ -48,7 +36,9 @@ export default function GroupPage() {
         <h1>{t('group')}</h1>
         {remote() && !s.userId && (
           <section className="panel stack">
-            <UsersRound size={36} />
+            <span className="rowIcon green bigIcon">
+              <UsersRound size={28} />
+            </span>
             <p>{t('groupGuest')}</p>
             <Setup token={token} />
             <button className="btn" onClick={() => demoMode(true, '/app/group')}>
@@ -56,7 +46,7 @@ export default function GroupPage() {
             </button>
           </section>
         )}
-        <Link to="/trips" className="btn primary">
+        <Link to="/trips" className={'btn ' + (remote() && !s.userId ? '' : 'tint')}>
           {t('findPeople')}
         </Link>
         {!remote() && !token && (
@@ -134,122 +124,8 @@ export default function GroupPage() {
           </button>
         </div>
       </div>
-      <section className="panel stack">
-        <h2 className="row">
-          <UsersRound />
-          {t('members')} · {s.members.length}
-        </h2>
-        {s.members.map((m, i) => {
-          const p = s.positions.find((x) => x.user_id === m.user_id),
-            issue = issues.find((x) => x.user_id === m.user_id),
-            lead = s.positions.find((x) => x.user_id === g.leader),
-            alarm = s.sos.some((x) => x.user_id === m.user_id && !x.cancelled_at)
-          return (
-            <div className="member" data-position={p ? 'known' : 'waiting'} key={m.user_id}>
-              <Avatar index={i + 1} name={m.name} status={alarm ? 'alarm' : issue ? 'lag' : 'ok'} />
-              <div className="grow">
-                <div className="row spread">
-                  <b>{m.name}</b>
-                  <span className={'statTag ' + (alarm || issue ? 'warn' : '')}>
-                    {alarm
-                      ? 'SOS'
-                      : issue
-                        ? t(issue.why === 'split' ? 'tooFar' : issue.why) + ' ' + lengthLabel(issue.meters)
-                        : m.user_id === g.leader
-                          ? t('lead')
-                          : p && lead
-                            ? t('together')
-                            : t('noGPS')}
-                  </span>
-                </div>
-                {p && (
-                  <small className="row">
-                    {t('linkFresh')} {ago(p.updated_at, s.demo ? s.demoTime : undefined)}{' '}
-                    {p.battery != null && (
-                      <>
-                        <BatteryMedium size={18} />
-                        {p.battery}%
-                      </>
-                    )}
-                    {p.heading != null && (
-                      <ArrowUp size={15} style={{ transform: 'rotate(' + p.heading + 'deg)' }} />
-                    )}
-                  </small>
-                )}
-                {lead && p && m.user_id !== g.leader && (
-                  <small>
-                    {t('leaderDistance')} · {lengthLabel(distance(lead, p))}
-                  </small>
-                )}
-              </div>
-            </div>
-          )
-        })}
-        {!s.demo && (
-          <>
-            <label className="row spread toggle">
-              {t('shareGPS')}
-              <input
-                type="checkbox"
-                checked={!!s.sharing}
-                disabled={!activeGroup(g)}
-                onChange={() => attempt(toggle)}
-              />
-            </label>
-            <small>{t('activeGPS')}</small>
-          </>
-        )}
-        {leader && (
-          <Stepper
-            key={g.id}
-            title={t('threshold')}
-            initial={g.threshold}
-            onChange={(threshold) => attempt(() => updateGroup('groups', { threshold }))}
-          />
-        )}
-      </section>
-      <section className="panel stack">
-        <h2>{t('checks')}</h2>
-        <div className="checkRail">
-          {[...s.points]
-            .sort((a, b) => Number(a.title === 'Финиш') - Number(b.title === 'Финиш'))
-            .map((p, i) => {
-              const title = s.demo
-                ? t(p.title)
-                : p.title === 'Финиш'
-                  ? t('finishPin')
-                  : p.title === '½'
-                    ? t('middlePin')
-                    : p.title
-              const list = s.checks.filter((c) => c.checkpoint_id === p.id)
-              return (
-                <div key={p.id}>
-                  <button
-                    className={'btn w-full ' + (list.length ? 'passed' : '')}
-                    disabled={!activeGroup(g) || list.some((c) => c.user_id === uid())}
-                    onClick={() =>
-                      attempt(() =>
-                        submit('checkins', { group_id: g.id, id: crypto.randomUUID(), checkpoint_id: p.id }),
-                      )
-                    }
-                  >
-                    <span className="row spread w-full">
-                      <span>
-                        {t('pointNumber', { n: i + 1 })} · {title}
-                      </span>
-                      {list.some((c) => c.user_id === uid()) && <Check size={17} />}
-                    </span>
-                    <span>{t('progressOf', { done: list.length, total: s.members.length })}</span>
-                    <progress aria-label={title} value={list.length} max={s.members.length || 1} />
-                  </button>
-                  <small>
-                    {list.map((c) => s.members.find((m) => m.user_id === c.user_id)?.name).join(', ')}
-                  </small>
-                </div>
-              )
-            })}
-        </div>
-      </section>
+      <Members g={g} leader={leader} />
+      <Checkpoints g={g} />
       <section className="panel stack">
         <h2>
           {t('gear')} · {items.length}/{gear.length}
@@ -286,6 +162,20 @@ export default function GroupPage() {
       {remote() && (
         <button className="btn" onClick={() => show('new')}>
           {t('newHike')}
+        </button>
+      )}
+      {remote() && !leader && (
+        <button
+          className="btn danger"
+          onClick={() => {
+            if (confirm(t('leaveGroup') + '?'))
+              attempt(async () => {
+                await removeMember(g.id, uid())
+                notify(t('leftGroup'))
+              })
+          }}
+        >
+          {t('leaveGroup')}
         </button>
       )}
       {sheet && <HikeSheet g={g} mode={sheet} close={() => show('')} />}

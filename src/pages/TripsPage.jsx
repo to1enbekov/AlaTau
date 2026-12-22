@@ -1,18 +1,13 @@
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Board, TrailFeed, Publish } from '../trail/Community'
+import NavBar from '../ui/NavBar'
 import { useTrail } from '../trail/state'
 export default function TripsPage() {
   const { t } = useTranslation(),
     s = useTrail()
   return (
     <main className="page stack">
-      <div className="row spread">
-        <Link to="/app/routes">← {t('routes')}</Link>
-        <a className="btn tint" href="#feed">
-          {t('feedTitle')}
-        </a>
-      </div>
+      <NavBar title={t('findPeople')} back="/app/routes" />
       <Board />
       {s.groups
         .filter((g) => g.returned_at)

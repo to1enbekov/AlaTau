@@ -109,9 +109,9 @@ try {
       await shot('members', '.member:nth-child(4)')
       await shot('chat', '.systemEvent')
       await tab('Профиль')
-      await p.locator('.statsGrid').waitFor()
+      await p.locator('.metrics').waitFor()
       await shot('profile')
-      await shot('settings', '.preferences')
+      await shot('settings', '.list')
       await open('/app/group')
       await shot('create')
       if (phase === 'P5') {

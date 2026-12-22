@@ -7,8 +7,9 @@ import { measure, dateOnly } from './format'
 import { Avatar } from './Markers'
 import { byId } from './tracks'
 import { Picker, Segments } from './Widgets'
-import './map.css'
-export function ProfileCards({ user, accountLabel }) {
+import { List, Fold } from '../ui/List'
+const finished = (s) => [...s.groups.filter((g) => g.returned_at), ...(s.history || [])]
+export function Person({ user, accountLabel }) {
   const { t } = useTranslation(),
     s = useTrail()
   const name = s.demo
@@ -19,65 +20,68 @@ export function ProfileCards({ user, accountLabel }) {
       user?.username ||
       (user ? accountLabel || t('myAccount') : t('sampleName'))
   const score = s.profile.score ?? 50
-  const hikes = [...s.groups.filter((g) => g.returned_at), ...(s.history || [])]
+  const hikes = finished(s)
   const total = (field) => hikes.reduce((v, h) => v + byId(h.track)[field], 0)
   const count = s.reports.filter((p) => p.user_id === uid() && p.status === 'confirmed').length
   return (
-    <>
-      <section className="panel stack">
-        <div className="row person">
-          <Avatar name={name} index={1} />
-          <div>
-            <h2>{name}</h2>
-            <small>
-              {t(score >= 85 ? 'expert' : score >= 60 ? 'explorer' : 'newcomer')} · {t('trust')} {score}
-            </small>
-          </div>
+    <section className="panel stack">
+      <div className="row person">
+        <Avatar name={name} index={1} />
+        <div>
+          <h2>{name}</h2>
+          <small>
+            {t(score >= 85 ? 'expert' : score >= 60 ? 'explorer' : 'newcomer')} · {t('trust')} {score}
+          </small>
         </div>
-        <div className="statsGrid">
-          {[
-            [hikes.length, t('hikesCount')],
-            [measure(total('meters') / 1000, 'km'), t('oneWay')],
-            [measure(total('ascent')), t('uphill')],
-            [count, t('confirmed')],
-          ].map(([n, k]) => (
-            <div key={k}>
-              <b>{n}</b>
-              <small>{k}</small>
-            </div>
-          ))}
-        </div>
-        <div className="chips">
-          <span className="statTag row">
-            <Medal size={16} />
-            {t('firstHike')} · {hikes.length ? '✓' : '0/1'}
-          </span>
-          <span className="statTag row">
-            <MountainSnow size={16} />
-            {t('reportBadge')} · {count ? '✓' : '0/1'}
-          </span>
-        </div>
-      </section>
-      <section className="stack">
-        <h3>{t('history')}</h3>
-        {hikes.length ? (
-          hikes.map((h) => (
-            <div className="panel row" key={h.id}>
-              <img className="h-14 w-16 object-cover rounded-xl" alt="" src={byId(h.track).image} />
-              <div>
-                <b>{byId(h.track).title}</b>
-                <br />
-                <small>
-                  {dateOnly(h.returned_at)} · {t('goodReturn')}
-                </small>
+      </div>
+      {(user || s.demo || hikes.length > 0) && (
+        <>
+          <div className="metrics">
+            {[
+              [hikes.length, t('hikesCount')],
+              [measure(total('meters') / 1000, 'km'), t('oneWay')],
+              [measure(total('ascent')), t('uphill')],
+              [count, t('confirmed')],
+            ].map(([n, k]) => (
+              <div key={k}>
+                <b>{n}</b>
+                <small>{k}</small>
               </div>
-            </div>
-          ))
-        ) : (
-          <small>{t('noHistory')}</small>
-        )}
-      </section>
-    </>
+            ))}
+          </div>
+          <div className="chips">
+            <span className={'badge ' + (hikes.length ? 'earned' : '')}>
+              <Medal size={16} />
+              {t('firstHike')} · {hikes.length ? '✓' : '0/1'}
+            </span>
+            <span className={'badge ' + (count ? 'earned' : '')}>
+              <MountainSnow size={16} />
+              {t('reportBadge')} · {count ? '✓' : '0/1'}
+            </span>
+          </div>
+        </>
+      )}
+    </section>
+  )
+}
+export function History() {
+  const { t } = useTranslation(),
+    hikes = finished(useTrail())
+  if (!hikes.length) return null
+  return (
+    <List title={t('history')}>
+      {hikes.map((h) => (
+        <div className="listRow" key={h.id}>
+          <img className="h-12 w-14 object-cover rounded-xl" alt="" src={byId(h.track).image} />
+          <span className="rowText">
+            {byId(h.track).title}
+            <small>
+              {dateOnly(h.returned_at)} · {t('goodReturn')}
+            </small>
+          </span>
+        </div>
+      ))}
+    </List>
   )
 }
 export function GuestDetails() {
@@ -89,13 +93,8 @@ export function GuestDetails() {
       notify(t(s.demo ? 'demoOnly' : 'local'))
     })
   return (
-    <section className="panel stack preferences">
-      <small>{t(s.demo ? 'demoOnly' : 'personalData')}</small>
-      <details>
-        <summary>
-          <HeartPulse />
-          {t('med')}
-        </summary>
+    <List title={t('safetyData')} note={t(s.demo ? 'demoOnly' : 'personalData')}>
+      <Fold icon={HeartPulse} tone="red" title={t('med')}>
         <form
           className="stack"
           key={JSON.stringify([s.medical, s.profile.name])}
@@ -117,51 +116,52 @@ export function GuestDetails() {
           ))}
           <button className="btn tint">{t('save')}</button>
         </form>
-      </details>
-      <details>
-        <summary>
-          <Phone />
-          {t('contacts')} · {s.contacts.length}
-        </summary>
-        {s.contacts.map((c) => (
-          <div className="row spread" key={c.id}>
-            <b>
-              {c.name} · {c.phone}
-            </b>
-            <button
-              className="btn"
-              onClick={() => save({ contacts: s.contacts.filter((x) => x.id !== c.id) })}
-            >
-              {t('remove')}
-            </button>
-          </div>
-        ))}
-        <form
-          className="stack"
-          onSubmit={async (e) => {
-            e.preventDefault()
-            const form = e.target
-            await save({
-              contacts: [
-                ...s.contacts,
-                { id: crypto.randomUUID(), ...Object.fromEntries(new FormData(form)) },
-              ],
-            })
-            form.reset()
-          }}
-        >
-          <input required name="name" maxLength={60} placeholder={t('name')} />
-          <input required name="phone" placeholder={t('phone')} type="tel" pattern="[+]?[0-9]{7,15}" />
-          <button className="btn tint">{t('save')}</button>
-        </form>
-      </details>
-      {!s.demo && (
-        <details>
-          <summary>{t('login')} · Email</summary>
-          <small>{t('guestAuth')}</small>
-        </details>
-      )}
-    </section>
+      </Fold>
+      <Fold icon={Phone} tone="green" title={t('contacts')} value={s.contacts.length}>
+        <div className="stack">
+          {s.contacts.map((c) => (
+            <div className="row spread" key={c.id}>
+              <span>
+                <b>{c.name}</b>
+                <br />
+                <small>{c.phone}</small>
+              </span>
+              <button
+                className="btn"
+                onClick={() => save({ contacts: s.contacts.filter((x) => x.id !== c.id) })}
+              >
+                {t('remove')}
+              </button>
+            </div>
+          ))}
+          <form
+            className="stack"
+            onSubmit={async (e) => {
+              e.preventDefault()
+              const form = e.target
+              await save({
+                contacts: [
+                  ...s.contacts,
+                  { id: crypto.randomUUID(), ...Object.fromEntries(new FormData(form)) },
+                ],
+              })
+              form.reset()
+            }}
+          >
+            <input required name="name" maxLength={60} placeholder={t('name')} aria-label={t('name')} />
+            <input
+              required
+              name="phone"
+              placeholder={t('phone')}
+              aria-label={t('phone')}
+              type="tel"
+              pattern="[+]?[0-9]{7,15}"
+            />
+            <button className="btn tint">{t('save')}</button>
+          </form>
+        </div>
+      </Fold>
+    </List>
   )
 }
 export function Preferences() {
@@ -169,28 +169,30 @@ export function Preferences() {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'auto'),
     [gps, setGPS] = useState(Number(localStorage.getItem('gpsInterval')) || 15)
   return (
-    <section className="panel stack preferences">
-      <h2>{t('settings')}</h2>
-      <div className="row">
-        <Sun />
-        {t('theme')}
-      </div>
-      <Segments
-        title={t('theme')}
-        items={['auto', 'light', 'dark'].map((k) => [k, t(k)])}
-        value={theme}
-        onChange={(v) => {
-          setTheme(v)
-          localStorage.setItem('theme', v)
-          window.dispatchEvent(new Event('theme'))
-        }}
-      />
-      <div className="row spread">
-        <span className="row">
-          <Gauge /> GPS
+    <List title={t('settings')} note={t('gpsHint')}>
+      <div className="listRow wrapRow">
+        <span className="rowIcon orange">
+          <Sun size={18} />
         </span>
+        <span className="rowText">{t('theme')}</span>
+        <Segments
+          title={t('theme')}
+          items={['auto', 'light', 'dark'].map((k) => [k, t(k)])}
+          value={theme}
+          onChange={(v) => {
+            setTheme(v)
+            localStorage.setItem('theme', v)
+            window.dispatchEvent(new Event('theme'))
+          }}
+        />
+      </div>
+      <div className="listRow">
+        <span className="rowIcon blue">
+          <Gauge size={18} />
+        </span>
+        <span className="rowText">{t('gpsEvery')}</span>
         <Picker
-          title="GPS"
+          title={t('gpsEvery')}
           items={[15, 30, 60, 120].map((n) => [n, measure(n, 's')])}
           value={gps}
           onChange={(v) => {
@@ -199,6 +201,6 @@ export function Preferences() {
           }}
         />
       </div>
-    </section>
+    </List>
   )
 }

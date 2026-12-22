@@ -86,7 +86,7 @@ try {
   await scroll('.systemEvent:nth-of-type(3)')
   await next(6)
   await tab('Профиль')
-  await page.locator('.statsGrid').waitFor()
+  await page.locator('.metrics').waitFor()
   await wait(3000)
   assert.deepEqual(errors, [])
   await page.close()

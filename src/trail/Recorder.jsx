@@ -96,8 +96,8 @@ export default function Recorder({ deteriorating }) {
     set({ recording })
   }
   return (
-    <details className="panel">
-      <summary className="font-semibold py-2">{t('recorder')}</summary>
+    <details className="panel slim">
+      <summary className="disclosure font-semibold">{t('recorder')}</summary>
       <div className="stack mt-3">
         <small>{t('recordHint')}</small>
         <div className="row">

@@ -3,11 +3,7 @@ import { supabase } from '../lib/supabase'
 const SERVICE_LABELS = { guide: 'Гид', equipment: 'Снаряжение', transfer: 'Трансфер', housing: 'Жильё' }
 
 export async function getSellerProfile(userId) {
-  const { data, error } = await supabase
-    .from('seller_profiles')
-    .select('*')
-    .eq('user_id', userId)
-    .single()
+  const { data, error } = await supabase.from('seller_profiles').select('*').eq('user_id', userId).single()
   // PGRST116 = no rows found — не ошибка, просто пользователь не продавец
   if (error && error.code !== 'PGRST116') throw error
   return data || null
@@ -15,12 +11,21 @@ export async function getSellerProfile(userId) {
 
 export async function getSellerStats(sellerId) {
   const [pendingRes, totalRes, revenueRes] = await Promise.all([
-    supabase.from('trip_items').select('id', { count: 'exact', head: true })
-      .eq('seller_id', sellerId).eq('status', 'pending'),
-    supabase.from('trip_items').select('id', { count: 'exact', head: true })
-      .eq('seller_id', sellerId).in('status', ['confirmed', 'completed']),
-    supabase.from('trip_items').select('total_price')
-      .eq('seller_id', sellerId).in('status', ['confirmed', 'completed']),
+    supabase
+      .from('trip_items')
+      .select('id', { count: 'exact', head: true })
+      .eq('seller_id', sellerId)
+      .eq('status', 'pending'),
+    supabase
+      .from('trip_items')
+      .select('id', { count: 'exact', head: true })
+      .eq('seller_id', sellerId)
+      .in('status', ['confirmed', 'completed']),
+    supabase
+      .from('trip_items')
+      .select('total_price')
+      .eq('seller_id', sellerId)
+      .in('status', ['confirmed', 'completed']),
   ])
 
   const totalRevenue = (revenueRes.data || []).reduce((sum, i) => sum + (i.total_price || 0), 0)
@@ -64,25 +69,63 @@ function mapSellerOrder(item) {
 }
 
 export async function updateOrderStatus(itemId, newStatus) {
-  const { error } = await supabase
-    .from('trip_items')
-    .update({ status: newStatus })
-    .eq('id', itemId)
+  const { error } = await supabase.from('trip_items').update({ status: newStatus }).eq('id', itemId)
   if (error) throw error
 }
 
 export async function getSellerListings(sellerId) {
   const [guidesRes, equipRes, transRes, housRes] = await Promise.all([
-    supabase.from('guides').select('id, title, price_per_person, rating, is_active').eq('seller_id', sellerId),
+    supabase
+      .from('guides')
+      .select('id, title, price_per_person, rating, is_active')
+      .eq('seller_id', sellerId),
     supabase.from('equipment').select('id, name, price_per_day, rating, is_active').eq('seller_id', sellerId),
-    supabase.from('transfers').select('id, from_location, to_location, price_per_vehicle, rating, is_active').eq('seller_id', sellerId),
-    supabase.from('housing').select('id, title, price_per_night, rating, is_active').eq('seller_id', sellerId),
+    supabase
+      .from('transfers')
+      .select('id, from_location, to_location, price_per_vehicle, rating, is_active')
+      .eq('seller_id', sellerId),
+    supabase
+      .from('housing')
+      .select('id, title, price_per_night, rating, is_active')
+      .eq('seller_id', sellerId),
   ])
 
   return [
-    ...(guidesRes.data || []).map(g => ({ id: g.id, name: g.title, price: g.price_per_person, priceUnit: 'чел', rating: Number(g.rating) || 0, isActive: g.is_active, type: 'guide' })),
-    ...(equipRes.data || []).map(e => ({ id: e.id, name: e.name, price: e.price_per_day, priceUnit: 'день', rating: Number(e.rating) || 0, isActive: e.is_active, type: 'equipment' })),
-    ...(transRes.data || []).map(t => ({ id: t.id, name: `${t.from_location} → ${t.to_location}`, price: t.price_per_vehicle, priceUnit: 'машина', rating: Number(t.rating) || 0, isActive: t.is_active, type: 'transfer' })),
-    ...(housRes.data || []).map(h => ({ id: h.id, name: h.title, price: h.price_per_night, priceUnit: 'ночь', rating: Number(h.rating) || 0, isActive: h.is_active, type: 'housing' })),
+    ...(guidesRes.data || []).map((g) => ({
+      id: g.id,
+      name: g.title,
+      price: g.price_per_person,
+      priceUnit: 'чел',
+      rating: Number(g.rating) || 0,
+      isActive: g.is_active,
+      type: 'guide',
+    })),
+    ...(equipRes.data || []).map((e) => ({
+      id: e.id,
+      name: e.name,
+      price: e.price_per_day,
+      priceUnit: 'день',
+      rating: Number(e.rating) || 0,
+      isActive: e.is_active,
+      type: 'equipment',
+    })),
+    ...(transRes.data || []).map((t) => ({
+      id: t.id,
+      name: `${t.from_location} → ${t.to_location}`,
+      price: t.price_per_vehicle,
+      priceUnit: 'машина',
+      rating: Number(t.rating) || 0,
+      isActive: t.is_active,
+      type: 'transfer',
+    })),
+    ...(housRes.data || []).map((h) => ({
+      id: h.id,
+      name: h.title,
+      price: h.price_per_night,
+      priceUnit: 'ночь',
+      rating: Number(h.rating) || 0,
+      isActive: h.is_active,
+      type: 'housing',
+    })),
   ]
 }

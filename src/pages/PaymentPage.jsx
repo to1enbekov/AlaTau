@@ -1,11 +1,26 @@
 import { marketText, priceLocale } from '../marketText'
+import { CreditCard } from 'lucide-react'
+import NavBar from '../ui/NavBar'
 import { locale, zone } from '../trail/format'
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { getTripForPayment, payTrip } from '../services/tripBuilder'
 
-const SERVICE_LABELS = { get guide() { return marketText('Гид') }, get equipment() { return marketText('Снаряжение') }, get transfer() { return marketText('Трансфер') }, get housing() { return marketText('Жильё') } }
+const SERVICE_LABELS = {
+  get guide() {
+    return marketText('Гид')
+  },
+  get equipment() {
+    return marketText('Снаряжение')
+  },
+  get transfer() {
+    return marketText('Трансфер')
+  },
+  get housing() {
+    return marketText('Жильё')
+  },
+}
 
 const DEMO_TRIPS = {
   'demo-2': {
@@ -15,7 +30,9 @@ const DEMO_TRIPS = {
     persons_count: 1,
     total_price: 20000,
     routes: {
-      get title() { return marketText('Пик Фурманова') },
+      get title() {
+        return marketText('Пик Фурманова')
+      },
       images_json: ['https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80'],
     },
     trip_items: [{ service_type: 'guide', unit_price: 20000, quantity: 1, total_price: 20000 }],
@@ -106,7 +123,9 @@ export default function PaymentPage() {
           {marketText('Тестовая оплата завершена')}
         </h1>
         <p className="text-sm mb-1" style={{ color: 'var(--color-text-secondary)' }}>
-          {isMarketplace ? marketText('Услуга успешно забронирована') : marketText('Поездка добавлена в «Мои поездки»')}
+          {isMarketplace
+            ? marketText('Услуга успешно забронирована')
+            : marketText('Поездка добавлена в «Мои поездки»')}
         </p>
         <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
           {isMarketplace
@@ -132,31 +151,7 @@ export default function PaymentPage() {
 
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--color-bg)' }}>
-      {/* Шапка */}
-      <div
-        className="flex-shrink-0 px-5 pt-4 pb-3 flex items-center gap-3"
-        style={{ background: 'var(--color-bg)', borderBottom: '1px solid var(--color-bg-secondary)' }}
-      >
-        <button
-          onClick={() => navigate(-1)}
-          className="w-9 h-9 rounded-full flex items-center justify-center border-none cursor-pointer flex-shrink-0"
-          style={{ background: 'var(--color-bg-secondary)' }}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--color-text)"
-            strokeWidth="2.5"
-          >
-            <path d="m15 18-6-6 6-6" />
-          </svg>
-        </button>
-        <h1 className="text-[17px] font-bold" style={{ color: 'var(--color-text)' }}>
-          {marketText('Оплата')}
-        </h1>
-      </div>
+      <NavBar title={marketText('Оплата')} back="/booking-history" />
 
       <div className="flex-1 overflow-y-auto px-5 py-5 space-y-4">
         {/* Карточка поездки */}
@@ -193,7 +188,8 @@ export default function PaymentPage() {
                     {item.quantity > 1 ? ` × ${item.quantity}` : ''}
                   </span>
                   <span className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>
-                    {(item.total_price || item.unit_price * item.quantity).toLocaleString(priceLocale())} {marketText('тг')}
+                    {(item.total_price || item.unit_price * item.quantity).toLocaleString(priceLocale())}{' '}
+                    {marketText('тг')}
                   </span>
                 </div>
               ))}
@@ -223,18 +219,18 @@ export default function PaymentPage() {
             className="flex items-center gap-3 p-3 rounded-xl"
             style={{
               background: 'var(--color-bg-secondary)',
-              border: '2px solid var(--color-legacy-e30613)',
+              border: '2px solid var(--color-primary)',
             }}
           >
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: 'var(--color-legacy-e30613)' }}
+              style={{ background: 'var(--color-primary)' }}
             >
-              <span className="text-white font-black text-[11px] leading-none">kaspi</span>
+              <CreditCard size={20} color="var(--on-primary)" />
             </div>
             <div>
               <p className="text-sm font-bold" style={{ color: 'var(--color-text)' }}>
-                Kaspi Pay
+                {marketText('Тестовая оплата')}
               </p>
               <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
                 {marketText('Демонстрация · без списания денег')}
@@ -242,9 +238,16 @@ export default function PaymentPage() {
             </div>
             <div
               className="ml-auto w-5 h-5 rounded-full flex items-center justify-center"
-              style={{ background: 'var(--color-legacy-e30613)' }}
+              style={{ background: 'var(--color-primary)' }}
             >
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--on-primary)"
+                strokeWidth="3"
+              >
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
@@ -282,8 +285,8 @@ export default function PaymentPage() {
           disabled={paying}
           className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-all"
           style={{
-            background: 'var(--color-legacy-e30613)',
-            color: 'var(--color-white)',
+            background: 'var(--color-primary)',
+            color: 'var(--on-primary)',
             opacity: paying ? 0.8 : 1,
           }}
         >

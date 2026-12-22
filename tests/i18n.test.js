@@ -14,8 +14,9 @@ it('translates every literal UI key including aria labels', () => {
   const files = import.meta.glob(
     [
       '../src/trail/*.{js,jsx}',
-      '../src/pages/LandingPage.jsx',
-      '../src/pages/RoutesPage.jsx',
+      '../src/ui/*.jsx',
+      '../src/landing/*.jsx',
+      '../src/pages/*.jsx',
       '../src/components/layout/TabBar.jsx',
     ],
     { eager: true, query: '?raw', import: 'default' },

@@ -1,4 +1,6 @@
 import { Segments } from './Widgets'
+import { Bell, HeartPulse, LogOut, Phone, Star } from 'lucide-react'
+import { List, Row, Fold } from '../ui/List'
 import { appOrigin } from './links'
 import { native, deadlines } from './native'
 import { useEffect, useState } from 'react'
@@ -34,7 +36,7 @@ function Notifications() {
     !navigator.standalone &&
     !matchMedia('(display-mode: standalone)').matches
   )
-    return <small>{t('iosPush')}</small>
+    return <Row icon={Bell} tone="red" title={t('push')} detail={t('iosPush')} />
   async function toggle() {
     if (native) {
       const { LocalNotifications } = await import('@capacitor/local-notifications')
@@ -76,9 +78,13 @@ function Notifications() {
     notify('Web Push ✓')
   }
   return (
-    <button className="btn" disabled={native && enabled} onClick={() => attempt(toggle)}>
-      {enabled ? (native ? t('localEnabled') : t('disablePush')) : t('push')}
-    </button>
+    <Row
+      icon={Bell}
+      tone="red"
+      title={enabled ? (native ? t('localEnabled') : t('disablePush')) : t('push')}
+      disabled={native && enabled}
+      onClick={() => attempt(toggle)}
+    />
   )
 }
 async function logout() {
@@ -93,6 +99,14 @@ async function logout() {
   await purge(uid())
   await db.auth.signOut()
   location.replace('/')
+}
+export function Logout() {
+  const { t } = useTranslation()
+  return (
+    <List>
+      <Row icon={LogOut} title={t('logout')} danger onClick={() => attempt(logout)} />
+    </List>
+  )
 }
 export function Personal() {
   const { t } = useTranslation(),
@@ -128,12 +142,12 @@ export function Personal() {
           {t('consent')}
         </button>
       )}
-      <section className="panel stack">
-        <h2>
-          {t('trust')} · {s.profile.score ?? 50}/100
-        </h2>
-        <label>
-          {t('experience')}{' '}
+      <List title={t('safetyData')} note={t('privacy')}>
+        <div className="listRow wrapRow">
+          <span className="rowIcon orange">
+            <Star size={18} />
+          </span>
+          <span className="rowText">{t('experience')}</span>
           <Segments
             title={t('experience')}
             items={['low', 'medium', 'high'].map((k, i) => [i, t(k)])}
@@ -145,79 +159,84 @@ export function Personal() {
               })
             }
           />
-        </label>
-        <Notifications />
-      </section>
-      <form
-        className="panel stack"
-        onSubmit={(e) => attempt(() => save(e, 'medical_info'))}
-        key={JSON.stringify(s.medical)}
-      >
-        <h2>{t('med')}</h2>
-        <small>{t('privacy')}</small>
-        {['blood', 'allergies'].map((k) => (
-          <input
-            name={k}
-            key={k}
-            maxLength="300"
-            placeholder={t(k)}
-            aria-label={t(k)}
-            defaultValue={s.medical[k] || ''}
-          />
-        ))}
-        <button className="btn">{t('save')}</button>
-      </form>
-      <section className="panel stack">
-        <h2>{t('contacts')}</h2>
-        {s.contacts.map((c) => (
-          <div className="stack" key={c.id}>
-            <p>
-              {c.name} · {c.phone} {c.contact_id ? '✓' : ''}
-            </p>
-            {!c.contact_id && (
-              <button
-                className="btn tint"
-                onClick={() =>
-                  attempt(async () => {
-                    const old = await unwrap(
-                      db.from('contact_invites').select('*').eq('contact', c.id).maybeSingle(),
-                    )
-                    if (old) await unwrap(db.from('contact_invites').delete().eq('id', old.id))
-                    const { id } = await unwrap(
-                      db.from('contact_invites').insert({ contact: c.id }).select().single(),
-                    )
-                    const url = appOrigin + '/app/profile?contact=' + id
-                    share(url)
-                    if (navigator.share) await navigator.share({ url })
-                  })
-                }
-              >
-                {t('linkContact')}
-              </button>
-            )}
-            <button
-              className="btn"
-              onClick={() =>
-                attempt(async () => {
-                  await unwrap(db.from('emergency_contacts').delete().eq('id', c.id))
-                  await refresh()
-                })
-              }
-            >
-              {t('remove')}
-            </button>
+        </div>
+        <Fold icon={HeartPulse} tone="red" title={t('med')} value={s.medical.blood}>
+          <form
+            className="stack"
+            onSubmit={(e) => attempt(() => save(e, 'medical_info'))}
+            key={JSON.stringify(s.medical)}
+          >
+            {['blood', 'allergies'].map((k) => (
+              <input
+                name={k}
+                key={k}
+                maxLength="300"
+                placeholder={t(k)}
+                aria-label={t(k)}
+                defaultValue={s.medical[k] || ''}
+              />
+            ))}
+            <button className="btn tint">{t('save')}</button>
+          </form>
+        </Fold>
+        <Fold icon={Phone} tone="green" title={t('contacts')} value={s.contacts.length}>
+          <div className="stack">
+            {s.contacts.map((c) => (
+              <div className="stack" key={c.id}>
+                <p>
+                  {c.name} · {c.phone} {c.contact_id ? '✓' : ''}
+                </p>
+                {!c.contact_id && (
+                  <button
+                    className="btn tint"
+                    onClick={() =>
+                      attempt(async () => {
+                        const old = await unwrap(
+                          db.from('contact_invites').select('*').eq('contact', c.id).maybeSingle(),
+                        )
+                        if (old) await unwrap(db.from('contact_invites').delete().eq('id', old.id))
+                        const { id } = await unwrap(
+                          db.from('contact_invites').insert({ contact: c.id }).select().single(),
+                        )
+                        const url = appOrigin + '/app/profile?contact=' + id
+                        share(url)
+                        if (navigator.share) await navigator.share({ url })
+                      })
+                    }
+                  >
+                    {t('linkContact')}
+                  </button>
+                )}
+                <button
+                  className="btn"
+                  onClick={() =>
+                    attempt(async () => {
+                      await unwrap(db.from('emergency_contacts').delete().eq('id', c.id))
+                      await refresh()
+                    })
+                  }
+                >
+                  {t('remove')}
+                </button>
+              </div>
+            ))}
+            {invite && <input readOnly value={invite} onClick={(e) => e.target.select()} />}
+            <form className="stack" onSubmit={(e) => attempt(() => save(e, 'emergency_contacts'))}>
+              <input name="name" placeholder={t('name')} aria-label={t('name')} required maxLength="80" />
+              <input
+                name="phone"
+                placeholder={t('phone')}
+                aria-label={t('phone')}
+                type="tel"
+                pattern="[+]?[0-9]{7,15}"
+                required
+              />
+              <button className="btn tint">{t('save')}</button>
+            </form>
           </div>
-        ))}
-        {invite && <input readOnly value={invite} onClick={(e) => e.target.select()} />}
-        <form className="stack" onSubmit={(e) => attempt(() => save(e, 'emergency_contacts'))}>
-          <input name="name" placeholder={t('name')} required maxLength="80" />
-          <input name="phone" placeholder={t('phone')} type="tel" pattern="[+]?[0-9]{7,15}" required />
-          <button className="btn">{t('save')}</button>
-        </form>
-      </section>
-      <button className="btn" onClick={() => attempt(logout)}>
-        {t('logout')}
-      </button>
+        </Fold>
+        <Notifications />
+      </List>
     </>
   )
 }

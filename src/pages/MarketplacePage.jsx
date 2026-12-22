@@ -12,6 +12,7 @@ import { equipment } from '../data/equipment'
 import { transfers } from '../data/transfers'
 import { housing } from '../data/housing'
 import { supabase } from '../lib/supabase'
+import NavBar from '../ui/NavBar'
 import { useAuth } from '../context/AuthContext'
 function getCatalog() {
   return {
@@ -46,10 +47,15 @@ export default function MarketplacePage() {
   }, [load, category])
   return (
     <main className="page stack">
-      <h1>{marketText('Услуги')}</h1>
-      <div className="chips">
+      <NavBar title={marketText('Услуги')} back="/app/routes" />
+      <div className="rail">
         {Object.entries(catalog).map(([k, [label]]) => (
-          <button key={k} className={'btn ' + (k === category ? 'tint' : '')} onClick={() => choose(k)}>
+          <button
+            key={k}
+            className={'btn chip ' + (k === category ? 'primary' : '')}
+            aria-pressed={k === category}
+            onClick={() => choose(k)}
+          >
             {label}
           </button>
         ))}

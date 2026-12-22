@@ -48,7 +48,7 @@ export function Setup({ token, done }) {
   }
   if (remote() && !s.userId)
     return (
-      <Link className="btn tint" to={'/app/profile' + (token ? '?join=' + encodeURIComponent(token) : '')}>
+      <Link className="btn primary" to={'/app/profile' + (token ? '?join=' + encodeURIComponent(token) : '')}>
         {t(token ? 'login' : 'groupLogin')}
       </Link>
     )

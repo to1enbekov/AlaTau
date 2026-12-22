@@ -130,7 +130,7 @@ try {
       await tab(3)
       await shot('weekly-forecast', '.week')
       await tab(4)
-      await shot('profile', '.statsGrid')
+      await shot('profile', '.metrics')
       await go('/admin')
       await shot('admin-map')
       await shot('moderation', 'article[id^=sample]')

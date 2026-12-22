@@ -114,4 +114,4 @@ export function resetSession(userId) {
   }
   listeners.forEach((fn) => fn())
 }
-export {demoMode} from './links'
+export { demoMode } from './links'

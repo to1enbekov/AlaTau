@@ -69,6 +69,9 @@ export default function Map3D({
       const bottom =
         el.closest('.mapPage')?.querySelector('.mapFoot')?.getBoundingClientRect().top || innerHeight
       const markers = [...el.querySelectorAll('.maplibregl-marker')]
+      // The pin inside is the real button. MapLibre's own role would nest one control in another.
+      for (const marker of markers)
+        for (const name of ['role', 'aria-label', 'tabindex']) marker.removeAttribute(name)
       const visible = markers.map((marker) => {
         const rect = marker.getBoundingClientRect()
         return rect.top > top && rect.bottom < bottom
@@ -100,7 +103,7 @@ export default function Map3D({
         pitch: layers.tilt ? 55 : 0,
       }}
       mapStyle="https://tiles.openfreemap.org/styles/liberty"
-      attributionControl={{ compact: true }}
+      attributionControl={{ compact: false }}
       maxPitch={75}
       onError={(e) => {
         if (/webgl|context creation/i.test(e.error?.message || '')) fallback()

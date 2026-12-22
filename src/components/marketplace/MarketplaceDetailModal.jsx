@@ -1,5 +1,6 @@
 import { marketText, priceLocale } from '../../marketText'
 import { useNavigate } from 'react-router-dom'
+import { Avatar } from '../../trail/Markers'
 import ReviewsList from '../reviews/ReviewsList'
 
 const typeLabels = {
@@ -40,13 +41,7 @@ function GuideContent({ item }) {
   return (
     <>
       <div className="flex items-center gap-4 mb-5">
-        <span className="face shrink-0" aria-hidden="true">
-          {item.name
-            .split(' ')
-            .slice(0, 2)
-            .map((n) => n[0])
-            .join('')}
-        </span>
+        <Avatar name={item.name} status="plain" />
         <div>
           <h3 className="text-lg font-bold" style={{ color: 'var(--color-text)' }}>
             {item.name}
@@ -231,7 +226,7 @@ export default function MarketplaceDetailModal({ item, category, onClose }) {
       total_price: price,
       routes: {
         title: item.name || item.title || typeLabels[category],
-        images_json: [item.avatar || item.image || ''],
+        images_json: item.image ? [item.image] : [],
       },
       trip_items: [
         {
@@ -309,7 +304,7 @@ export default function MarketplaceDetailModal({ item, category, onClose }) {
           <button
             onClick={handleBook}
             className="w-full py-4 rounded-2xl text-base font-bold border-none cursor-pointer active:scale-[0.98] transition-transform"
-            style={{ background: 'var(--color-primary)', color: 'var(--color-white)' }}
+            style={{ background: 'var(--color-primary)', color: 'var(--on-primary)' }}
           >
             {marketText('Забронировать и оплатить')}
           </button>

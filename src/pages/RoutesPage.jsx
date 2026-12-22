@@ -2,7 +2,8 @@ import { measure } from '../trail/format'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Heart, ChevronLeft } from 'lucide-react'
+import { Heart } from 'lucide-react'
+import NavBar from '../ui/NavBar'
 import { useFavorites } from '../context/FavoritesContext'
 import { findRoutes } from '../services/routes'
 import { oldIds } from '../data/routes'
@@ -16,20 +17,15 @@ export default function RoutesPage() {
   const list = findRoutes(q, level).filter((r) => !fav || isFavorite(oldIds[r.id] || r.id))
   return (
     <main className="page stack">
-      <div className="row spread">
-        <Link className="icon" to="/app/routes" aria-label={t('routes')}>
-          <ChevronLeft />
-        </Link>
-        <h2>{t('catalog')}</h2>
-        <button
-          aria-label={t('favourites')}
-          aria-pressed={fav}
-          className={'icon ' + (fav ? 'tint' : '')}
-          onClick={() => only(!fav)}
-        >
-          <Heart />
-        </button>
-      </div>
+      <NavBar
+        title={t('catalog')}
+        back="/app/routes"
+        action={
+          <button aria-label={t('favourites')} aria-pressed={fav} onClick={() => only(!fav)}>
+            <Heart size={22} fill={fav ? 'currentColor' : 'none'} />
+          </button>
+        }
+      />
       <input
         type="search"
         value={q}
@@ -37,9 +33,14 @@ export default function RoutesPage() {
         aria-label={t('searchTrail')}
         onChange={(e) => search(e.target.value)}
       />
-      <div className="chips">
+      <div className="rail">
         {['everyRoute', 'easyTrail', 'midTrail', 'hardTrail'].map((k, i) => (
-          <button className={'btn ' + (level === i ? 'tint' : '')} key={k} onClick={() => filter(i)}>
+          <button
+            className={'btn chip ' + (level === i ? 'primary' : '')}
+            aria-pressed={level === i}
+            key={k}
+            onClick={() => filter(i)}
+          >
             {t(k)}
           </button>
         ))}
